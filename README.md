@@ -16,23 +16,17 @@ Use Make Sense when a task contains meaningful uncertainty: an unclear concept, 
 
 Do not invoke deep exploration for routine tasks with clear intent and reliable answers. Resolve small ambiguities proportionately.
 
-## First release
+## Repository structure
 
-The first release is one complete, portable Skill with a concise entry point and three supporting references:
-
-- **Diagnosis** — identify the object, source, type, and significance of uncertainty.
-- **Exploration** — choose methods that can discriminate between plausible possibilities.
-- **Self-correction** — challenge assumptions, evidence selection, reasoning, and conclusions.
-
-Evaluation cases test both whether the Skill is invoked appropriately and whether it improves the resulting understanding.
-
-## Repository map
-
-- `SKILL.md` — runtime instructions and routing.
-- `references/` — detailed methods loaded only when relevant.
-- `research/` — theoretical synthesis and design rationale.
+- `SKILL.md` — complete runtime instructions and routing.
+- `references/uncertainty-diagnosis.md` — diagnose uncertainty types, sources, and impact.
+- `references/exploration-methods.md` — choose methods and stopping criteria.
+- `references/self-correction.md` — challenge assumptions and update conclusions.
+- `research/research-synthesis.md` — research basis, applicability, and limitations.
 - `evals/` — trigger cases, capability cases, scoring rubric, and baseline protocol.
 - `CHANGELOG.md` — release history.
+
+The root directory is the Skill package. There is no extra nested distribution directory.
 
 ## Design principles
 
@@ -46,6 +40,6 @@ Evaluation cases test both whether the Skill is invoked appropriately and whethe
 8. Stop when the purpose is adequately served and further exploration has low expected value.
 9. Never imply that an unresolved question has been settled.
 
-## Status
+## Current status
 
-Initial repository scaffold. The first Skill specification and evaluation suite are under active development; no performance claim is made yet.
+Initial foundation committed. The first Skill specification, research synthesis, and evaluation suite are present. They have passed repository structure and frontmatter checks; behavioral performance has **not yet been established**. Baseline comparison, adversarial testing, and iterative refinement remain necessary.
