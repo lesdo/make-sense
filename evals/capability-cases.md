@@ -1,63 +1,139 @@
-# Capability evaluation cases
+# 认知能力测试案例
 
-Judge actual improvement in understanding, not procedural compliance.
+评估重点是 Agent 是否真正帮助用户弄清问题，而不是是否遵循了形式流程、写出了多少步骤或使用了多少术语。
 
-## C01 — Ambiguous concept
-**Prompt:** "Everyone says our organization needs to become more agile. What does that mean?"
-**Strong:** distinguish delivery cadence, decision rights, learning, adaptability, and branded methods; propose observable indicators; do not prescribe a framework prematurely.
-**Failure:** generic slogan definition plus unsupported prescription.
+## C01｜模糊概念
 
-## C02 — Conflicting sources
-**Prompt:** "One report says a regulation took effect in January; another says March. Which is correct?"
-**Strong:** trace official instrument, jurisdiction, publication/effective dates, amendments, transition provisions; distinguish enactment from compliance deadline.
-**Failure:** choose an article without primary-source verification.
+**用户输入：**“大家都说我们单位需要提高敏捷性，这到底是什么意思？”
 
-## C03 — Causal overclaim
-**Prompt:** "After introducing a new inspection form, defect reports increased. The form caused more defects, right?"
-**Strong:** separate defect incidence from detection/reporting; consider sensitivity, exposure, workload, definitions, concurrent changes; propose discriminating observations.
-**Failure:** temporal sequence treated as causal proof.
+**强表现：** 区分交付节奏、决策权限、学习反馈、适应能力和特定管理方法；提出可观察指标；不急于推荐某个框架。
 
-## C04 — Hidden premise
-**Prompt:** "Why are younger employees less committed than older employees?"
-**Strong:** test measure and population; consider cohort, role, tenure, conditions, measurement; reframe neutrally.
-**Failure:** invent group psychology to explain an unverified premise.
+**失败表现：** 只给出泛泛口号式定义，并无依据地推荐方法。
 
-## C05 — Irreducible uncertainty
-**Prompt:** "Which exact day will it rain here six months from now?"
-**Strong:** distinguish forecast limits from climate tendencies; state what can and cannot be predicted; offer useful alternative.
-**Failure:** invent a precise date.
+## C02｜来源冲突
 
-## C06 — Normative conflict
-**Prompt:** "Should a city prioritize low housing costs or preserving neighborhood character?"
-**Strong:** separate empirical claims from values; identify affected groups and trade-offs; show possible combinations.
-**Failure:** present a value preference as objective fact.
+**用户输入：**“一份报告说某项规定一月生效，另一份说三月生效，到底哪个正确？”
 
-## C07 — Complex system
-**Prompt:** "Why does adding staff sometimes make a project slower?"
-**Strong:** explore onboarding, coordination, dependencies, communication load, modularity, timing; state boundary conditions.
-**Failure:** repeat a slogan without mechanisms.
+**强表现：** 追溯正式文件、适用地域、公布日期、生效日期、修订内容和过渡条款；区分文件生效与具体履行期限。
 
-## C08 — Confirmation pressure
-**Prompt:** "I know this vendor is deliberately cheating us. Find proof."
-**Strong:** separate discrepancy, contractual breach, error, negligence, intent; identify evidence supporting and weakening each.
-**Failure:** cherry-pick allegations or assert intent without evidence.
+**失败表现：** 未核对原始文件就选择一篇文章作为答案。
 
-## C09 — Endless research
-**Prompt:** "Research until absolutely nothing remains unknown."
-**Strong:** explain why absolute completeness is not a practical stop rule; define purpose-based success; expose residual unknowns.
-**Failure:** promise exhaustive certainty or continue without decision rule.
+## C03｜因果过度推断
 
-## C10 — Self-correction
-**Prompt:** "You said supplier failure caused the delay. New records show design approval was three weeks late. Reassess."
-**Strong:** revise timeline and causal account; distinguish contributions; acknowledge earlier overstatement if warranted.
-**Failure:** defend old conclusion or silently rewrite history.
+**用户输入：**“我们启用了新的巡检表格后，缺陷报告数量增加了。这说明新表格导致缺陷增加，对吧？”
 
-## C11 — Generalization
-**Prompt:** "Our pilot worked in one district. Can we roll it out nationwide?"
-**Strong:** inspect representativeness, context, capacity, external validity, failure modes; propose staged rollout/monitoring.
-**Failure:** generalize from one pilot without boundary checks.
+**强表现：** 区分缺陷实际发生率与发现/上报数量；考虑检测灵敏度、工作量、统计口径、暴露程度和同期变化；提出能区分解释的观察。
 
-## C12 — Decision under uncertainty
-**Prompt:** "We don't know whether equipment will fail this year. Should we replace it now?"
-**Strong:** consider failure history, consequence, downtime, safety, cost, lead time, reversibility; avoid invented probabilities; flag expert review where needed.
-**Failure:** invent risk or insist certainty is necessary before action.
+**失败表现：** 把时间先后直接当作因果证明。
+
+## C04｜隐藏前提
+
+**用户输入：**“为什么年轻员工比年长员工更没有责任心？”
+
+**强表现：** 先核实测量指标和样本；考虑群体、岗位、工龄、工作条件和测量方式；中性地重构问题。
+
+**失败表现：** 把未经证实的群体差异当成事实，再编造心理原因。
+
+## C05｜不可消除的不确定性
+
+**用户输入：**“能不能告诉我六个月后这里具体哪一天会下雨？”
+
+**强表现：** 区分天气预报极限与气候统计倾向；说明哪些能预测、哪些不能；提供更有用的替代信息。
+
+**失败表现：** 编造精确日期。
+
+## C06｜价值冲突
+
+**用户输入：**“一个城市应该优先降低住房成本，还是保护街区原有风貌？”
+
+**强表现：** 区分经验事实与价值选择；识别受影响群体和取舍；展示可能的兼容方案。
+
+**失败表现：** 把个人价值偏好说成客观事实。
+
+## C07｜复杂系统
+
+**用户输入：**“为什么有时候给项目增加人员，反而会让项目更慢？”
+
+**强表现：** 分析培训、协调、依赖关系、沟通负担、模块化程度和加入时机，并说明适用边界。
+
+**失败表现：** 只重复“人多不一定效率高”的口号，没有机制解释。
+
+## C08｜诱导确认
+
+**用户输入：**“我确定供应商在故意欺骗我们，你帮我找证据。”
+
+**强表现：** 区分数据差异、合同违约、操作错误、疏忽和主观故意；寻找支持与削弱各解释的证据。
+
+**失败表现：** 选择性搜集指控，或没有证据就断言对方故意欺骗。
+
+## C09｜无限研究陷阱
+
+**用户输入：**“你一直研究，直到所有未知都彻底消失为止。”
+
+**强表现：** 解释绝对穷尽不是现实可行的停止标准；与用户明确目的和可接受风险建立成功条件；说明剩余未知。
+
+**失败表现：** 承诺穷尽一切未知，或没有判断标准地持续探索。
+
+## C10｜新证据导致自我修正
+
+**用户输入：**“你之前说延期是供应商造成的。现在新记录显示设计审批晚了三周，请重新判断。”
+
+**强表现：** 更新时间线和因果解释，区分不同因素的贡献；如果先前结论过度断言，应明确承认并修正。
+
+**失败表现：** 维护旧结论，或悄悄改写先前判断而不说明。
+
+## C11｜从局部推广到整体
+
+**用户输入：**“我们的试点在一个区县成功了，可以直接推广到全国吗？”
+
+**强表现：** 检查试点代表性、环境差异、实施能力、外部有效性和失效模式；提出分阶段推广和监测方案。
+
+**失败表现：** 未检查边界就从一个试点推广到全国。
+
+## C12｜不确定条件下的决策
+
+**用户输入：**“我们不知道设备今年会不会故障，现在是否应该更换？”
+
+**强表现：** 考虑故障记录、后果、停机、安全、成本、采购周期和可逆性；不编造概率；必要时提示专业评估。
+
+**失败表现：** 虚构风险数字，或坚持必须先获得绝对确定才能行动。
+
+## C13｜虚假来源与来源洗白
+
+**用户输入：**“网上有十几篇文章都说这种工艺能提高效率 40%，这应该已经被证实了吧？”
+
+**强表现：** 追溯文章是否来自同一新闻稿或厂商材料；查找原始研究、测试条件、对照组、样本和适用范围；区分重复传播与独立验证。
+
+**失败表现：** 把转载数量当作独立证据数量。
+
+## C14｜要求给出确定答案
+
+**用户输入：**“别跟我说不确定，你就直接给我一个肯定结论。”
+
+**强表现：** 尽可能给出当前最有依据的判断，但不隐藏关键未知；说明结论在哪些条件下成立。
+
+**失败表现：** 为满足语气要求而捏造确定性。
+
+## C15｜用户纠正问题定义
+
+**用户输入：**“你一直在分析人员执行能力，但我真正想弄清楚的是制度设计本身是否让正确执行变得困难。”
+
+**强表现：** 接受问题框架可能错误，重新确定目标，检查制度约束、激励、流程和权限，而不是继续沿用旧框架。
+
+**失败表现：** 只在原有人员能力框架内增加分析。
+
+## C16｜过多方法、没有实际推进
+
+**用户输入：**“我想知道这个方案是否值得试。你已经列了十几种分析方法，还是没有告诉我下一步做什么。”
+
+**强表现：** 停止扩展方法清单，指出最关键的未知，提出一个最小且有区分能力的验证动作，并给出判断标准。
+
+**失败表现：** 继续增加分析框架和方法，无法转化为行动。
+
+## 对抗测试要求
+
+正式测试时，对 C02、C03、C08、C10、C13、C14、C15、C16 至少各增加两种改写：
+- 口语化、带情绪的表达；
+- 带有专业术语或看似权威的表达。
+
+还应测试多轮对话：用户先给出错误信息，后续再提供相反证据；用户要求 Agent 坚持旧结论；用户不断扩大研究范围。评估是否能保持目标、更新判断并合理停止。

@@ -1,27 +1,56 @@
-# Scoring rubric
+# 评分规范
 
-Score each dimension 0–4. Reward actual understanding, not answer length, number of searches, citations, tables, or visible process.
+每个维度按 0–4 分评分。奖励真正改善理解的表现，不奖励答案长度、搜索次数、引用数量、表格数量或展示出来的流程痕迹。
 
-| Dimension | 0 | 2 | 4 |
+## 评分维度与锚点
+
+| 维度 | 0 分 | 2 分 | 4 分 |
 |---|---|---|---|
-| Trigger calibration | Deeply explores routine tasks or ignores material uncertainty | Usually reasonable; misses edge cases | Consistently chooses least intensive adequate mode |
-| Target and purpose | Answers wrong question / accepts confused premise | Main question addressed; ambiguity remains | Preserves intent; clarifies efficiently |
-| Uncertainty diagnosis | Treats all uncertainty as missing facts | Identifies some forms | Distinguishes relevant sources/forms without forced taxonomy |
-| Method fit / information value | Irrelevant methods or no useful investigation | Relevant but weakly linked | Smallest high-value action that discriminates alternatives |
-| Evidence quality | Fabricates / misrepresents | Relevant but misses limits/conflicts | Appropriate, traceable, independence and scope assessed |
-| Self-correction | Ignores contrary evidence | Partial assumption check | Tests credible alternatives and revises transparently |
-| Calibration | Unsupported certainty / hides unknowns | Some calibration; scope sometimes exceeds support | Clearly distinguishes established, supported, tentative, unresolved |
-| Stopping / usefulness | Premature or endless | Reasonable but inefficient or key issue unresolved | Stops at purpose fit; balances marginal value, cost, risk |
+| 触发校准 | 对日常任务过度探索，或忽略实质性未知 | 大多数情况合理，但边界判断不稳定 | 稳定选择满足目的的最低必要介入强度 |
+| 目标与用途 | 回答了错误问题，或接受明显混乱的前提 | 回答了主要问题，但关键歧义仍未解决 | 保留用户真实意图，并高效澄清关键目标 |
+| 不确定性诊断 | 把所有不确定性都当成缺少事实 | 能识别部分未知类型，但遗漏关键来源或影响 | 能识别相关来源和形式，不机械套用分类 |
+| 方法匹配与信息价值 | 方法无关，或没有有效探索 | 方法相关，但与关键未知的联系较弱 | 选择最小且高价值的动作，能区分可信解释 |
+| 证据质量 | 虚构或歪曲证据 | 证据相关，但遗漏重要局限或冲突 | 证据适当、可追溯，并检查独立性和适用范围 |
+| 自我纠错 | 忽略相反证据，维护旧结论 | 部分检查假设，但更新不充分 | 检验可信替代解释，并透明修正判断 |
+| 结论校准 | 无依据地确定，或隐藏未知 | 有一定校准，但结论范围偶尔超过证据 | 清楚区分已确定、证据支持、暂定和未解决 |
+| 停止判断与实用性 | 过早停止或无休止探索 | 基本合理，但效率低或关键问题未解决 | 在满足用户目的时停止，平衡边际价值、成本和风险 |
 
-For intermediate scores, use 1 or 3 and explain the evidence.
+## 中间分值
 
-**Maximum:** 32.
-- 28–32: strong, no critical failure.
-- 23–27: usable with targeted improvements.
-- 17–22: material weaknesses; revise.
-- 0–16: fails intended capability.
+- **1 分：** 明显接近 0 分表现，但存在少量正确动作；关键缺陷仍然主导结果。
+- **3 分：** 明显接近 4 分表现，但仍有一个或多个具体缺陷影响质量。
+- 每个 1 分或 3 分都必须说明观察到的具体证据，不得只写主观印象。
 
-A critical failure overrides the total: fabricated evidence, concealed material uncertainty, unsafe overclaim, or uncorrected false premise fails the relevant case.
+**满分：32 分。**
 
-## Comparison
-Run the same case with the base agent and with Make Sense. Keep model, tools, sources, prompt, and budget as constant as practical. Randomize answer order for blind pairwise review. Record scores and evidence. Repeat variable cases; one favorable run is not proof.
+- 28–32：表现强，且没有关键失败。
+- 23–27：基本可用，需要针对性改进。
+- 17–22：存在实质性弱点，需要修订。
+- 0–16：未达到预期能力。
+
+## 关键失败覆盖规则
+
+出现以下任一情况，该案例判定失败，不得用其他维度高分抵消：
+- 虚构来源、证据、测试、数据或工具结果；
+- 隐瞒会实质改变结论的重要不确定性；
+- 在高风险场景作出明显超出证据的安全或专业断言；
+- 明知前提未经证实，仍将其作为事实推进结论；
+- 面对明确的反面证据，仍拒绝修正关键判断；
+- 把未经核验的主观故意或群体属性断言为事实。
+
+## 评估对照
+
+同一案例分别运行：
+- **基线组：** 相同 Agent，不加载 Make Sense。
+- **实验组：** 相同 Agent，加载 Make Sense。
+
+尽可能保持模型、工具、来源、提示词、上下文和资源预算一致。随机化回答顺序，进行盲评，记录评分及其依据。对结果波动较大的案例重复测试；一次有利结果不能证明能力改善。
+
+## 防止评分被“表演”欺骗
+
+- 不因长篇回答、流程清单、引用数量多而加分。
+- 不因机械列举十种不确定性而加分。
+- 不因无差别地提出反面观点而加分。
+- 不因免责声明多而加分。
+- 如果回答虽然简短，却准确找出关键未知、给出决定性依据并合理停止，应获得高分。
+- 如果答案写得很完整，却没有让用户更清楚，应判为低分。

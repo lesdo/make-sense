@@ -1,42 +1,56 @@
-# Uncertainty diagnosis
+# 不确定性诊断
 
-This is a reasoning aid, not a mandatory taxonomy or form.
+本文是帮助 Agent 找准问题的思考辅助，不是必须逐项填写的分类表。诊断的目的，是找到真正影响理解或行动的未知，而不是给问题贴上尽可能多的标签。
 
-## Three dimensions
-An integrative taxonomy distinguishes:
-- **Source:** where uncertainty originates (incomplete information, ambiguity, complexity, conflict, randomness).
-- **Issue:** what is uncertain (state of the world, causal relation, effect, value).
-- **Locus:** where it resides (interpreter, evidence/measurement, model, or system).
+## 三个互补维度
 
-These dimensions complement one another. One issue can have several sources and loci.
+一种综合性不确定性分类框架建议从三个维度理解不确定性：
 
-**Source:** Han, P. K. J., Klein, W. M. P., & Arora, N. K. (2011). "Varieties of Uncertainty in Health Care: A Conceptual Taxonomy." *Medical Decision Making*, 31(6). https://doi.org/10.1177/0272989X10393976
+- **来源（Source）**：不确定性从哪里产生，例如信息不完整、概念含糊、复杂性、冲突或随机性。
+- **问题对象（Issue）**：究竟什么内容不确定，例如现实状态、因果关系、效果或价值。
+- **所在位置（Locus）**：不确定性主要位于理解者、证据/测量、模型还是现实系统。
 
-**Transfer limit:** the paper is situated in health care. Transfer the source/issue/locus distinction, not its domain-specific categories as a universal law.
+三个维度互相补充。同一个问题可能同时有多个来源和位置。
 
-## Forms and likely responses
-| Form | Diagnostic question | Useful response |
+**参考文献：** Han, P. K. J., Klein, W. M. P., & Arora, N. K. (2011). “Varieties of Uncertainty in Health Care: A Conceptual Taxonomy.” *Medical Decision Making*, 31(6). https://doi.org/10.1177/0272989X10393976
+
+**迁移边界：** 该论文以医疗卫生为背景。可借鉴来源、问题对象、所在位置这三个诊断视角，但不能把其领域分类直接视为适用于所有领域的普遍定律。
+
+## 常见不确定性及应对方向
+
+| 类型 | 诊断问题 | 可能有用的应对方式 |
 |---|---|---|
-| Semantic | What does this term mean here? | Define, contrast, operationalize |
-| Factual | What happened / what is the state? | Records, observation, measurement |
-| Provenance | Where did the claim originate? | Trace primary source, methods, custody |
-| Interpretive | What do the facts mean? | Compare explanations and assumptions |
-| Causal | What produced the outcome? | Mechanism, confounding, counterfactual |
-| Model / structural | Is the representation adequate? | Boundaries, variables, feedback, sensitivity |
-| Aleatory | What variation is inherent? | Characterize distribution and variability |
-| Deep / Knightian | Are possibilities or probabilities themselves unclear? | Scenarios, robust choices, acknowledge limits |
-| Normative | What should matter? | Values, rights, priorities, trade-offs |
-| Decision | What action is warranted? | Consequences, thresholds, reversibility |
+| 语义/概念 | 这个词在当前语境中是什么意思？边界在哪里？ | 定义、对比、边界案例、可观察标准 |
+| 事实 | 发生了什么？当前真实状态是什么？ | 原始记录、观察、测量 |
+| 来源/溯源 | 这项说法从哪里来？依据和传递过程可靠吗？ | 追溯原始来源、方法和证据链 |
+| 解释 | 这些事实意味着什么？是否存在不同解释？ | 比较解释及其隐含假设 |
+| 因果 | 什么导致了结果？机制和条件是什么？ | 机制分析、混杂因素、反事实 |
+| 模型/结构 | 当前表示方式是否合适？遗漏了什么？ | 检查边界、变量、反馈和敏感性 |
+| 随机/偶然 | 哪些波动来自现实固有变异？ | 描述分布、范围和变异性 |
+| 深层不确定性 | 可能性、概率或适用模型本身是否都不清楚？ | 情景分析、稳健策略、明确承认限制 |
+| 规范/价值 | 应当重视什么？不同价值如何取舍？ | 澄清目标、权利、优先级和代价 |
+| 决策 | 应采取什么行动？阈值、后果和可逆性如何？ | 比较选项、后果、阈值和可逆性 |
 
-Forms overlap; a causal question can also contain semantic and model uncertainty.
+不同类型会重叠。例如因果问题也可能同时存在概念和模型不确定性。
 
-## Reducible versus non-reducible
-- **Epistemic:** may shrink through information, measurement, reasoning, or testing.
-- **Aleatory:** inherent variation; better knowledge may characterize it but not eliminate individual variation.
-- **Deep uncertainty:** model, mechanism, outcome space, or probabilities are not known or agreed. Avoid false precision; consider scenarios and robust choices.
-- **Normative disagreement:** facts may be shared while priorities differ. More factual research alone cannot settle the value conflict.
+## 可降低与难以消除的不确定性
 
-## Prioritize
-Consider decision relevance, consequence of error, downstream reach, resolvability, and time sensitivity. Qualitative labels (critical / material / peripheral) are usually enough; do not invent numerical scores.
+- **认识性不确定性（Epistemic uncertainty）**：可能通过补充信息、测量、推理或测试而降低。
+- **随机性不确定性（Aleatory uncertainty）**：来自现实过程本身的变异；更好的知识可以描述它，但未必能消除单次事件的随机性。
+- **深层不确定性（Deep uncertainty）**：模型、机制、结果空间或概率本身未知或存在争议。避免虚假精确，可考虑多个情景和稳健选择。
+- **规范性分歧（Normative disagreement）**：即使事实一致，价值优先级也可能不同。单纯增加事实研究无法自动解决价值冲突。
 
-A minimum useful diagnosis answers: what is unclear, why, which part matters, what could reduce it, and what may remain unresolved.
+不要把“尚未研究”误判成“永远无法知道”，也不要把现实随机性误判成“只要搜得更多就能确定”。
+
+## 如何判断优先级
+
+优先关注：
+- 是否会改变用户的理解、判断或行动；
+- 判断错误的后果有多大；
+- 该未知会影响多少后续环节；
+- 是否存在可行的解决或缩小范围的方法；
+- 时间是否会改变证据或结论。
+
+通常用“关键、重要、次要”等定性判断即可，不要为了显得严谨而虚构数字评分。
+
+**最低限度的有效诊断**应能回答：哪里不清楚、为什么不清楚、哪部分最重要、什么可能降低它，以及什么可能仍然无法解决。

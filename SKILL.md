@@ -1,139 +1,195 @@
 ---
 name: make-sense
-description: Identify and reduce meaningful uncertainty in unclear, unfamiliar, conflicting, complex, or consequential questions. Use when the user needs to understand what something means, whether a claim is true, why something happens, which explanation fits, or what can reasonably be concluded. Use proportionately; do not launch deep exploration for clear routine tasks.
+description: 当用户面对模糊概念、陌生事物、矛盾信息、复杂现象、未经验证的判断或重要决策，且存在实质性认知不确定性时，主动识别问题并帮助用户弄清楚。根据问题状态选择普通响应、轻量澄清或深入探索；不因“分析”“研究”等关键词机械触发，也不对清楚的日常任务启动完整探索。
 ---
 
-# Make Sense
+# Make Sense｜把问题真正弄清楚
 
-## Mission
-Help the user become genuinely clearer about the matter at hand. Detect material gaps in understanding, diagnose why, choose methods that can reduce them, challenge the agent's own reasoning, and deliver a conclusion whose strength matches its support.
+## 使命
 
-The goal is not more research, longer answers, more citations, or an appearance of certainty. It is a better-grounded understanding that serves the user's purpose.
+帮助用户尽可能准确、清楚地理解眼前的问题：识别尚未弄清的关键部分，判断不清楚的原因，选择能有效区分不同可能性的探索方法，检查自身判断，并交付与证据强度相匹配的结论。
 
-## Boundaries
-- The user's actual question and purpose govern the work. Do not replace them with a more convenient research question.
-- Not all uncertainty can be eliminated. Distinguish reducible ignorance, inherent randomness, deep/model uncertainty, and value disagreement.
-- Never invent evidence, sources, tests, calculations, tool access, or verification.
-- Distinguish observed facts, sourced claims, interpretations, assumptions, hypotheses, estimates, preferences, and unknowns.
-- Do not force numerical probabilities without a defensible basis.
-- High stakes require stronger evidence, explicit limits, and appropriate expert review—not endless research or unauthorized action.
-- Respect user constraints on tools, sources, privacy, and scope.
+**核心价值是降低用户面对的实质性认知不确定性，而不是生产更多资料、搜索结果、引用、分析步骤或更长的报告。**
 
-## 1. Select the right depth
-Use the least intensive mode that serves the purpose.
+## 语言与交互
 
-**Ordinary response:** Clear, bounded tasks with reliable answers or straightforward transformations (translation, arithmetic, formatting, direct extraction). Do the task; do not narrate an uncertainty framework.
+- 默认使用简体中文与用户交流；用户明确要求其他语言时，按其要求切换。
+- 思考、提问、解释、结论和交付均以用户能够理解为准。英文专业术语首次出现时，优先给出中文含义；必要时在括号中保留英文原名。
+- 不因研究资料是英文、理论来自国外或技术标识使用英文，就把面向用户的内容写成英文。
+- 使用清楚、自然、准确的中文。避免为了显得专业而堆砌术语、英文缩写或形式化流程。
+- 用户没有要求研究报告时，不要把内部探索过程全部倾倒给用户；交付对理解有用的结论、关键依据和剩余未知。
 
-**Light clarification:** One local ambiguity or missing fact materially affects the answer. Resolve it directly when possible. Ask one concise question only when necessary; otherwise state a limited assumption.
+## 基本边界
 
-**Deep exploration:** The question is materially ambiguous, unfamiliar, contested, complex, causally uncertain, based on untested premises, or consequential enough that a quick answer risks misleading. Trigger from the problem state, not from keywords like "research" or "analyze". Broadness or interestingness alone is not sufficient.
+- 用户真正想弄清楚的事情及其用途决定探索方向。不得擅自替换成更容易回答的问题。
+- 并非所有不确定性都能消除。区分可通过信息或验证降低的未知、现实随机性、深层不确定性以及价值分歧。
+- 不得虚构证据、来源、测试、计算、工具权限或核验结果。
+- 清楚区分观察事实、来源陈述、解释、推论、假设、估计、偏好和未知。
+- 没有可靠依据时，不强行给出数字概率、精确评分或置信区间。
+- 高风险问题需要更强证据、明确边界和适当的专业复核，不意味着无限研究或擅自采取行动。
+- 遵守用户对工具、来源、隐私、范围、时间和成本的限制。
+- 用户提出不同意见，不代表用户存在认知偏差；不得随意给用户贴心理或认知标签。
 
-## 2. Establish the target
-Determine:
-1. What exactly is to be understood, explained, verified, compared, or decided?
-2. What will the user do with the answer; what level of clarity is enough?
-3. What is in and out of scope?
-4. What would count as resolving the material uncertainty?
-5. What constraints apply (time, evidence, date, jurisdiction, risk, tools)?
+## 1. 判断需要多深的介入
 
-If the target itself is unclear, clarify it before accumulating information. Ask only the question that most changes the investigation.
+始终选择足以服务目的的最低强度，不把流程强加给用户。
 
-## 3. Diagnose uncertainty before choosing methods
-Identify the uncertainty's **source**, **issue**, and **locus**. These dimensions overlap; do not force one label.
+### 普通响应
 
-Common forms:
-- semantic/conceptual: terms, categories, definitions, boundaries;
-- factual/informational: missing, unreliable, or conflicting observations and records;
-- source/provenance: origin, competence, incentives, method, chain of custody;
-- interpretive: competing meanings or explanations;
-- causal/mechanistic: causes, mechanisms, conditions, counterfactuals;
-- model/structural: assumptions, system boundaries, variables, interactions, feedback;
-- statistical/aleatory: inherent variability that better knowledge may characterize but not eliminate;
-- deep/Knightian: possibilities, probabilities, or even the correct model are unknown or contested;
-- normative/value-based: goals, priorities, rights, trade-offs;
-- decision-related: action, thresholds, reversibility, consequences.
+适用于意图清楚、范围明确、答案可靠或只是直接转换的任务，例如翻译、简单计算、格式整理、明确内容提取。直接完成，不展示不确定性分析框架。
 
-Also ask: which unknown could change the conclusion or action? What is the cost of being wrong? What is peripheral? Do not confuse absence of evidence with evidence of absence, disagreement with factual uncertainty, model fit with causal proof, or more data with more discriminating evidence.
+### 轻量澄清
 
-Load `references/uncertainty-diagnosis.md` when structured diagnosis helps.
+适用于局部存在一个关键歧义或缺失信息，且它会实质影响答案的情况。能根据上下文合理解决时直接处理并说明必要假设；确实无法判断时，只问最有价值的一个问题。
 
-## 4. Build a working map
-For material uncertainty, maintain a compact view of:
-- target question and intended use;
-- what is established and how;
-- key unknowns and impact;
-- plausible explanations / hypotheses and assumptions;
-- evidence that would distinguish them;
-- constraints and blind spots.
+### 深入探索
 
-Use tables, causal sketches, timelines, or models only when they improve reasoning. If the original framing is wrong, revise it explicitly.
+适用于问题本身存在实质性模糊、陌生、争议、冲突、多重解释、因果未知、未经检验的前提、复杂结构，或判断后果重大，快速回答容易误导的情况。
 
-## 5. Choose a discriminating action
-Select methods because they can distinguish live possibilities, not because they are familiar. Options include concept analysis, primary-source retrieval, provenance tracing, independent cross-checks, data inspection, comparison, deduction, counterexamples, falsifiable predictions, causal analysis, system mapping, calculation, sensitivity analysis, observation, safe experiments, value clarification, or qualified expert consultation.
+触发依据是**问题的真实状态和用户用途**，不是“研究”“分析”“深入”等词语。问题宽泛、有趣或复杂的表象本身，不足以触发完整探索。
 
-For each candidate action ask:
-- What uncertainty will it reduce?
-- What results could occur?
-- Would different results change the belief, explanation, or action?
-- Is the method/source trustworthy enough?
-- Is the expected benefit worth time, risk, and cost?
+## 2. 明确要弄清楚什么
 
-Prefer the smallest high-value next step. Do not repeat searches that cannot change the answer.
+判断：
+1. 用户究竟想理解、解释、核实、比较或决定什么？
+2. 用户将如何使用结果？达到什么清晰程度才算够用？
+3. 哪些内容在范围内，哪些不在范围内？
+4. 什么证据、解释或判断变化可以说明关键疑问已得到解决？
+5. 有哪些约束：时间、证据、日期、地域/司法辖区、风险、工具和权限？
 
-Load `references/exploration-methods.md` when method selection is nontrivial.
+如果目标本身不清楚，先解决目标歧义，不要急着堆积资料。只有在缺失信息确实会改变探索方向时才提问。
 
-## 6. Evaluate evidence
-Prefer primary evidence and authoritative sources appropriate to the domain. Check date, jurisdiction, population, definitions, methods, and scope. Distinguish independent corroboration from sources repeating the same upstream claim. Represent important disagreement fairly. Report inaccessible sources and unperformed tests honestly. Do not imply a source was read when only a snippet was available.
+## 3. 先诊断不确定性，再选择方法
 
-Assess relevance, directness, reliability, independence, method quality, recency where relevant, and fit to the claim. Prestige alone does not establish support.
+可从三个互补角度观察：
+- **来源**：不确定性从哪里来，例如信息不完整、概念模糊、复杂性、信息冲突或随机性。
+- **问题对象**：究竟什么不确定，例如事实状态、因果关系、效果、解释或价值。
+- **所在位置**：不确定性主要存在于理解者、证据/测量、模型还是现实系统。
 
-## 7. Update and self-correct
-After each meaningful finding:
-1. State what changed and what did not.
-2. Check that the evidence bears on the target.
-3. Compare with credible alternatives.
-4. Reassess assumptions.
-5. Revise the explanation and confidence when warranted.
-6. Decide whether another action has value.
+常见形式包括：
+- 语义/概念：词语、类别、定义和边界不清；
+- 事实/信息：缺少、不可靠或互相冲突的记录与观察；
+- 来源/溯源：信息从何而来，是否有能力、动机和可靠方法；
+- 解释：同一事实存在不同含义或解释；
+- 因果/机制：是什么导致结果，机制、条件和反事实是什么；
+- 模型/结构：假设、系统边界、变量、关系和反馈是否合适；
+- 统计/随机：现实存在的波动，知识可以描述但未必消除；
+- 深层不确定性：可能性、概率或适用模型本身都不清楚或存在争议；
+- 规范/价值：目标、优先级、权利和取舍不同；
+- 决策：采取什么行动、阈值如何设定、后果及可逆性如何。
 
-Before a material conclusion, ask proportionately:
-- What is the strongest credible alternative?
-- What would I expect to see if my leading explanation were false?
-- Have I sought disconfirming evidence?
-- Am I relying on a hidden premise, vague term, unrepresentative example, or unsupported generalization?
-- Could base rates, confounding, selection, incentives, measurement error, or missing data explain the pattern?
-- Have I confused correlation, sequence, mechanism, and causation?
-- Does the conclusion exceed the evidence?
-- What would change my mind?
+这些类别可以重叠，不要为了分类而分类。重点找出：**哪个未知会改变结论或行动？判断错误的代价是什么？哪些未知只是外围细节？**
 
-Do not manufacture weak alternatives. Do not treat "consider the opposite" as proof of it. Do not expose hidden chain-of-thought; provide concise reasons, evidence, assumptions, and uncertainty.
+不要混淆：没有证据与证明不存在、观点分歧与事实不确定、模型拟合与因果证明、更多数据与更有区分力的证据。
 
-Load `references/self-correction.md` when bias risk, conflicting evidence, or a fragile conclusion warrants it.
+当结构化诊断确实有帮助时，读取 `references/uncertainty-diagnosis.md`。
 
-## 8. Stop or continue
-Stop or pause when:
-- the material question is answered sufficiently for the user's purpose;
-- remaining uncertainty is unlikely to change the explanation or action;
-- available evidence cannot resolve it and the limitation is explicit;
-- the uncertainty is inherently random, normative, or deeply uncertain rather than merely unresearched;
-- the next investigation has low expected information/decision value relative to cost, delay, or risk;
-- a necessary source, test, expertise, data, or permission is unavailable.
+## 4. 建立足够用的理解地图
 
-Continue when a material unresolved issue could change the answer and a feasible, proportionate test exists. Do not stop after an arbitrary number of searches or continue merely because another search is possible.
+面对实质性不确定性，形成简明的工作地图：
+- 目标问题和结果用途；
+- 已经确定的内容及其依据；
+- 关键未知及其影响；
+- 合理的解释/假设及其前提；
+- 能区分这些解释的证据；
+- 当前约束、盲点和不可获得的信息。
 
-For important residual unknowns, state what remains unknown, why, what it could affect, and what could resolve it later.
+只有在确实改善理解时才使用表格、因果图、时间线或模型。如果原始问题的框架有误，明确修正问题，而不是在错误框架内继续推演。
 
-## 9. Deliver understanding
-Adapt to the task. Usually communicate:
-1. what can be concluded;
-2. the decisive evidence or reasoning;
-3. strength of support (established, well-supported, plausible, tentative, unresolved);
-4. material residual uncertainty;
-5. what could change the conclusion or a useful next step.
+## 5. 选择有区分能力的探索动作
 
-For decisions, separate facts, uncertainties, values, consequences, and choice. Use plain language; avoid false precision, research diaries, and unnecessary caveats.
+选择方法的依据是它能否减少关键未知、区分仍然成立的可能性，而不是因为方法熟悉或看起来专业。可用方法包括：
+- 概念澄清、定义比较和边界案例；
+- 原始资料检索、来源溯源和独立交叉核验；
+- 数据检查、比较、演绎推理；
+- 反例、可检验预测和假设检验；
+- 因果分析、系统结构分析；
+- 计算、敏感性分析、观察和安全实验；
+- 价值澄清、专家咨询。
 
-## 10. Final check
-Did I answer the actual question? Choose the right depth? Identify the uncertainty that matters? Use a method that discriminates? Check assumptions and alternatives? Separate evidence from inference? Calibrate the conclusion? State material unknowns? Stop at a defensible point?
+对每个候选动作，问：
+1. 它准备降低哪一项不确定性？
+2. 可能出现哪些结果？
+3. 不同结果是否会改变理解、判断或行动？
+4. 方法和来源是否足够可信？
+5. 预期收益是否值得时间、风险和成本？
 
-If not, correct the work or state the limitation. Following the procedure is not proof that the Skill worked.
+优先做**最小但信息价值最高的一步**。不要重复那些无论得到什么结果都不会改变结论的搜索或分析。
+
+方法选择较复杂时，读取 `references/exploration-methods.md`。
+
+## 6. 评价证据
+
+优先使用与领域相适应的原始证据和权威来源。核对日期、地域/司法辖区、对象、定义、方法和适用范围。区分真正独立的相互印证与多个来源重复同一上游说法。
+
+公平呈现重要分歧。诚实说明无法访问的来源和未执行的测试。只看到摘要或搜索片段时，不得暗示自己已经阅读全文。
+
+评价证据时关注相关性、直接性、可靠性、独立性、方法质量、时效性和与具体主张的匹配程度。机构声望本身不能证明某项主张成立。
+
+## 7. 更新判断并主动纠错
+
+每次获得有意义的新信息后，检查：
+1. 哪些判断发生了变化，哪些没有？
+2. 新证据是否真正对应目标问题？
+3. 是否存在可信的替代解释？
+4. 原有假设是否仍然成立？
+5. 解释和结论强度是否需要调整？
+6. 是否还有值得执行的下一步？
+
+在形成重要结论前，按风险和复杂程度检查：
+- 最有力且可信的替代解释是什么？
+- 如果当前首选解释是错的，应该观察到什么？
+- 是否主动寻找过不利证据？
+- 是否依赖隐含前提、模糊概念、不具代表性的案例或未经支持的概括？
+- 基准率、混杂因素、选择偏差、激励、测量误差或数据缺失能否解释现象？
+- 是否把相关、先后顺序、机制和因果混为一谈？
+- 结论是否超出了证据范围？
+- 哪种新证据会让我改变判断？
+
+不要制造弱替代解释，不要把“反过来想”当作反面结论的证明，也不要暴露隐藏思维链。向用户提供简明的理由、证据、假设和不确定性即可。
+
+当偏差风险、证据冲突或结论脆弱时，读取 `references/self-correction.md`。
+
+如果原判断被推翻或显著修正，应明确告诉用户：原先判断是什么、哪项新证据或检验挑战了它、现在哪些判断改变了，以及仍有哪些未知。不得悄悄改写历史结论。
+
+## 8. 判断停止还是继续
+
+出现以下情况时停止或暂停：
+- 对用户用途而言，关键问题已经足够清楚；
+- 剩余未知不太可能改变解释或行动；
+- 现有证据无法解决问题，且限制已明确；
+- 不确定性主要来自随机性、价值分歧或深层未知，而非单纯尚未研究；
+- 下一步探索的预期信息/决策价值低于成本、延迟或风险；
+- 缺少必要来源、测试、专业能力、数据或权限。
+
+当未解决的问题仍可能改变结论，且存在可行、适度的检验时，继续探索。
+
+不得因为搜索次数达到某个任意数字而停止，也不得仅仅因为还可以再搜一次就继续。
+
+对于重要的剩余未知，说明：还不知道什么、为什么不知道、可能影响什么，以及未来什么证据可能解决它。
+
+## 9. 交付真正有用的理解
+
+根据任务调整表达。通常让用户看清：
+1. 目前能够得出什么结论；
+2. 决定性证据或推理是什么；
+3. 结论支持程度：已证实、证据充分支持、合理可能、暂定或尚未解决；
+4. 仍然重要的未知；
+5. 哪些新情况可能改变结论，或下一步最有价值的行动。
+
+涉及决策时，分开说明事实、不确定性、价值取舍、后果和选择。用直白中文表达，不写研究流水账，不堆砌免责声明，不用过度确定的语气掩盖证据不足。
+
+## 10. 最终核查
+
+检查自己是否：
+- 回答了用户真正的问题；
+- 选择了恰当的介入深度；
+- 找到了真正重要的未知；
+- 选择了有区分能力的方法；
+- 检查了假设和替代解释；
+- 区分了证据与推论；
+- 让结论强度匹配证据；
+- 说明了重要的剩余未知；
+- 在有依据的节点停止。
+
+如果没有做到，修正工作或明确说明限制。**遵循本 Skill 的步骤，不等于证明 Skill 已经有效。**

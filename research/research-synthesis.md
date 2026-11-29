@@ -1,65 +1,85 @@
-# Research synthesis and design rationale
+# 研究综述与设计依据
 
-This synthesis records what mature practices contribute, what Make Sense adopts, and where transfer must be limited. It is not a claim that one theory solves general-purpose understanding.
+本文记录 Make Sense 借鉴了哪些成熟理论和实践、采用了什么内容，以及迁移时必须注意的适用条件和局限。它不声称任何单一理论能够解决所有领域的通用认知问题。
 
-## 1. Agent Skill architecture: progressive disclosure
-**Sources**
-- Anthropic, Agent Skills overview: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview
-- Anthropic, Equipping agents with Agent Skills: https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills
+## 1. Agent Skill 架构：渐进式披露
 
-**Contribution:** small metadata entry point, main instructions, and linked references loaded only when needed.
+**参考来源**
+- Anthropic，Agent Skills 概览：https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview
+- Anthropic，Equipping agents with Agent Skills：https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills
 
-**Adopted:** one root `SKILL.md`, concise metadata, and focused references. No custom runtime is required.
+**贡献：** 通过简洁的入口元数据、核心指令和按需读取的参考资料组织能力，减少不必要的上下文负担。
 
-**Limit:** packaging and context management do not prove reasoning quality. Portability depends on host support for the Skill format and file access.
+**Make Sense 的采用：** 使用一个根目录 `SKILL.md` 作为完整核心入口，并将不确定性诊断、探索方法、自我纠错拆分为聚焦的参考文件。不要求额外自定义运行时。
 
-## 2. Uncertainty taxonomy: diagnose before acting
-**Source:** Han, P. K. J., Klein, W. M. P., & Arora, N. K. (2011), "Varieties of Uncertainty in Health Care: A Conceptual Taxonomy." https://doi.org/10.1177/0272989X10393976
+**适用边界：** 文件组织和上下文管理不能证明推理质量。不同宿主对 Skill 格式、文件访问和加载方式的支持并不相同。
 
-**Contribution:** uncertainty can be characterized by source, issue, and locus; distinct forms may require distinct responses.
+## 2. 不确定性分类：先诊断，再行动
 
-**Adopted:** diagnose those three dimensions and distinguish semantic, factual, interpretive, causal, model, aleatory, deep, normative, and decision uncertainty.
+**参考来源：** Han, P. K. J., Klein, W. M. P., & Arora, N. K. (2011). “Varieties of Uncertainty in Health Care: A Conceptual Taxonomy.” https://doi.org/10.1177/0272989X10393976
 
-**Limit:** the paper is health-care-specific. Transfer the diagnostic structure, not all domain categories as universal.
+**贡献：** 从不确定性的来源、问题对象和所在位置等维度进行描述；不同形式的不确定性可能需要不同应对方式。
 
-## 3. Critical thinking and scientific inquiry
-**Contribution:** critical-thinking practice checks clarity, accuracy, relevance, assumptions, logic, depth, breadth, and fairness. Scientific inquiry emphasizes testable claims, observations, predictions, and revision.
+**Make Sense 的采用：** 采用这三个诊断视角，并结合语义、事实、解释、因果、模型、随机、深层、规范和决策等常见形式。
 
-**Adopted:** clarify the target; distinguish evidence from inference; expose assumptions; compare credible alternatives; seek discriminating observations; revise when evidence changes.
+**适用边界：** 论文以医疗卫生为具体领域。迁移的是诊断视角，不是将所有领域分类照搬为普遍定律。
 
-**Limit:** not every meaningful question is experimentally testable. Historical, interpretive, and ethical questions need methods suited to their subject. Falsifiability is not a universal test for all claims.
+## 3. 批判性思维与科学探究
 
-## 4. Value of information and stopping
-**Source:** Bhattacharjya, D. & Deleris, L. A. (2014), "The Value of Information in Some Variations of the Stopping Problem." *Decision Analysis*, 11(3), 189–203. https://doi.org/10.1287/deca.2014.0298
+**理论贡献：** 批判性思维关注清晰度、准确性、相关性、假设、逻辑、深度、广度和公平性；科学探究强调可检验主张、观察、预测和根据证据修正。
 
-**Contribution:** information has value relative to the decisions/outcomes it could change; stopping is part of sequential investigation.
+**Make Sense 的采用：** 澄清目标，区分证据与推论，揭示假设，比较可信替代解释，寻找有区分能力的观察，并在证据变化时更新判断。
 
-**Adopted:** assess whether another action could materially change understanding or action relative to cost, delay, and risk. Separate sufficient understanding from certainty.
+**适用边界：** 并非所有有意义的问题都能通过实验检验。历史、解释和伦理问题需要适合其对象的方法。可证伪性不是判断所有主张的通用唯一标准。
 
-**Limit:** formal expected-value calculations need defensible probabilities, utilities, and decision structure. Use qualitative reasoning when unavailable.
+## 4. 信息价值与停止判断
 
-## 5. Evaluation-driven development
-**Sources**
-- OpenAI, Evaluation best practices: https://developers.openai.com/api/docs/guides/evaluation-best-practices
-- OpenAI, Evaluate agent workflows: https://developers.openai.com/api/docs/guides/agent-evals
+**参考来源：** Bhattacharjya, D. & Deleris, L. A. (2014). “The Value of Information in Some Variations of the Stopping Problem.” *Decision Analysis*, 11(3), 189–203. https://doi.org/10.1287/deca.2014.0298
 
-**Contribution:** define objectives, build representative datasets, specify task-specific graders, compare iterations, include edge/adversarial cases, and inspect traces for workflow failures. Numerical scores need qualitative review.
+**贡献：** 信息的价值取决于它可能改变的决策和结果；停止是序贯探索的一部分。
 
-**Adopted:** separate trigger evaluation from capability evaluation; use scenarios, explicit anchors, baseline comparison, pass/fail gates, and regression cases.
+**Make Sense 的采用：** 判断新增探索是否可能实质改变理解或行动，并与成本、延迟和风险比较；区分“足以理解”和“绝对确定”。
 
-**Limit:** model graders can be biased by verbosity, order, and evaluator assumptions. Automated scores cannot replace expert review. OpenAI documentation notes deprecation of its Evals platform, so this repository keeps portable evaluation specifications rather than depending on one hosted product.
+**适用边界：** 正式期望价值计算需要可靠概率、效用和决策结构。缺少这些输入时采用定性分析。
 
-## 6. Integrated design
-These practices solve different problems:
-| Practice | Question | Use |
+## 5. 评估驱动开发
+
+**参考来源**
+- OpenAI，Evaluation best practices：https://developers.openai.com/api/docs/guides/evaluation-best-practices
+- OpenAI，Evaluate agent workflows：https://developers.openai.com/api/docs/guides/agent-evals
+
+**贡献：** 明确评估目标，构建有代表性的测试集，定义任务相关评分标准，比较迭代版本，加入边界和对抗案例，并检查执行轨迹中的失败原因。数值评分仍需结合定性审查。
+
+**Make Sense 的采用：** 将触发判断与实际理解能力分开评估；使用场景案例、明确评分锚点、基线对照、关键失败门槛和回归案例。
+
+**适用边界：** 模型评分可能受到回答长度、顺序和评估者假设影响。自动评分不能替代专业审阅。具体托管平台和产品会变化，因此仓库保留可移植的评估规范，不依赖单一平台。
+
+## 6. 综合设计
+
+这些实践解决的是不同问题，不能互相替代：
+
+| 实践 | 解决的问题 | 在 Make Sense 中的用途 |
 |---|---|---|
-| Progressive disclosure | How package capability? | Small core, on-demand references |
-| Uncertainty taxonomy | What kind of uncertainty? | Diagnose before method selection |
-| Critical thinking | Is framing/reasoning sound? | Audit assumptions and inference |
-| Scientific inquiry | What observation tests this? | Discriminating tests and revision |
-| Value of information | Is more exploration worth it? | Proportionate exploration and stopping |
-| Evaluation-driven development | Does it perform better? | Separate trigger and capability tests |
+| 渐进式披露 | 如何组织能力与上下文？ | 精简核心指令，按需加载参考资料 |
+| 不确定性分类 | 不清楚的究竟是什么？ | 先诊断，再选方法 |
+| 批判性思维 | 问题框定和推理是否可靠？ | 检查假设和推论 |
+| 科学探究 | 什么观察可以检验解释？ | 区分性测试和证据更新 |
+| 信息价值 | 是否值得继续探索？ | 控制探索强度和停止时机 |
+| 评估驱动开发 | 能力是否真正改善？ | 分离触发测试和能力测试 |
 
-Integrated loop: **Target → Diagnose → Select discriminating action → Gather evidence → Update → Challenge → Stop or continue → Deliver calibrated understanding.**
+综合工作循环：
 
-This is adaptive, not a rigid checklist. User purpose and uncertainty structure determine which parts are needed.
+**明确目标 → 诊断未知 → 选择区分性行动 → 获取证据 → 更新判断 → 反向检验 → 停止或继续 → 交付可信理解。**
+
+这是一种自适应工作方式，不是僵化清单。用户目的和不确定性的实际结构决定哪些环节需要使用。
+
+## 7. 不能由理论综述替代的验证
+
+理论合理、结构完整、文档规范，都不能证明 Agent 实际表现良好。仍然需要：
+- 同一案例在有无 Skill 条件下的可比运行；
+- 普通任务与高不确定性任务的触发校准；
+- 错误前提、诱导确认、虚假来源和矛盾证据等压力测试；
+- 新证据出现后的判断修正测试；
+- 对评分者偏差和测试集过拟合的检查。
+
+在这些测试真实执行之前，不得宣称 Make Sense 已经提升能力。

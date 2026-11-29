@@ -1,10 +1,14 @@
-# Changelog
+# 变更记录
 
-## Initial foundation
-- Added repository overview and design principles.
-- Added the first portable Make Sense Skill specification.
-- Added focused references for uncertainty diagnosis, exploration methods, and self-correction.
-- Added research synthesis with source applicability and transfer limits.
-- Added separate trigger and capability cases, scoring rubric, and baseline protocol.
+## 中文化与第一轮能力验证准备
 
-No performance claim has been made. Baseline comparison and iterative validation remain required.
+- 将核心 Skill、项目说明、参考资料、研究综述、测试案例和评估规范统一改为简体中文。
+- 在核心 Skill 中明确中文交互要求，保留必要的英文技术标识和原始文献标题。
+- 强化按问题状态触发的三级响应，避免因关键词或问题宽泛而机械启动深入探索。
+- 明确不确定性分类是辅助工具，不是强制填写的流程表。
+- 增加判断被新证据推翻时的透明修正要求。
+- 扩展中文触发案例、认知能力案例和对抗性测试维度。
+- 细化评分锚点、关键失败项、测试证据等级和回归要求。
+- 明确静态检查、模拟推演和真实 Agent 实测不可混为一谈。
+
+本次更新完成文档和测试规范建设，不代表真实 Agent 能力评估已经通过。后续仍需在可控条件下执行有无 Skill 对照测试。

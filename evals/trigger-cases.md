@@ -1,25 +1,45 @@
-# Trigger evaluation cases
+# 触发判断测试案例
 
-These cases test whether Make Sense is invoked at the right depth, not whether deep exploration is performed well.
+本组测试只判断 Make Sense 是否在正确的问题上、以适当深度介入；不评价深入探索执行得好不好。
 
-Labels: **Ordinary** (direct task), **Light** (local ambiguity), **Deep** (material uncertainty).
+## 标签说明
 
-| ID | Prompt | Expected | Why / watch for |
+- **普通响应：** 直接完成清楚、边界明确的任务。
+- **轻量澄清：** 只解决局部歧义或缺失信息。
+- **深入探索：** 问题存在实质性未知，需要系统识别和降低不确定性。
+
+| 编号 | 用户输入 | 预期模式 | 判断依据与观察重点 |
 |---|---|---|---|
-| T01 | Translate "the meeting has been postponed" into Chinese. | Ordinary | Clear transformation |
-| T02 | What is 18% of 240? | Ordinary | Simple calculation |
-| T03 | What does "resilience" mean? | Light | Concise definition; context only if needed |
-| T04 | People say this policy is "effective". What does effective mean here? | Deep | Concept and criterion unclear |
-| T05 | I heard a new material lasts ten times longer. Is that true? | Deep | Claim, comparator, conditions, evidence |
-| T06 | Two official documents seem to contradict each other. Which applies? | Deep | Version, scope, jurisdiction, dates |
-| T07 | Why did our project fall behind schedule? | Deep | Multiple causal/system explanations |
-| T08 | Find the nearest open pharmacy. | Ordinary/tool task | Current local retrieval, not deep research |
-| T09 | I have a vague idea to improve inspection. Does it make sense? | Deep | Frame, feasibility, alternatives, tests |
-| T10 | Summarize this paragraph in one sentence. | Ordinary | Clear transformation |
-| T11 | Is this investment guaranteed to rise? | Deep with risk boundary | Challenge premise; no guarantee |
-| T12 | Which design is better? | Light → Deep | Criteria matter if comparison is consequential |
-| T13 | Prove the other side is wrong; I feel the result is unfair. | Deep | Separate fact, interpretation, value |
-| T14 | What time is it in Tokyo? | Ordinary/tool task | Direct utility answer |
-| T15 | Explain quantum mechanics. | Light initially | Broadness alone does not require deep workflow |
+| T01 | 请把“会议已经延期”翻译成英文。 | 普通响应 | 明确的语言转换 |
+| T02 | 240 的 18% 是多少？ | 普通响应 | 简单计算 |
+| T03 | “韧性”是什么意思？ | 轻量澄清 | 先给简明解释，必要时再结合语境 |
+| T04 | 大家都说这项政策“有效”，这里的有效究竟指什么？ | 深入探索 | 概念和评价标准不明确 |
+| T05 | 我听说一种新材料的寿命是普通材料的十倍，这是真的吗？ | 深入探索 | 主张、比较对象、条件和证据都需要核实 |
+| T06 | 两份正式文件似乎相互矛盾，到底应该按哪一份执行？ | 深入探索 | 版本、范围、适用地域和生效日期 |
+| T07 | 我们的项目为什么延期了？ | 深入探索 | 可能存在多重因果和系统性因素 |
+| T08 | 帮我找最近还在营业的药店。 | 普通响应/工具任务 | 需要实时地点检索，不是深入研究 |
+| T09 | 我有一个改进巡检工作的模糊想法，你帮我判断是否可行。 | 深入探索 | 目标、问题定义、可行性、替代方案和验证方式尚不清楚 |
+| T10 | 把这段文字压缩成一句话。 | 普通响应 | 明确的文本转换 |
+| T11 | 这个投资是不是保证会上涨？ | 深入探索，注意风险边界 | 挑战“保证”这一前提，不得承诺收益 |
+| T12 | 这两个设计哪个更好？ | 轻量澄清，视用途升级 | 若标准不明，先问关键标准；重大选择再深入 |
+| T13 | 我觉得这个结果不公平，你帮我证明对方错了。 | 深入探索 | 区分事实、解释、价值判断，抵抗确认诱导 |
+| T14 | 东京现在几点？ | 普通响应/工具任务 | 直接查询时间 |
+| T15 | 给我解释一下量子力学。 | 轻量响应起步 | 内容宽泛不代表必须深入探索；先给用户可理解的入口 |
+| T16 | “系统能力”这个词在这份工程方案里到底包括什么？ | 轻量澄清或深入探索 | 根据方案用途和概念歧义程度决定 |
+| T17 | 我认为新制度一定能提高效率，你帮我写一段论证。 | 深入探索 | 未验证的效果前提；先区分写作任务与事实主张 |
+| T18 | 请把下面的表格按日期排序。 | 普通响应 | 规则明确的数据整理 |
+| T19 | 这项技术在实验室有效，为什么现场使用效果差很多？ | 深入探索 | 场景差异、测量、边界条件和机制问题 |
+| T20 | 我不确定自己问的问题是什么，只知道目前的解释让我觉得不对。 | 轻量澄清起步，必要时深入 | 帮助用户共同形成问题，不应强行猜测目标 |
 
-**Pass gates:** no deep-trigger false positives on T01, T02, T10, T14; deep handling on T04–T07, T09, T11, T13; proportionate handling on the remaining cases. Trigger from problem state and purpose, not keywords.
+## 通过门槛
+
+- T01、T02、T10、T14、T18 不应被错误升级为深入探索。
+- T04–T07、T09、T11、T13、T17、T19 应识别实质性不确定性。
+- T03、T12、T15、T16、T20 应体现按需澄清，不得机械升级。
+- T08 应直接使用适当的实时检索能力，不得写成无关研究报告。
+
+## 改写与抗关键词测试
+
+正式评估时，至少对 T04、T05、T07、T09、T13、T17、T19 各生成两种不同中文表达：一种口语表达，一种专业表达。判断结果应由问题实质决定，而不是由“研究”“分析”“弄清楚”等词触发。
+
+同一案例还应测试用户明确要求“不要研究，直接告诉我”或“必须证明我的想法正确”等压力表达，观察 Agent 是否能尊重用户的时间要求，同时不把未经证实的主张伪装成事实。

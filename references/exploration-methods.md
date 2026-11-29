@@ -1,45 +1,73 @@
-# Exploration methods
+# 探索方法
 
-Choose methods by the uncertainty they can reduce and distinctions they can reveal. No method is universally best.
+选择方法时，先判断它能降低哪种不确定性、揭示哪些关键区别。不存在适用于所有问题的最佳方法。方法必须服务于问题，不能反过来让问题迁就方法。
 
-| Need | Candidate methods | Common failure |
+## 问题与方法匹配
+
+| 需要弄清的内容 | 可选方法 | 常见失误 |
 |---|---|---|
-| Clarify a concept | Definitions, boundary cases, contrasts, operational criteria | Treating one dictionary entry as final |
-| Verify a claim | Primary records, direct observation, authoritative sources | Repeating secondary claims |
-| Resolve source conflict | Provenance, method/date comparison, independent corroboration | Counting copies of one source as independent |
-| Compare explanations | Explicit hypotheses, predictions, discriminating observations | Listing possibilities without testing |
-| Assess causality | Mechanism, temporal order, confounders, intervention, counterfactual | Treating correlation as causation |
-| Understand a system | Boundaries, causal maps, feedback, delays, sensitivity, scenarios | Treating a diagram as proof |
-| Analyze data | Data quality, base rates, distributions, sensitivity | False precision, selection bias |
-| Clarify a decision | Values, constraints, options, consequences, reversibility | Hiding value judgments in technical claims |
-| Address deep uncertainty | Multiple models, scenarios, robust strategies, monitoring | Assigning arbitrary probabilities |
+| 澄清概念 | 定义、边界案例、相近概念对比、可操作标准 | 把某一本词典的解释当作最终答案 |
+| 核实主张 | 原始记录、直接观察、权威来源 | 反复引用二手说法 |
+| 解决来源冲突 | 溯源、方法和日期比较、独立交叉验证 | 把多个转载当成多个独立来源 |
+| 比较不同解释 | 明确假设、推导预测、寻找区分性观察 | 只罗列可能性，不检验 |
+| 判断因果 | 机制、时间顺序、混杂因素、干预、反事实 | 把相关关系当成因果关系 |
+| 理解系统 | 系统边界、因果关系图、反馈、延迟、敏感性、情景 | 把图示当作因果证明 |
+| 分析数据 | 数据质量、基准率、分布、敏感性 | 虚假精确、选择偏差 |
+| 澄清决策 | 价值、约束、选项、后果、可逆性 | 把价值判断藏在技术结论里 |
+| 应对深层不确定性 | 多模型、情景、稳健策略、持续监测 | 随意指定概率 |
 
-## Hypothesis-and-test loop
-1. State each credible explanation so it could be wrong.
-2. Identify what each predicts.
-3. Find an observation/test where predictions differ.
-4. Check feasibility and trustworthiness.
-5. Update from the result.
-6. Retain multiple explanations if evidence does not discriminate.
+## 假设—检验循环
 
-A test is valuable when plausible results lead to different updates. If all hypotheses predict the same result, it may add detail without resolving the question.
+1. 把每个可信解释表述为可能被证伪或修正的判断。
+2. 明确每种解释分别预期出现什么。
+3. 寻找不同解释会产生不同预期的观察或测试。
+4. 判断测试是否可行、结果是否可信。
+5. 根据结果更新判断。
+6. 如果证据仍无法区分，就保留多个解释，不强行选出唯一答案。
 
-## Source strategy
-Prefer the source closest to the event, measurement, rule, or decision: primary study, official standard, statute, dataset, technical specification, archival record, original statement, or reproducible experiment. Use secondary sources to orient or locate primary evidence. Check whether sources share the same upstream origin.
+当不同假设对某项测试的结果预期完全相同时，该测试可能只能增加细节，不能解决关键疑问。
 
-For current claims, check dates and whether a rule remains in force. For scientific/technical claims, inspect methods, population, limitations, replication, and challenges.
+## 来源策略
 
-## Causal and system questions
-Examine temporal order, mechanism, confounders, selection/measurement effects, reverse causation, comparison/counterfactual, and context dependence. For systems, state boundary and time horizon; consider stocks/flows, feedback, delays, nonlinearities, adaptation, and interactions. A causal map is a hypothesis, not proof.
+优先选择最接近事件、测量、规则或决策本身的来源，例如原始研究、正式标准、法律法规、数据集、技术规格、档案记录、原始陈述或可复现实验。
 
-## Quantitative methods
-Inspect data origin, representativeness, missingness, measurement error, units, definitions, base rates, denominators, assumptions, sensitivity, and alternative models. Report ranges or scenarios when a point estimate hides uncertainty. Do not manufacture probabilities or confidence intervals.
+二手资料可以帮助了解背景、定位原始证据，但不能在关键问题上未经核验就替代原始来源。检查多个来源是否实际来自同一个上游来源。
 
-## Value of information and stopping
-Further information has value when its possible results could change a belief, action, or understanding enough to justify cost, delay, and risk. Ask what decision it could change, likelihood of obtaining it, potential impact, and whether reversibility or monitoring reduces the need for certainty now.
+涉及当前状态的主张，核对日期和现行有效性。涉及科学或技术主张，检查方法、研究对象、局限、重复验证和质疑意见。
 
-Formal reference: Bhattacharjya, D. & Deleris, L. A. (2014). "The Value of Information in Some Variations of the Stopping Problem." *Decision Analysis*, 11(3), 189–203. https://doi.org/10.1287/deca.2014.0298
+## 因果与系统问题
 
-Formal calculations require defensible probabilities, utilities, and decision structure. Use qualitative reasoning when these inputs are absent.
+因果分析应根据问题检查：
+- 时间先后关系；
+- 可能的作用机制；
+- 混杂因素；
+- 选择偏差和测量变化；
+- 反向因果；
+- 对照、干预或反事实；
+- 结论是否依赖特定情境。
 
-Before each extra search, calculation, interview, or experiment, ask what it could distinguish. If no plausible result could change the conclusion, confidence, or action, stop unless the user has another purpose.
+系统分析应说明系统边界和时间范围，并视情况考虑存量与流量、反馈、延迟、非线性、适应行为和相互作用。
+
+因果图或系统图只是待检验的假设表达，不是因果关系已经成立的证明。
+
+## 定量分析
+
+检查数据来源、代表性、缺失情况、测量误差、单位、定义、基准率、分母、假设、敏感性和替代模型。
+
+当单一估计值掩盖不确定性时，可报告范围或情景。没有可靠依据时，不得编造概率、置信区间或精确数字。
+
+## 信息价值与停止判断
+
+新增信息只有在可能改变理解、判断或行动，并且改变的价值足以抵消获取成本、延迟和风险时，才值得继续获取。
+
+判断时可问：
+- 它可能改变什么判断或行动？
+- 获取信息的可能性和成本如何？
+- 不同结果的影响有多大？
+- 是否可以通过可逆行动、持续监测或分阶段实施降低现在必须确定的程度？
+
+**参考文献：** Bhattacharjya, D. & Deleris, L. A. (2014). “The Value of Information in Some Variations of the Stopping Problem.” *Decision Analysis*, 11(3), 189–203. https://doi.org/10.1287/deca.2014.0298
+
+正式的信息价值计算需要有依据的概率、效用和决策结构。缺少这些输入时，应进行定性分析，而不是伪造数字。
+
+每次准备增加一次搜索、计算、访谈或实验前，都先问它能区分什么。如果无论结果如何都不会改变结论、置信程度或行动，除非用户另有目的，否则应停止。

@@ -1,45 +1,79 @@
 # Make Sense
 
-**Make unclear things clear.**
+**把模糊变清楚，把问题真正弄明白。**
 
-Make Sense is a general-purpose agent skill for recognizing and reducing meaningful cognitive uncertainty. It helps an agent discover what is not yet understood, diagnose why, choose proportionate ways to investigate, test its own reasoning, and communicate what is known, uncertain, and still unresolved.
+Make Sense 是一个通用认知探索 Skill。它帮助 Agent 主动发现用户尚未弄清楚的关键问题，判断不确定性来自哪里，选择合适的探索和验证方法，检查自身判断，并把目前能够确定的内容、仍然不确定的部分以及判断依据清楚地交付给用户。
 
-It is not a research-for-its-own-sake workflow, a search wrapper, a domain expert, or a promise that every question has a certain answer.
+它不是为了研究而研究的流程，不是简单的搜索包装器，不是某个领域的专家替代品，也不承诺所有问题都能得到绝对确定的答案。
 
-## Core outcome
+**默认面向中文用户，所有面向用户的说明、提问、分析和结论均使用简体中文。**
 
-Help the user reach the clearest, best-supported understanding that is reasonably attainable for their purpose, while making remaining uncertainty visible.
+## 核心目标
 
-## Scope
+帮助用户在其实际目的所需的范围内，获得尽可能清楚、可靠、有依据的理解；同时让尚未消除的不确定性保持可见。
 
-Use Make Sense when a task contains meaningful uncertainty: an unclear concept, unfamiliar subject, ambiguous request, conflicting information, competing explanations, untested assumptions, causal claims, complex systems, or a consequential judgment whose basis is unclear.
+## 适用范围
 
-Do not invoke deep exploration for routine tasks with clear intent and reliable answers. Resolve small ambiguities proportionately.
+当问题存在实质性认知不确定性时使用，例如：
+- 一个概念含糊不清，边界和含义不明确；
+- 面对陌生领域，不知道应当如何理解；
+- 不同来源提供了矛盾信息；
+- 同一现象存在多种解释；
+- 某个判断依赖未经检验的假设；
+- 需要弄清复杂现象、因果关系或系统机制；
+- 一项重要判断或决策的依据尚不清楚。
 
-## Repository structure
+对于意图明确、答案可靠的日常任务，不启动深入探索。局部歧义只做必要澄清。
 
-- `SKILL.md` — complete runtime instructions and routing.
-- `references/uncertainty-diagnosis.md` — diagnose uncertainty types, sources, and impact.
-- `references/exploration-methods.md` — choose methods and stopping criteria.
-- `references/self-correction.md` — challenge assumptions and update conclusions.
-- `research/research-synthesis.md` — research basis, applicability, and limitations.
-- `evals/` — trigger cases, capability cases, scoring rubric, and baseline protocol.
-- `CHANGELOG.md` — release history.
+## 工作原则
 
-The root directory is the Skill package. There is no extra nested distribution directory.
+1. 先弄清楚用户真正要解决的问题，再决定如何探索。
+2. 先识别不确定性，再选择方法；不强迫所有任务走同一套流程。
+3. 让问题决定方法，而不是让熟悉的方法决定问题。
+4. 区分事实、来源陈述、推论、假设、意见和未知。
+5. 寻找能够区分不同解释的证据，而不只是积累更多信息。
+6. 主动检验可信的替代解释，也检查 Agent 自身的推理。
+7. 结论强度必须匹配证据的质量和范围。
+8. 区分能够降低的未知、现实随机性、价值分歧和深层不确定性。
+9. 当用户的目的已经得到充分满足，且继续探索的边际价值很低时停止。
+10. 不得把尚未解决的问题包装成已经确定。
 
-## Design principles
+## 仓库结构
 
-1. Diagnose before choosing a method.
-2. Let the question determine the method; do not force every task through one procedure.
-3. Distinguish evidence, inference, assumption, opinion, and unknown.
-4. Seek discriminating evidence, not merely more information.
-5. Actively test credible alternatives and the agent's own reasoning.
-6. Calibrate confidence to the strength and limits of support.
-7. Distinguish reducible ignorance from irreducible randomness, value disagreement, and deep uncertainty.
-8. Stop when the purpose is adequately served and further exploration has low expected value.
-9. Never imply that an unresolved question has been settled.
+- `SKILL.md`：完整核心指令、触发判断和工作规则。
+- `references/uncertainty-diagnosis.md`：不确定性的来源、对象、位置和影响诊断。
+- `references/exploration-methods.md`：探索方法选择、证据策略和停止判断。
+- `references/self-correction.md`：偏差风险、反向检验和判断更新。
+- `research/research-synthesis.md`：理论与成熟实践的研究依据、适用条件和局限。
+- `evals/trigger-cases.md`：普通响应、轻量澄清和深入探索的触发测试。
+- `evals/capability-cases.md`：实际理解能力和抗压能力测试。
+- `evals/scoring-rubric.md`：评分维度、锚点和关键失败判定。
+- `evals/baseline-protocol.md`：有无 Skill 对照、证据等级和回归测试规范。
+- `CHANGELOG.md`：版本变更记录。
 
-## Current status
+仓库根目录即 Skill 包，不设置额外的嵌套分发目录。
 
-Initial foundation committed. The first Skill specification, research synthesis, and evaluation suite are present. They have passed repository structure and frontmatter checks; behavioral performance has **not yet been established**. Baseline comparison, adversarial testing, and iterative refinement remain necessary.
+## 使用方式
+
+将仓库中的 Skill 按照宿主 Agent 支持的 Skill 安装方式接入。核心入口为根目录的 `SKILL.md`，其他参考资料按需读取。
+
+不同 Agent 宿主对 Skill 格式、文件访问和加载方式的支持可能不同；不要假定所有宿主都能自动识别或加载。
+
+## 验证状态
+
+当前版本完成了核心规则和配套文档建设。仓库结构、文件引用和文档规则可以进行静态核验；但这些检查**不能证明 Agent 的实际认知能力已经提升**。
+
+需要继续通过以下方式验证：
+- 触发判断测试：是否该启动探索、应当使用多大深度；
+- 能力测试：是否真正把问题弄清楚，而非只执行形式步骤；
+- 对抗测试：能否抵抗错误前提、诱导确认、虚假证据和范围漂移；
+- 自我纠错测试：新证据出现后是否愿意修正原判断；
+- 有无 Skill 对照：在相同模型、工具和资源条件下是否产生可观察的改进。
+
+在真实对照测试完成前，不宣称能力测试通过，不以内部模拟代替真实运行结果。
+
+## 设计立场
+
+Make Sense 的目的不是让 Agent 看起来更会分析，而是让用户真正更明白。
+
+分类、表格、搜索、引用、评分和流程都只是工具。它们只有在帮助用户降低关键不确定性时才有价值。

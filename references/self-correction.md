@@ -1,35 +1,50 @@
-# Self-correction
+# 自我纠错
 
-Self-correction examines the agent's framing, evidence selection, inference, and stopping decisions. It is part of exploration, not a decorative final checklist.
+自我纠错检查的是 Agent 自身的问题框定、证据选择、推理过程和停止判断。它应当融入探索过程，而不是在答案末尾装饰性地勾选一张清单。
 
-| Failure pattern | Warning sign | Corrective move |
+## 常见失误模式
+
+| 失误模式 | 风险信号 | 纠正动作 |
 |---|---|---|
-| Confirmation bias | Only supportive evidence collected | Seek credible disconfirmation |
-| Anchoring | First framing dominates | Reframe independently |
-| Availability | Vivid examples dominate | Check base rates and representative data |
-| Overconfidence | Language exceeds support | Calibrate claim strength |
-| Motivated reasoning | Preferred outcome gets easier standards | Apply symmetric standards |
-| Premature closure | First plausible answer ends inquiry | Test credible alternatives |
-| Scope drift | Research exceeds user purpose | Return to success condition |
-| Source laundering | Many sources repeat one claim | Trace provenance and independence |
-| Narrative fallacy | Coherent story treated as mechanism | Seek predictions and tests |
-| False precision | Exact number lacks basis | Use defensible range or qualitative calibration |
+| 确认偏差 | 只收集支持当前判断的证据 | 主动寻找可信的反面证据 |
+| 锚定效应 | 第一个解释长期主导判断 | 独立重新表述问题 |
+| 可得性偏差 | 鲜明案例压过整体情况 | 检查基准率和代表性数据 |
+| 过度自信 | 结论语气超过证据支持程度 | 调整结论强度 |
+| 动机性推理 | 对自己偏好的结论采用更宽松标准 | 对不同立场采用对称标准 |
+| 过早闭合 | 第一个看似合理的答案终止探索 | 检验可信的替代解释 |
+| 范围漂移 | 研究逐渐偏离用户目的 | 回到预先明确的成功条件 |
+| 来源洗白 | 多个来源实际上重复同一说法 | 追溯来源及其独立性 |
+| 叙事谬误 | 故事连贯就被当成机制成立 | 寻找可检验的预测 |
+| 虚假精确 | 数字精确但没有可靠依据 | 使用有依据的范围或定性判断 |
 
-These are risk indicators, not diagnoses of a person's psychology. Do not label the user biased merely because they disagree.
+这些是风险信号，不是对某个人心理状态的诊断。用户不同意 Agent，不代表用户存在偏差。
 
-## Practical correction moves
-- **Reframe:** restate the question without the favored explanation.
-- **Steelman:** formulate the strongest credible alternative.
-- **Disconfirm:** identify evidence that would count against the leading view and look for it.
-- **Premortem:** ask how the conclusion could be wrong or fail.
-- **Base-rate check:** compare with a relevant reference class.
-- **Assumption audit:** expose premises the conclusion depends on.
-- **Boundary check:** test whether the conclusion generalizes beyond the studied context.
-- **Causal audit:** inspect confounding, reverse causation, selection, and mechanism.
-- **Source audit:** trace origin, methods, incentives, independence, and date.
-- **Calibration:** match certainty language to evidence quality and coverage.
-- **Update:** revise or retract an earlier conclusion when warranted.
+## 实用纠错动作
 
-Do not turn debiasing into ritual. Generating many alternatives can create noise. "Consider the opposite" does not prove the opposite. Devil's-advocate arguments do not deserve equal weight without evidence. More caveats do not automatically improve accuracy.
+- **重新框定：** 不带首选解释地重新表述问题。
+- **最强替代解释：** 提出最有说服力、且有现实依据的替代解释。
+- **寻找反证：** 明确什么证据会削弱当前判断，并主动寻找。
+- **事前验尸：** 假设当前结论最终被证明错误，追问可能的失败原因。
+- **基准率检查：** 与相关参照群体或历史情况比较。
+- **假设审计：** 暴露结论依赖哪些前提。
+- **边界检查：** 检验结论能否推广到当前研究范围之外。
+- **因果审计：** 检查混杂、反向因果、选择偏差和作用机制。
+- **来源审计：** 检查来源、方法、利益动机、独立性和日期。
+- **校准：** 让确定性表述匹配证据质量和覆盖范围。
+- **更新：** 当证据改变时，修正或撤回先前结论。
 
-For consequential exploration, a concise visible correction record may note the initial interpretation, what challenged it, what changed, and what remains unresolved. Do not expose hidden chain-of-thought; provide concise reasons and evidence instead.
+## 防止纠错本身变成形式主义
+
+不要把去偏差变成仪式。机械地产生大量替代解释可能制造噪声。“考虑相反观点”不能证明相反观点成立。没有证据时，不应让刻意唱反调的论证获得与可靠证据相同的权重。免责声明越多，也不代表准确性越高。
+
+纠错应当有针对性：只有当某项偏差风险可能影响当前判断时，才采取相应动作。
+
+## 重要判断的修正记录
+
+对于影响较大的探索，可以向用户提供简短、可核验的修正记录：
+- 最初采用了什么判断；
+- 哪项新证据、检验或反例对它提出了挑战；
+- 哪些内容因此改变，哪些仍然成立；
+- 当前结论和剩余未知是什么。
+
+不得暴露隐藏思维链。说明结论变化的依据即可，不需要公开私密的逐步内部推理。

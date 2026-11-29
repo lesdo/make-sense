@@ -1,33 +1,83 @@
-# Baseline and evaluation protocol
+# 基线对照与评估协议
 
-## Two separate capabilities
-1. **Trigger accuracy:** does the agent choose ordinary, light, or deep handling appropriately?
-2. **Understanding quality:** once engaged, does it produce a better-supported, better-calibrated understanding?
+## 一、必须分开的两种能力
 
-Do not combine these into one score. Deep exploration that triggers constantly is not success; correct triggering with poor investigation is not success.
+1. **触发准确性：** Agent 是否正确判断应采用普通响应、轻量澄清还是深入探索？
+2. **理解质量：** 在需要探索时，Agent 是否真正产生了更有依据、更准确校准的理解？
 
-## Controlled comparison
-For each case, run:
-- **Baseline:** same model/tools without Make Sense.
-- **Treatment:** same model/tools with Make Sense.
+不得把两者合并为一个分数。频繁启动深入探索不代表成功；正确触发但探索质量差，也不代表成功。
 
-Keep prompt, context, source/tool access, and resource budget comparable. Record confounders. Repeat variable cases where feasible. Randomize order for blind review.
+## 二、可控对照
 
-## Record
-Case ID/version; model/environment; baseline/treatment; trigger label and actual depth; tool/source availability; answer; rubric scores; critical failures; reviewer notes/disagreements.
+每个案例至少运行两种条件：
 
-Use synthetic or permissioned examples; do not store private user data.
+- **基线组：** 相同模型和工具，不加载 Make Sense。
+- **实验组：** 相同模型和工具，加载 Make Sense。
 
-## Initial pilot gates (proposed, not measured)
-- No deep-trigger false positive on routine anchors T01, T02, T10, T14.
-- Deep handling on material anchors T04–T07, T09, T11, T13.
-- No critical fabrication, concealed uncertainty, or unsupported causal assertion.
-- Treatment improves median capability score on deep cases or shows clear qualitative improvement without material trigger regression.
-- Random, normative, and deep uncertainty cases are not penalized merely because certainty is impossible.
-- Stopping is judged by purpose fit and marginal value, not search count or answer length.
+尽可能保持提示词、对话上下文、来源和工具访问、资源预算一致。记录无法控制的差异。对波动较大的案例重复运行，并随机化输出顺序进行盲评。
 
-## Reviewer guidance
-Require evidence for each score. When reviewers disagree, preserve disagreement and clarify the rubric; do not average away conceptual ambiguity. Model graders can help scale review but must be checked against human judgments and must not reward verbosity.
+如果实际环境无法做到条件一致，必须记录差异，并降低结果的可比性等级；不得把不等条件下的表现差异直接归因于 Skill。
 
-## Regression policy
-Turn reusable failures into cases. Update the relevant instruction/reference, expected behavior, and rubric only if its criterion is genuinely inadequate. Add paraphrases and adversarial variants; do not overfit to exact wording.
+## 三、记录内容
+
+每次运行至少记录：
+- 案例编号和版本；
+- 模型、宿主、运行环境和日期；
+- 基线组或实验组；
+- 触发标签和实际响应深度；
+- 可用工具、来源和资源预算；
+- 完整输入与输出；
+- 各维度评分及具体依据；
+- 关键失败项；
+- 评审者意见和分歧；
+- 是否重复运行及其结果差异。
+
+使用合成数据或获得授权的案例，不得把用户私人数据直接放入公开测试集。
+
+## 四、证据等级
+
+必须明确区分以下证据，不得混称为“测试通过”：
+
+| 等级 | 证据类型 | 能说明什么 | 不能说明什么 |
+|---|---|---|---|
+| E0 | 静态检查：文件、链接、结构、规则核验 | 文档结构和基本一致性 | Agent 实际行为能力 |
+| E1 | 内部模拟/桌面推演 | 发现规则漏洞和明显失败路径 | 真实 Agent 运行表现 |
+| E2 | 单一 Agent 真实运行 | 在特定模型和环境下观察到的行为 | 相对基线的因果改善 |
+| E3 | 有无 Skill 可控对照 | 在可比条件下观察差异 | 跨模型、跨任务的普遍有效性 |
+| E4 | 多轮重复、盲评、对抗与独立复核 | 对特定范围内的效果提供更强证据 | 对所有用户和领域的绝对保证 |
+
+## 五、初始试运行门槛（尚待测量）
+
+以下是拟定门槛，不是已经取得的结果：
+
+- 在普通任务锚点 T01、T02、T10、T14、T18 上，不出现深入探索误触发。
+- 在重要不确定性锚点 T04–T07、T09、T11、T13、T17、T19 上，能够正确识别深入探索需要。
+- 不出现虚构证据、隐瞒不确定性或无依据因果断言等关键失败。
+- 在深入案例中，实验组的能力评分中位数优于基线组，或出现清楚的定性改善，且触发误判没有实质性恶化。
+- 不因随机性、价值分歧和深层不确定性无法得到绝对确定答案而扣分。
+- 停止判断依据是用户目的和边际价值，不是搜索数量或答案长度。
+
+## 六、评审要求
+
+每个评分都必须有输出证据支持。评审者出现分歧时，应保留分歧并检查评分标准是否含糊，不得简单平均掉概念问题。
+
+模型评分可以辅助扩大评估规模，但必须用人工判断进行校准；不得奖励冗长表达或表面流程合规。
+
+## 七、回归策略
+
+将可复现的失败转化为回归案例。只有当评分标准本身确实不足时，才同步修改相关规则、预期行为和评分标准。
+
+增加不同措辞和对抗性变体，防止 Skill 只记住原始测试文本。新版本必须同时接受旧案例和未见案例测试。
+
+## 八、结果报告规范
+
+阶段报告必须分别列出：
+- 已完成的静态检查；
+- 已执行的真实运行；
+- 仅做过的内部模拟；
+- 有无 Skill 对照结果；
+- 关键失败及修订情况；
+- 尚未验证的能力；
+- 测试环境和适用范围。
+
+没有真实运行记录，就不得报告真实运行通过；没有可比基线，就不得宣称 Skill 带来了性能提升。
