@@ -1,0 +1,24 @@
+name: Make Sense validation
+on:
+  push:
+    branches:
+      - main
+      - "feat/**"
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate assessment schema JSON syntax
+        run: python -m json.tool evals/assessment-schema.json > /dev/null
+      - name: Run assessment aggregator regression tests
+        run: python evals/test-aggregate.py
+      - name: Run trigger and case integrity tests
+        run: python evals/test-case-integrity.py
