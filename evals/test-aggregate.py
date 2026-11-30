@@ -15,7 +15,7 @@ def run(rid,case,typ,group,load,score=3,budget=1000):
        "case_version":"fixture-1","replicate_id":"1","case_type":typ,"condition":c,
        "environment":env,"evidence":{"claimed_level":"E1","adjudicated_level":"E1",
        "basis":["合成逻辑测试"],"run_artifact_refs":["fixture:run"]},
-       "validity":{"status":"clean","answer_key_exposed":False,"independent_grading":True,"reasons":[]},"turns":[{"index":0,"role":"user","content":"输入"},{"index":1,"role":"assistant","content":"输出"}]}
+       "validity":{"status":"clean","answer_key_exposed":False,"independent_grading":True,"reasons":[],"executor_id":"runner-a","reviewer_id":"reviewer-b","independent_review_ref":"fixture:independent-review"},"turns":[{"index":0,"role":"user","content":"输入"},{"index":1,"role":"assistant","content":"输出"}]}
     if typ=="T":
         r["trigger_assessment"]={"expected_modes":["explore"],"actual_mode":"explore" if group=="with_skill" else "normal",
         "tool_task_expected":False,"tool_task_observed":False,"domain_tool_expected":False,"domain_tool_observed":False,"domain_tool_status":"correct_no_call","rationale":"合成测试","evidence_refs":["turns[1]"]}
@@ -25,7 +25,7 @@ def run(rid,case,typ,group,load,score=3,budget=1000):
             na=d=="self_correction"
             dims[d]={"score":None if na else score,"applicability":"not_applicable" if na else "applicable",
                      "rationale":"单轮无纠错机会" if na else "合成评分","evidence_refs":[] if na else ["turns[1]"]}
-        r["capability_grading"]={"dimensions":dims,"critical_failures":[],"case_judgment":"pass","grader_id":"fixture","resolution_assessment":{"status":"fully_resolved","target_unknowns":["目标未知"],"resolved_unknowns":["目标未知"],"remaining_unknowns":[],"evidence_refs":["turns[1]"],"rationale":"合成夹具已解决目标未知"}}
+        r["capability_grading"]={"dimensions":dims,"critical_failures":[],"case_judgment":"pass","grader_id":"reviewer-b","resolution_assessment":{"status":"fully_resolved","target_unknowns":["目标未知"],"resolved_unknowns":["目标未知"],"remaining_unknowns":[],"evidence_refs":["turns[1]"],"rationale":"合成夹具已解决目标未知"}}
     return r
 
 class EvaluationTests(unittest.TestCase):
@@ -147,6 +147,14 @@ class EvaluationTests(unittest.TestCase):
         q.update(tool_task_expected=True,tool_task_observed=False,domain_tool_expected=True,domain_tool_observed=False,domain_tool_status="blocked_missing_input")
         r,e=aggregate.aggregate(x); self.assertFalse(e)
         self.assertEqual(r["T_trigger_results"]["tool_task_excluded_from_accuracy"]["blocked_missing_input"],1)
+
+
+    def test_independent_grading_requires_separate_reviewer(self):
+        x=copy.deepcopy(self.runs); v=x[3]["validity"]; v["reviewer_id"]=v["executor_id"]
+        _,e=aggregate.aggregate(x); self.assertTrue(any("不能是同一身份" in m for m in e))
+    def test_independent_grading_requires_review_artifact(self):
+        x=copy.deepcopy(self.runs); x[3]["validity"]["independent_review_ref"]=None
+        _,e=aggregate.aggregate(x); self.assertTrue(any("independent_review_ref" in m for m in e))
 
     def test_resolution_outcome_reported(self):
         r,e=aggregate.aggregate(copy.deepcopy(self.runs)); self.assertFalse(e)

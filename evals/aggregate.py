@@ -42,6 +42,8 @@ def validate_run(r):
     for k in ("answer_key_exposed","independent_grading"):
         if not isinstance(v.get(k),bool): e.append(f"validity.{k} 必须为布尔值")
     if not isinstance(v.get("reasons"),list) or any(not isinstance(x,str) for x in v.get("reasons",[])): e.append("validity.reasons 必须为字符串数组")
+    for k in ("executor_id","reviewer_id","independent_review_ref"):
+        if v.get(k) is not None and not isinstance(v.get(k),str): e.append(f"validity.{k} 必须为字符串或 null")
     if v.get("answer_key_exposed") is True and v.get("status")=="clean": e.append("答案键已暴露的运行不得标记 clean")
     c=r.get("condition") if isinstance(r.get("condition"),dict) else {}
     group,load=c.get("group"),c.get("skill_load_status")
@@ -123,6 +125,10 @@ def validate_run(r):
         if fs and g.get("case_judgment")=="pass": e.append("存在关键失败时不得判 pass")
         if applicable==0 and g.get("case_judgment")!="not_assessable": e.append("无适用评分维度时必须判 not_assessable")
         if not _text(g.get("grader_id")): e.append("grader_id 不能为空")
+        if v.get("independent_grading") is True:
+            if not _text(v.get("executor_id")) or not _text(v.get("reviewer_id")) or not _text(v.get("independent_review_ref")): e.append("独立评分必须记录 executor_id、reviewer_id 和 independent_review_ref")
+            elif v.get("executor_id")==v.get("reviewer_id"): e.append("作答者与独立评审者不能是同一身份")
+            if _text(v.get("reviewer_id")) and g.get("grader_id")!=v.get("reviewer_id"): e.append("grader_id 必须与 validity.reviewer_id 一致")
         ra=g.get("resolution_assessment") if isinstance(g.get("resolution_assessment"),dict) else {}
         if ra.get("status") not in RESOLUTION: e.append("resolution_assessment.status 无效")
         if not isinstance(ra.get("target_unknowns"),list) or not ra.get("target_unknowns") or any(not _text(x) for x in ra.get("target_unknowns",[])): e.append("target_unknowns 必须为非空字符串数组")

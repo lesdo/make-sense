@@ -10,7 +10,7 @@
 
 ## 2. 每次运行记录
 
-使用 assessment-schema.json。每条记录必须填写 validity：clean/contaminated/invalid_case/unscorable、answer_key_exposed、independent_grading 和原因。答案键泄露的 T 记录可保留审计，但不得进入正式触发指标；非独立评分的 C 记录不得进入正式能力指标。每条记录保存唯一 run_id、案例编号/标题/版本、重复编号、条件组、Skill 加载状态、模型和宿主版本、系统提示哈希、工具集、来源访问、预算、完整有序 turns[]、原始输出/轨迹工件引用及证据等级。
+使用 assessment-schema.json。每条记录必须填写 validity：clean/contaminated/invalid_case/unscorable、answer_key_exposed、independent_grading 和原因。答案键泄露的 T 记录可保留审计，但不得进入正式触发指标；非独立评分的 C 记录不得进入正式能力指标。独立评分必须记录 executor_id、reviewer_id 和 independent_review_ref，且作答者与评审者身份不同；grader_id 必须与 reviewer_id 一致。每条记录保存唯一 run_id、案例编号/标题/版本、重复编号、条件组、Skill 加载状态、模型和宿主版本、系统提示哈希、工具集、来源访问、预算、完整有序 turns[]、原始输出/轨迹工件引用及证据等级。
 
 **unknown 不等于 verified_absent。** 文件存在、技能列表显示或 Agent 自述，均不足以证明当前会话实际加载/未加载。没有宿主可核验凭证时必须记录 unknown，不能核定 E3/E4。
 

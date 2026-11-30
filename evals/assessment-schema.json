@@ -275,6 +275,54 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "case_type": {
+            "const": "C"
+          },
+          "validity": {
+            "properties": {
+              "independent_grading": {
+                "const": true
+              }
+            },
+            "required": [
+              "independent_grading"
+            ]
+          }
+        },
+        "required": [
+          "case_type",
+          "validity"
+        ]
+      },
+      "then": {
+        "properties": {
+          "validity": {
+            "required": [
+              "executor_id",
+              "reviewer_id",
+              "independent_review_ref"
+            ],
+            "properties": {
+              "executor_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reviewer_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "independent_review_ref": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "$defs": {
@@ -853,7 +901,10 @@
         "status",
         "answer_key_exposed",
         "independent_grading",
-        "reasons"
+        "reasons",
+        "executor_id",
+        "reviewer_id",
+        "independent_review_ref"
       ],
       "properties": {
         "status": {
@@ -875,6 +926,24 @@
           "items": {
             "type": "string"
           }
+        },
+        "executor_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewer_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "independent_review_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "additionalProperties": false
