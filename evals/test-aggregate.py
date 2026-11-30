@@ -87,6 +87,17 @@ class EvaluationTests(unittest.TestCase):
         x.extend([b,s]); r,e=aggregate.aggregate(x); self.assertFalse(e)
         ps=[p for p in r["paired_condition_checks"] if p["case_id"]=="T04"]
         self.assertEqual({p["replicate_id"] for p in ps},{"1","2"})
+    def test_invalid_case_id_rejected(self):
+        x=copy.deepcopy(self.runs); x[0]["case_id"]="BAD-1"
+        _,e=aggregate.aggregate(x); self.assertTrue(any("case_id 格式无效" in m for m in e))
+    def test_undeclared_root_field_rejected(self):
+        x=copy.deepcopy(self.runs); x[0]["unexpected_field"]="silently-added"
+        _,e=aggregate.aggregate(x); self.assertTrue(any("Schema 未声明" in m for m in e))
+    def test_E4_requires_blind_review_metadata(self):
+        x=copy.deepcopy(self.runs); x[0]["evidence"]["adjudicated_level"]="E4"
+        x[0]["condition"]["skill_load_status"]="verified_absent"
+        _,e=aggregate.aggregate([x[0]])
+        self.assertTrue(any("E4 必须有盲评核验" in m for m in e))
     def test_multiple_expected_modes_rejected(self):
         x=copy.deepcopy(self.runs); x[0]["trigger_assessment"]["expected_modes"]=["explore","clarify"]
         _,e=aggregate.aggregate(x); self.assertTrue(any("只能包含一个" in m for m in e))
