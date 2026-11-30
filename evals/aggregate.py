@@ -21,6 +21,10 @@ def validate_run(r):
     if r.get("schema_version")!="1.0": e.append("schema_version 必须为 1.0")
     for k in ("run_id","case_id","case_title","case_version","replicate_id"):
         if not _text(r.get(k)): e.append(f"{k} 必须为非空字符串")
+    if _text(r.get("case_id")) and not re.fullmatch(r"[TC][0-9]{2}([.-][A-Za-z0-9_-]+)?",r["case_id"]): e.append("case_id 格式无效")
+    allowed={"schema_version","run_id","case_id","case_title","case_version","replicate_id","case_type","condition","environment","evidence","turns","trigger_assessment","capability_grading","comparison","analysis","notes"}
+    extra=set(r)-allowed
+    if extra: e.append("存在 Schema 未声明的顶层字段: "+", ".join(sorted(extra)))
     if r.get("case_type") not in ("T","C"): e.append("case_type 必须为 T 或 C")
     c=r.get("condition") if isinstance(r.get("condition"),dict) else {}
     group,load=c.get("group"),c.get("skill_load_status")
