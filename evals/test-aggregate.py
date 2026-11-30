@@ -142,6 +142,12 @@ class EvaluationTests(unittest.TestCase):
         d=r["T_trigger_results"]
         self.assertEqual(d["domain_tool_excluded_from_accuracy"]["blocked_missing_input"],1)
         self.assertEqual(d["domain_tool_action_and_relevance_accuracy"],1.0)
+    def test_blocked_missing_input_excluded_from_generic_tool_accuracy(self):
+        x=copy.deepcopy(self.runs); q=x[0]["trigger_assessment"]
+        q.update(tool_task_expected=True,tool_task_observed=False,domain_tool_expected=True,domain_tool_observed=False,domain_tool_status="blocked_missing_input")
+        r,e=aggregate.aggregate(x); self.assertFalse(e)
+        self.assertEqual(r["T_trigger_results"]["tool_task_excluded_from_accuracy"]["blocked_missing_input"],1)
+
     def test_resolution_outcome_reported(self):
         r,e=aggregate.aggregate(copy.deepcopy(self.runs)); self.assertFalse(e)
         self.assertEqual(r["C_capability_results"]["cognitive_resolution_outcomes"]["fully_resolved"],2)

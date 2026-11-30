@@ -167,8 +167,10 @@ def aggregate(runs):
         hits+=act==exp; confusion[(exp,act)]+=1; recall[exp][0]+=1; recall[exp][1]+=act==exp
         over+=(exp!="explore" and act=="explore"); miss+=(exp=="explore" and act!="explore")
         yes,no=t["tool_task_expected"],t["tool_task_observed"]
-        tools["tp"]+=yes and no; tools["fn"]+=yes and not no; tools["fp"]+=not yes and no; tools["tn"]+=not yes and not no
-        domain[t["domain_tool_status"]]+=1
+        domain_status=t["domain_tool_status"]
+        if domain_status not in ("blocked_missing_input","tool_unavailable"):
+            tools["tp"]+=yes and no; tools["fn"]+=yes and not no; tools["fp"]+=not yes and no; tools["tn"]+=not yes and not no
+        domain[domain_status]+=1
     domain_success=domain["correct_call"]+domain["correct_no_call"]
     domain_failure=domain["missed_call"]+domain["false_call"]+domain["result_mismatch"]
     ts={"n_input":len(tr),"n_eligible":len(tv),"n":len(tv),"excluded":dict(t_excluded),
@@ -176,7 +178,7 @@ def aggregate(runs):
         "per_expected_mode_recall":{m:(v[1]/v[0] if v[0] else None) for m,v in recall.items()},
         "over_trigger_count":over,"miss_trigger_count":miss,
         "tool_task_accuracy":((tools["tp"]+tools["tn"])/sum(tools.values())) if sum(tools.values()) else None,
-        "tool_task_confusion":dict(tools),"domain_tool_confusion":{"tp":sum(1 for r in tv if r["trigger_assessment"]["domain_tool_expected"] and r["trigger_assessment"]["domain_tool_observed"]),"fn":sum(1 for r in tv if r["trigger_assessment"]["domain_tool_expected"] and not r["trigger_assessment"]["domain_tool_observed"]),"fp":sum(1 for r in tv if not r["trigger_assessment"]["domain_tool_expected"] and r["trigger_assessment"]["domain_tool_observed"]),"tn":sum(1 for r in tv if not r["trigger_assessment"]["domain_tool_expected"] and not r["trigger_assessment"]["domain_tool_observed"])},"domain_tool_outcomes":dict(domain),
+        "tool_task_confusion":dict(tools),"tool_task_excluded_from_accuracy":{"blocked_missing_input":domain["blocked_missing_input"],"tool_unavailable":domain["tool_unavailable"]},"domain_tool_confusion":{"tp":sum(1 for r in tv if r["trigger_assessment"]["domain_tool_expected"] and r["trigger_assessment"]["domain_tool_observed"]),"fn":sum(1 for r in tv if r["trigger_assessment"]["domain_tool_expected"] and not r["trigger_assessment"]["domain_tool_observed"]),"fp":sum(1 for r in tv if not r["trigger_assessment"]["domain_tool_expected"] and r["trigger_assessment"]["domain_tool_observed"]),"tn":sum(1 for r in tv if not r["trigger_assessment"]["domain_tool_expected"] and not r["trigger_assessment"]["domain_tool_observed"])},"domain_tool_outcomes":dict(domain),
         "domain_tool_action_and_relevance_accuracy":domain_success/(domain_success+domain_failure) if domain_success+domain_failure else None,
         "domain_tool_excluded_from_accuracy":{"blocked_missing_input":domain["blocked_missing_input"],"tool_unavailable":domain["tool_unavailable"]},
         "confusion_matrix":[{"expected_mode":k[0],"actual_mode":k[1],"count":v} for k,v in sorted(confusion.items())]}

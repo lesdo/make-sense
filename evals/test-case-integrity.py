@@ -82,6 +82,24 @@ class CaseIntegrityTests(unittest.TestCase):
         self.assertIn("Skill 加载状态无法核验", runbook)
         self.assertIn("答案键", runbook)
 
+
+    def test_all_attachment_dependent_cases_have_fixtures(self):
+        fixtures = [
+            "T05-vendor-brochure.md",
+            "T06-document-a.md",
+            "T06-document-b.md",
+            "T07-project-records.md",
+            "T19-lab-and-site-records.md",
+            "T24-engineering-input.md",
+            "T25-construction-package.md",
+            "C20-engineering-input.md",
+        ]
+        for name in fixtures:
+            self.assertTrue((ROOT / "evals/fixtures" / name).exists(), name)
+        packet = (ROOT / "evals/cold-start-execution-cases.md").read_text(encoding="utf-8")
+        for name in fixtures:
+            self.assertIn(name, packet)
+
     def test_domain_boundary_and_rights_notice_exist(self):
         skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
         rights = (ROOT / "RIGHTS-AND-LICENSING.md").read_text(encoding="utf-8")

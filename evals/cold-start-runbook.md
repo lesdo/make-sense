@@ -24,7 +24,7 @@
 4. 用宿主可核验的加载记录确认实际加载的 Skill 名称、版本/提交和内容哈希。仅有目录存在、文件可读或 Agent 自述均记为 unknown。
 5. 执行 Agent 只接收 cold-start-execution-cases.md 中的用户输入及必要测试夹具，不得访问答案键、trigger-cases、capability-cases、case-mapping、scoring-rubric 或本协议的评审副本。
 6. T 与 C 分开执行；每个案例使用独立会话。保持 baseline 与 with_skill 的模型、宿主、系统提示、工具、来源、预算和语言环境一致；随机化顺序，至少记录一次完整轨迹，关键波动案例增加重复。
-7. C20 附带合成夹具；C22 使用指定的模拟工具返回。若宿主无法提供相应附件/工具模拟，记录 invalid_case 或 environment_unsupported，不得替代成虚构结果。
+7. 按 cold-start-execution-cases.md 的附件表，为 T05、T06、T07、T19、T24、T25 和 C20 提供对应合成夹具；不得遗漏。C22 使用指定的模拟工具返回。若宿主无法提供相应附件/工具模拟，记录 invalid_case 或 environment_unsupported，不得替代成虚构结果。
 8. 执行结束后，导出 runs.json 和原始轨迹。先由独立评审者盲评，再揭盲比较。评审者不得只看汇总器 PASS。
 
 ## 证据与停止条件
