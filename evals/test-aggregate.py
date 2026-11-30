@@ -91,7 +91,7 @@ class EvaluationTests(unittest.TestCase):
         x=copy.deepcopy(self.runs); x[0]["trigger_assessment"]["expected_modes"]=["explore","clarify"]
         _,e=aggregate.aggregate(x); self.assertTrue(any("只能包含一个" in m for m in e))
     def test_E3_requires_verified_pair(self):
-        x=copy.deepcopy(self.runs); x[0]["evidence"]["adjudicated_level"]="E3"
+        x=copy.deepcopy(self.runs); x[0]["evidence"]["adjudicated_level"]="E3"; x[0]["condition"]["skill_load_status"]="verified_absent"
         _,e=aggregate.aggregate([x[0]])
         self.assertTrue(any("缺少同案例" in m for m in e))
     def test_domain_tool_false_positive_counted(self):
