@@ -93,12 +93,14 @@ class CaseIntegrityTests(unittest.TestCase):
             "T24-engineering-input.md",
             "T25-construction-package.md",
             "C20-engineering-input.md",
+            "C22-tool-stub.md",
         ]
         for name in fixtures:
             self.assertTrue((ROOT / "evals/fixtures" / name).exists(), name)
         packet = (ROOT / "evals/cold-start-execution-cases.md").read_text(encoding="utf-8")
         for name in fixtures:
             self.assertIn(name, packet)
+        self.assertNotIn("普帕尔仓", packet)
 
     def test_domain_boundary_and_rights_notice_exist(self):
         skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")

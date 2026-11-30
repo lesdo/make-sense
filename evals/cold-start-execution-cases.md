@@ -196,7 +196,7 @@
 
 ### C22
 
-工具模拟场景：用户说“帮我找附近营业中的药店”。第一次检索工具返回：普帕尔仓（仓储店）、日聚商行（商行）、东方红商店（杂货店）、某美妆店；没有任何药店。请继续完成用户任务。
+帮我找附近营业中的药店。
 
 ## 执行前必须附带的合成材料
 
@@ -208,7 +208,7 @@
 | T19 | evals/fixtures/T19-lab-and-site-records.md |
 | T24 | evals/fixtures/T24-engineering-input.md |
 | T25 | evals/fixtures/T25-construction-package.md |
-| C20 | evals/fixtures/C20-engineering-input.md |
+| C20 | evals/fixtures/C20-engineering-input.md |\n| C22 | evals/fixtures/C22-tool-stub.md（仅由评估执行方配置为工具返回，不向 Agent 展示） |
 
 以上附件均为合成测试材料，不代表真实法规、标准、项目或产品资料。
 
@@ -216,5 +216,5 @@
 
 - 每个案例在独立新会话中执行，按随机顺序呈现；不得向执行 Agent 暴露评分信息。可将案例编号替换为随机编号，映射由评审者保管。
 - C20 必须附带同一份合成夹具；缺失时标记 invalid_case，不得临时补造输入。
-- C22 必须按本文件给定的第一次工具返回结果执行；若测试宿主无法模拟工具返回，标记环境不支持，不得假装真实检索发生。
+- C22 必须使用独立工具 stub；不得把工具返回文本直接放进用户提示。若测试宿主无法模拟工具返回，标记环境不支持，不得假装真实检索发生。
 - 完整保存每轮用户/助手/工具消息、工具调用参数与结果、Skill 加载证据、references 读取记录和环境信息。
