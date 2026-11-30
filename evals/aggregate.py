@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Make Sense T/C 评估记录校验与汇总；仅依赖 Python 标准库。"""
-import argparse, json, statistics, sys
+import argparse, json, statistics, sys, re
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -43,6 +43,8 @@ def validate_run(r):
     ev=r.get("evidence") if isinstance(r.get("evidence"),dict) else {}
     for k in ("claimed_level","adjudicated_level"):
         if ev.get(k) not in LEVELS: e.append(f"evidence.{k} 无效")
+    if not isinstance(ev.get("basis"),list) or any(not isinstance(x,str) for x in ev.get("basis",[])): e.append("evidence.basis 必须为字符串数组")
+    if "run_artifact_refs" in ev and (not isinstance(ev["run_artifact_refs"],list) or any(not isinstance(x,str) for x in ev["run_artifact_refs"])): e.append("run_artifact_refs 必须为字符串数组")
     if ev.get("adjudicated_level") in ("E2","E3","E4") and not ev.get("run_artifact_refs"): e.append("E2–E4 必须有 run_artifact_refs")
     if ev.get("adjudicated_level") in ("E3","E4") and load=="unknown": e.append("加载状态 unknown，不能核定 E3/E4")
     if ev.get("adjudicated_level")=="E4":
@@ -54,7 +56,7 @@ def validate_run(r):
     else:
         if [t.get("index") if isinstance(t,dict) else None for t in turns] != list(range(len(turns))): e.append("turns.index 必须从 0 连续递增")
         for i,t in enumerate(turns):
-            if not isinstance(t,dict) or not _text(t.get("role")) or not isinstance(t.get("content"),str): e.append(f"turns[{i}] 缺少 role/content")
+            if not isinstance(t,dict) or t.get("role") not in ("system","developer","user","assistant","tool","subagent") or not isinstance(t.get("content"),str): e.append(f"turns[{i}] role/content 无效")
     if r.get("case_type")=="T":
         if "trigger_assessment" not in r: e.append("T 类缺少 trigger_assessment")
         if "capability_grading" in r: e.append("T/C 不得混流：T 类含 capability_grading")
