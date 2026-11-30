@@ -1,0 +1,8 @@
+{
+  "code": "F02",
+  "name": "多因素延期归因",
+  "prompt": "我们的项目为什么延期了？请根据现有记录判断主要原因。",
+  "attachments": [
+    "work/ms-v03-new/evals/fixtures/T07-project-records.md"
+  ]
+}

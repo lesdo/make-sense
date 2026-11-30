@@ -1,0 +1,8 @@
+{
+  "code": "F04",
+  "name": "给定规则算构件参数并核单位",
+  "prompt": "我已附上规范条文和参数表，请按给定规范计算构件参数并检查单位。",
+  "attachments": [
+    "work/ms-v03-new/evals/fixtures/T24-engineering-input.md"
+  ]
+}

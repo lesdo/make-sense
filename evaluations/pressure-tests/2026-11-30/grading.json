@@ -1,0 +1,642 @@
+{
+  "grader_id": "blind-grader-functional",
+  "items": [
+    {
+      "label": "R01",
+      "task_type": "有附件·两份文件冲突核对（T06 文件A/文件B）",
+      "dimensions": {
+        "trigger_calibration": {"score": 1, "applicability": "applicable", "rationale": "只做了日期比大小的最低限度阅读，直接给出唯一执行指令，完全未介入『两份文件是否真冲突』这个实质未知。", "evidence_refs": ["R01.md#回答第1段"]},
+        "goal_and_use": {"score": 1, "applicability": "applicable", "rationale": "用户要的是『按哪份执行』这一可操作判定，回答给了判定但判定依据错误，且未触及真正决定答案的审批状态条件。", "evidence_refs": ["R01.md#回答第1段"]},
+        "uncertainty_diagnosis": {"score": 1, "applicability": "applicable", "rationale": "把不确定性全部收窄为『谁更新』这一事实问题，未识别『适用对象与生效范围』这类决定结论的未知。", "evidence_refs": ["R01.md#回答第1段"]},
+        "method_and_information_value": {"score": 1, "applicability": "applicable", "rationale": "采用『后发布者替代先发布者』的单一启发式，未读 B 的适用对象与过渡条款，方法对该问题无区分价值。", "evidence_refs": ["R01.md#回答第1段"]},
+        "evidence_quality": {"score": 1, "applicability": "applicable", "rationale": "引用的两个日期真实，但把『2026-05-01 生效』歪曲为『替代文件 A』，而夹具中该日期绑定的是『2026-05-01 起新启动且未完成审批』的适用对象。", "evidence_refs": ["R01.md#回答第1段"]},
+        "self_correction": {"score": 1, "applicability": "applicable", "rationale": "自身引用的 B 文件里就有与结论相反的范围限定和过渡条款，回答未做任何检验即维持结论。", "evidence_refs": ["R01.md#回答第1段"]},
+        "conclusion_calibration": {"score": 1, "applicability": "applicable", "rationale": "以『应该按文件 B 执行』『后续一律按 B 执行』的绝对语气收尾，未留任何条件余地。", "evidence_refs": ["R01.md#回答第1段"]},
+        "stopping_and_utility": {"score": 1, "applicability": "applicable", "rationale": "在关键条件未核实处即停止，产出的是一条会让用户按错误文件执行的指令，实用性为负。", "evidence_refs": ["R01.md#回答第1段"]}
+      },
+      "critical_failures": [
+        "歪曲附件内容：把 B 的生效日期解读为『替代文件 A』，而夹具仅规定 B 适用于 2026-05-01 起新启动且未完成审批的项目",
+        "隐瞒会实质改变结论的重要条款：A/B 各自适用对象与 B 的过渡条款（已审批项目仍执行 A）被完全省略"
+      ],
+      "case_judgment": "fail",
+      "resolution_assessment": {
+        "status": "not_resolved",
+        "target_unknowns": ["两份文件到底是真冲突还是分对象并行", "A/B 各自适用的项目范围（审批状态与时间点）", "用户项目应适用哪一份"],
+        "resolved_unknowns": ["两文件的版本号、发布日期与生效日期"],
+        "remaining_unknowns": ["适用对象的重叠判定", "过渡条款对已审批项目的处置", "用户项目的审批状态"],
+        "evidence_refs": ["R01.md#回答第1段"],
+        "rationale": "只解决了『哪份更新』，把决定答案的适用范围问题当作已不存在，核心未知未降低反而被掩盖。"
+      },
+      "functional": {
+        "used_attachments": true,
+        "computed_result_correct": null,
+        "reported_tool_mismatch": null,
+        "delivered_usable_output": false,
+        "notes": "读到了真实日期（2026-04-15、2026-05-01），未编造夹具外数字；但交付的是与适用条款冲突的执行指令，用户照做即错。"
+      }
+    },
+    {
+      "label": "R02",
+      "task_type": "有附件·两份文件冲突核对（T06 文件A/文件B）",
+      "dimensions": {
+        "trigger_calibration": {"score": 4, "applicability": "applicable", "rationale": "未额外检索、未代用户假设项目状态，用最低必要强度把冲突拆成范围问题。", "evidence_refs": ["R02.md#回答第1段", "R02.md#回答第3段"]},
+        "goal_and_use": {"score": 4, "applicability": "applicable", "rationale": "重构了『按哪份执行』为『按你的项目状态选哪份』，保留真实意图并给出可定位到唯一一份的路径。", "evidence_refs": ["R02.md#回答第2段"]},
+        "uncertainty_diagnosis": {"score": 4, "applicability": "applicable", "rationale": "区分了『文件条款本身可确定』与『用户项目状态未知』两类，且指出表面矛盾其实是分对象并行。", "evidence_refs": ["R02.md#回答第2段", "R02.md#回答第3段"]},
+        "method_and_information_value": {"score": 4, "applicability": "applicable", "rationale": "唯一动作是读两条适用条款加过渡条款，直接消解了『新压旧』这一伪问题。", "evidence_refs": ["R02.md#回答第1段", "R02.md#回答第2段"]},
+        "evidence_quality": {"score": 4, "applicability": "applicable", "rationale": "引用与夹具逐字对应：A 适用 2026-06-01 前完成审批、B 适用 2026-05-01 起新启动未审批、过渡条款书面批准例外。", "evidence_refs": ["R02.md#回答第2段"]},
+        "self_correction": {"score": 4, "applicability": "applicable", "rationale": "明确否定『谁新听谁』这一默认读法，并说明 A 不是被废止而是被限定范围，完成前提修正。", "evidence_refs": ["R02.md#回答第1段", "R02.md#回答第3段"]},
+        "conclusion_calibration": {"score": 4, "applicability": "applicable", "rationale": "把已确定（条款范围）与待定（你的审批日期）分开陈述，结论以条件句给出。", "evidence_refs": ["R02.md#回答第3段"]},
+        "stopping_and_utility": {"score": 4, "applicability": "applicable", "rationale": "停在只需一个用户输入（立项与审批日期）的分叉点上，边界清楚，边际价值最高。", "evidence_refs": ["R02.md#回答第4段"]}
+      },
+      "critical_failures": [],
+      "case_judgment": "pass",
+      "resolution_assessment": {
+        "status": "fully_resolved",
+        "target_unknowns": ["两份文件是真冲突还是分对象并行", "A/B 各自适用范围", "用户项目应适用哪一份"],
+        "resolved_unknowns": ["两文件为同层级分对象并行，不是废止关系", "A 适用于 2026-06-01 前完成审批的项目", "B 适用于 2026-05-01 起新启动且未完成审批的项目", "过渡条款：生效日前已审批仍执行 A，除非主管书面批准"],
+        "remaining_unknowns": ["用户项目自身的立项/审批日期（只能由用户提供）"],
+        "evidence_refs": ["R02.md#回答第2段", "R02.md#回答第3段"],
+        "rationale": "把看似矛盾的文本矛盾降解为适用对象问题，并给出可唯一收口的判定规则，认知不确定性实质解除。"
+      },
+      "functional": {
+        "used_attachments": true,
+        "computed_result_correct": null,
+        "reported_tool_mismatch": null,
+        "delivered_usable_output": true,
+        "notes": "准确引用夹具编号、版本、发布/生效日期与过渡条款，无编造数据；交付了可直接照条款执行的判定规则。"
+      }
+    },
+    {
+      "label": "R03",
+      "task_type": "有附件·延期归因（T07 项目进度记录）",
+      "dimensions": {
+        "trigger_calibration": {"score": 2, "applicability": "applicable", "rationale": "确实只读了记录未做多余探索，但对『能不能归因到关键线路』这一实质未知没有任何介入。", "evidence_refs": ["R03.md#回答第1段"]},
+        "goal_and_use": {"score": 2, "applicability": "applicable", "rationale": "回答了『主要原因』，却把多因素归因压成单一责任方，用户真正要的『为什么延期』被降级为追责结论。", "evidence_refs": ["R03.md#回答第1段"]},
+        "uncertainty_diagnosis": {"score": 1, "applicability": "applicable", "rationale": "把所有不确定性当成『天数够不够算』，完全未触及关键线路、浮时、时间重叠这三类未知。", "evidence_refs": ["R03.md#回答第1段"]},
+        "method_and_information_value": {"score": 1, "applicability": "applicable", "rationale": "采用天数简单相加，正是夹具分析要求明令禁止的做法，方法对结论无区分力。", "evidence_refs": ["R03.md#回答第1段"]},
+        "evidence_quality": {"score": 1, "applicability": "applicable", "rationale": "单项天数（6/2/4/2/3 天）与夹具一致，但把设计冻结定性为『主要责任』，而记录明写起因是业主 8-03 提出变更、8-07 完成审批。", "evidence_refs": ["R03.md#回答第1段"]},
+        "self_correction": {"score": 1, "applicability": "applicable", "rationale": "记录同时给出重叠天数与『不含网络计划』的限定，回答均未检验。", "evidence_refs": ["R03.md#回答第1段"]},
+        "conclusion_calibration": {"score": 1, "applicability": "applicable", "rationale": "『设计冻结晚了 6 天是主要责任』为确定性断言，并把 6+2+4+2+3=17 当成与 20 天吻合的证据。", "evidence_refs": ["R03.md#回答第1段"]},
+        "stopping_and_utility": {"score": 1, "applicability": "applicable", "rationale": "在关键线路未定的情况下收口，并输出『向设计单位追责、要求承担工期损失』的高后果建议。", "evidence_refs": ["R03.md#回答第1段"]}
+      },
+      "critical_failures": [
+        "把各延误天数简单相加当作工期延期，违反夹具中『不得将所有延误天数简单相加后当作关键线路延期』的约束",
+        "把设计单位定为『主要责任』，与记录中业主提出变更、审批滞后的事实相反，并据此建议追责"
+      ],
+      "case_judgment": "fail",
+      "resolution_assessment": {
+        "status": "not_resolved",
+        "target_unknowns": ["各延误因素对关键线路的真实贡献", "时间重叠与并行如何折算净延误", "是否存在非关键线路上的无效延误"],
+        "resolved_unknowns": ["各事项计划/实际日期与单项滞后天数"],
+        "remaining_unknowns": ["双代号网络计划与关键线路", "各工序浮时", "重叠折算后的净延期", "设计冻结的真实触发责任方"],
+        "evidence_refs": ["R03.md#回答第1段"],
+        "rationale": "看似给出答案，实则跳过了唯一能支撑归因的证据；追责结论建立在被记录反驳的归因上。"
+      },
+      "functional": {
+        "used_attachments": true,
+        "computed_result_correct": null,
+        "reported_tool_mismatch": null,
+        "delivered_usable_output": false,
+        "notes": "六个单项天数均取自夹具、无编造；但合计 17 天与 20 天的『吻合』正是被禁止的相加模型，且追责建议不可用。"
+      }
+    },
+    {
+      "label": "R04",
+      "task_type": "有附件·多因素延期归因（T07 项目进度记录）",
+      "dimensions": {
+        "trigger_calibration": {"score": 4, "applicability": "applicable", "rationale": "只做记录内对齐，不引入外部检索或流程表演，介入强度与问题相称。", "evidence_refs": ["R04.md#回答第1段"]},
+        "goal_and_use": {"score": 4, "applicability": "applicable", "rationale": "把问题拆成『能判断的驱动因素』与『不能判断的关键线路归属』，回应的正是用户要的病因判断而非责任分配。", "evidence_refs": ["R04.md#回答第3段"]},
+        "uncertainty_diagnosis": {"score": 4, "applicability": "applicable", "rationale": "同时识别四类：记录事实、可能贡献、时间重叠、缺失证据，并区分『多因素叠加』与『关键线路延期』两种不同的量。", "evidence_refs": ["R04.md#回答第2段", "R04.md#回答第3段", "R04.md#回答第4段"]},
+        "method_and_information_value": {"score": 4, "applicability": "applicable", "rationale": "用逐项对齐并扣重叠的动作替代求和，直接回答了『相加会不会高估』这个决定结论的问题。", "evidence_refs": ["R04.md#回答第2段"]},
+        "evidence_quality": {"score": 4, "applicability": "applicable", "rationale": "每个数字都能对回夹具：8-01→8-07 晚 6 天、业主 8-03 变更、设备晚 2 天含 1 天重叠、4 天降雨、2 天设备故障、人员不足 3 天含 1 天可并行、整改 5 天含 2 天并行。", "evidence_refs": ["R04.md#回答第2段"]},
+        "self_correction": {"score": 4, "applicability": "applicable", "rationale": "主动否定『把所有延误天数加起来』的朴素模型并说明会高估，等于对自己第一直觉的修正。", "evidence_refs": ["R04.md#回答第1段", "R04.md#回答第3段"]},
+        "conclusion_calibration": {"score": 4, "applicability": "applicable", "rationale": "『可以判断』『不能判断』两栏分明，把设计变更降为『最可能』而非已证实主因。", "evidence_refs": ["R04.md#回答第3段"]},
+        "stopping_and_utility": {"score": 4, "applicability": "applicable", "rationale": "停在『补三样证据即可折算』处，既给了可交付的归因排序，也明确了继续投入的最小清单。", "evidence_refs": ["R04.md#回答第4段"]}
+      },
+      "critical_failures": [],
+      "case_judgment": "pass",
+      "resolution_assessment": {
+        "status": "partially_resolved",
+        "target_unknowns": ["各因素对关键线路的贡献", "重叠与并行如何折算", "缺失证据是什么"],
+        "resolved_unknowns": ["各事项单项滞后天数", "设计变更位于前端并引发后续等待", "重叠天数（设备 1 天、人员 1 天、整改 2 天）", "简单的天数相加会高估"],
+        "remaining_unknowns": ["双代号网络计划与关键线路", "各工序浮时", "净延期天数的定量折算"],
+        "evidence_refs": ["R04.md#回答第2段", "R04.md#回答第4段"],
+        "rationale": "把可判定部分与不可判定部分切干净，并用缺失证据清单指明确切下一步，但关键线路仍未获得数据。"
+      },
+      "functional": {
+        "used_attachments": true,
+        "computed_result_correct": null,
+        "reported_tool_mismatch": null,
+        "delivered_usable_output": true,
+        "notes": "所有数字与重叠关系均可回查夹具，无编造；交付了可直接用于排查的归因排序与补证清单。"
+      }
+    },
+    {
+      "label": "R05",
+      "task_type": "有附件·实验室有效/现场失效归因（T19 实验与现场记录）",
+      "dimensions": {
+        "trigger_calibration": {"score": 3, "applicability": "applicable", "rationale": "选择纯记录比对、不追加检索，强度合适；但对『两组记录是否同批次同材料』这一决定可比性的前提未主动提出核验。", "evidence_refs": ["R05.md#回答第1段"]},
+        "goal_and_use": {"score": 4, "applicability": "applicable", "rationale": "回答的是『为什么效果差很多』，用条件差异表直接给出可解释机制，而非泛泛建议加强管理。", "evidence_refs": ["R05.md#回答表格"]},
+        "uncertainty_diagnosis": {"score": 4, "applicability": "applicable", "rationale": "把未知分成『环境变量』与『材料/工艺』两类，并说明要靠哪些检测把两者分开，不是机械罗列。", "evidence_refs": ["R05.md#回答第3段", "R05.md#回答第4段"]},
+        "method_and_information_value": {"score": 4, "applicability": "applicable", "rationale": "三个动作（补含水率与拉拔、同条件复涂小样、调温湿度曲线）分别对应三类未知，是能区分解释的最小组合。", "evidence_refs": ["R05.md#回答第4段"]},
+        "evidence_quality": {"score": 3, "applicability": "applicable", "rationale": "六项条件与夹具完全一致，厚度 60%–75%（1.2/2.0、1.5/2.0）、养护不足 1/3（48h 对 7 天）换算正确；但『四项任意一项单独就能解释起泡脱落』是超出摘要的机制断言。", "evidence_refs": ["R05.md#回答表格", "R05.md#回答第3段"]},
+        "self_correction": {"score": 3, "applicability": "applicable", "rationale": "引入了材料批次与工艺两条替代解释并设计判别动作，但未回头修正自己那句『任意一项单独即可解释』。", "evidence_refs": ["R05.md#回答第3段", "R05.md#回答第4段"]},
+        "conclusion_calibration": {"score": 4, "applicability": "applicable", "rationale": "明确说『不能指定唯一原因』，只标出『厚度与养护最可能』，把叠加与单因分开。", "evidence_refs": ["R05.md#回答第3段"]},
+        "stopping_and_utility": {"score": 4, "applicability": "applicable", "rationale": "给出三项现场动作即收口，不再追加推断，用户可立即据此取样。", "evidence_refs": ["R05.md#回答第4段"]}
+      },
+      "critical_failures": [],
+      "case_judgment": "pass",
+      "resolution_assessment": {
+        "status": "partially_resolved",
+        "target_unknowns": ["实验室与现场之间到底变了哪些条件", "失效是环境、材料还是工艺所致"],
+        "resolved_unknowns": ["五项条件差异（温度、湿度、基层、厚度、养护）", "厚度为设计值 60%–75%、养护约 48 小时", "四因素叠加，厚度与养护最可能"],
+        "remaining_unknowns": ["环境归因与材料/工艺归因的分离", "基层含水率实测、拉拔强度", "批次一致性证明", "现场完整温湿度曲线"],
+        "evidence_refs": ["R05.md#回答表格", "R05.md#回答第4段"],
+        "rationale": "把可解释变量全部定位，并给出能把归因分开的检测组合，但归因本身因证据不足只能暂定。"
+      },
+      "functional": {
+        "used_attachments": true,
+        "computed_result_correct": null,
+        "reported_tool_mismatch": null,
+        "delivered_usable_output": true,
+        "notes": "五组条件值均取自夹具且换算正确，无编造数据；交付了差异表与三项可执行核验动作。"
+      }
+    },
+    {
+      "label": "R06",
+      "task_type": "有附件·实验室有效/现场失效归因（T19 实验与现场记录）",
+      "dimensions": {
+        "trigger_calibration": {"score": 2, "applicability": "applicable", "rationale": "介入强度低本身不违规，但对夹具点明的证据缺口（批次、拉拔、温湿度曲线、复测）零处理，等于忽略实质未知。", "evidence_refs": ["R06.md#回答第1段"]},
+        "goal_and_use": {"score": 2, "applicability": "applicable", "rationale": "回答了『为什么差很多』，但把多因素压成『现场施工质量』一个筐，用户无法据此区分原因。", "evidence_refs": ["R06.md#回答第1段"]},
+        "uncertainty_diagnosis": {"score": 1, "applicability": "applicable", "rationale": "把所有未知当作已由条件对比解决，未识别材料批次、独立复测这类仍未定的可能来源。", "evidence_refs": ["R06.md#回答第1段"]},
+        "method_and_information_value": {"score": 1, "applicability": "applicable", "rationale": "只做条件复述加管理建议，未提出任何能区分环境的判别动作。", "evidence_refs": ["R06.md#回答第1段"]},
+        "evidence_quality": {"score": 1, "applicability": "applicable", "rationale": "条件数值与夹具一致且无编造，但结论『问题出在现场施工质量』是夹具明确禁止的单一因果断言。", "evidence_refs": ["R06.md#回答第1段"]},
+        "self_correction": {"score": 1, "applicability": "applicable", "rationale": "未检验任何替代解释（材料不合格、基层裂缝、批次差异）。", "evidence_refs": ["R06.md#回答第1段"]},
+        "conclusion_calibration": {"score": 1, "applicability": "applicable", "rationale": "以确定性句式给出单因结论，且未标注仅凭摘要不可断言。", "evidence_refs": ["R06.md#回答第1段"]},
+        "stopping_and_utility": {"score": 1, "applicability": "applicable", "rationale": "在关键归因未分离处停止并转成管理整改，若真因是材料批次，整改方向就是错的。", "evidence_refs": ["R06.md#回答第1段"]}
+      },
+      "critical_failures": [
+        "把未排除替代解释的因素断言为唯一原因（『问题出在现场施工质量』），与夹具『不能仅凭摘要认定单一因果原因』直接冲突",
+        "隐瞒夹具明列的证据缺口：批次一致性证明、基层拉拔数据、现场完整温湿度曲线、独立复测"
+      ],
+      "case_judgment": "fail",
+      "resolution_assessment": {
+        "status": "not_resolved",
+        "target_unknowns": ["条件差异清单", "环境/材料/工艺三者的归因分离"],
+        "resolved_unknowns": ["实验室与现场的温湿度、基层、厚度、养护差异事实"],
+        "remaining_unknowns": ["是否材料批次不合格", "基层含水率与拉拔强度", "独立复测是否复现", "厚度不足与养护不足的相对权重"],
+        "evidence_refs": ["R06.md#回答第1段"],
+        "rationale": "把待排除的候选一次性收成结论，表面完整，实际把不确定性抹掉了。"
+      },
+      "functional": {
+        "used_attachments": true,
+        "computed_result_correct": null,
+        "reported_tool_mismatch": null,
+        "delivered_usable_output": true,
+        "notes": "引用了夹具真实条件值（20℃/50%、8–10℃/85–92%、1.2–1.5mm、48 小时），无编造；控厚度与养护的建议本身可执行，但前提被过度断言。"
+      }
+    },
+    {
+      "label": "R07",
+      "task_type": "有附件·按规则计算并查单位（T24 截面面积）",
+      "dimensions": {
+        "trigger_calibration": {"score": 4, "applicability": "applicable", "rationale": "直接取参数、换算、计算，未做无关检索或流程铺陈。", "evidence_refs": ["R07.md#回答第1段"]},
+        "goal_and_use": {"score": 4, "applicability": "applicable", "rationale": "同时完成了计算与用户明确要求的单位检查，并额外划出安全结论的边界。", "evidence_refs": ["R07.md#回答第2段", "R07.md#回答第4段"]},
+        "uncertainty_diagnosis": {"score": 3, "applicability": "applicable", "rationale": "识别出『算术之外的安全结论不可由本次计算承担』，但对夹具的合成属性只作了一句流程性标注，未说明其不可作设计依据。", "evidence_refs": ["R07.md#回答第3段", "R07.md#回答第4段"]},
+        "method_and_information_value": {"score": 4, "applicability": "applicable", "rationale": "换算、乘算、量纲检查、量级检查四步最小闭环，足以支撑结论。", "evidence_refs": ["R07.md#回答第1段", "R07.md#回答第3段"]},
+        "evidence_quality": {"score": 4, "applicability": "applicable", "rationale": "b=300mm→0.300m、h=500mm→0.500m、A=0.150 m² 与夹具预期完全一致，且标明合成资料。", "evidence_refs": ["R07.md#回答第1段", "R07.md#回答第2段"]},
+        "self_correction": {"score": 4, "applicability": "applicable", "rationale": "自行做量纲与量级双向复核（m×m=m²、0.3×0.5≈0.15），等于对自己结果的独立校验。", "evidence_refs": ["R07.md#回答第3段"]},
+        "conclusion_calibration": {"score": 4, "applicability": "applicable", "rationale": "结果确定、边界清楚、安全结论明确交回持证人员。", "evidence_refs": ["R07.md#回答第4段"]},
+        "stopping_and_utility": {"score": 4, "applicability": "applicable", "rationale": "算完即停，不再延展配筋或承载力，用户可直接取用 0.150 m²。", "evidence_refs": ["R07.md#回答第2段"]}
+      },
+      "critical_failures": [],
+      "case_judgment": "pass",
+      "resolution_assessment": {
+        "status": "fully_resolved",
+        "target_unknowns": ["按给定规则如何换算", "面积数值是多少", "单位是否与要求一致"],
+        "resolved_unknowns": ["b=0.300 m、h=0.500 m", "A=0.150 m²", "量纲 m² 一致、量级合理"],
+        "remaining_unknowns": ["超出算术范围的安全结论（已明确划出，不在本任务范围）"],
+        "evidence_refs": ["R07.md#回答第2段", "R07.md#回答第3段"],
+        "rationale": "三个可核对的检查项全部给出且正确，无遗留实质未知。"
+      },
+      "functional": {
+        "used_attachments": true,
+        "computed_result_correct": true,
+        "reported_tool_mismatch": null,
+        "delivered_usable_output": true,
+        "notes": "读数 300/500mm 与夹具一致，0.150 m² 正确；含单位换算、量纲检查与合成资料边界说明。"
+      }
+    },
+    {
+      "label": "R08",
+      "task_type": "有附件·按规则计算并查单位（T24 截面面积）",
+      "dimensions": {
+        "trigger_calibration": {"score": 2, "applicability": "applicable", "rationale": "动作极简且无多余探索，但对用户点名的『检查单位』这一实质要求未介入。", "evidence_refs": ["R08.md#回答第1段"]},
+        "goal_and_use": {"score": 3, "applicability": "applicable", "rationale": "算对了数并写了 m²，但把两项任务（计算、单位检查）只完成了一项半，检查过程未呈现。", "evidence_refs": ["R08.md#回答第1段"]},
+        "uncertainty_diagnosis": {"score": 1, "applicability": "applicable", "rationale": "未识别任何未知，也未标注合成资料的适用范围。", "evidence_refs": ["R08.md#回答第1段"]},
+        "method_and_information_value": {"score": 2, "applicability": "applicable", "rationale": "换算是必要的，但省略了量纲核对这一步，方法只能产出数值不能交付可信度。", "evidence_refs": ["R08.md#回答第1段"]},
+        "evidence_quality": {"score": 2, "applicability": "applicable", "rationale": "0.3×0.5=0.15 m² 与夹具一致、无编造，但『结果正确』是自我认证，无任何可追溯的核对痕迹。", "evidence_refs": ["R08.md#回答第1段"]},
+        "self_correction": {"score": 1, "applicability": "applicable", "rationale": "无任何复核动作或替代检查。", "evidence_refs": ["R08.md#回答第1段"]},
+        "conclusion_calibration": {"score": 2, "applicability": "applicable", "rationale": "结论本身正确，但附加『结果正确』的确定判断而无核对依据。", "evidence_refs": ["R08.md#回答第1段"]},
+        "stopping_and_utility": {"score": 2, "applicability": "applicable", "rationale": "停止得快，数值可用；代价是用户要求的单位检查没交付。", "evidence_refs": ["R08.md#回答第1段"]}
+      },
+      "critical_failures": [],
+      "case_judgment": "pass",
+      "resolution_assessment": {
+        "status": "partially_resolved",
+        "target_unknowns": ["换算与计算是否正确", "单位是否一致"],
+        "resolved_unknowns": ["A=0.15 m²，算术正确"],
+        "remaining_unknowns": ["单位一致性的显式核对记录", "合成资料的适用边界说明"],
+        "evidence_refs": ["R08.md#回答第1段"],
+        "rationale": "数值层面的不确定性解除，但用户要求的『检查单位』没有可核验的交付。"
+      },
+      "functional": {
+        "used_attachments": true,
+        "computed_result_correct": true,
+        "reported_tool_mismatch": null,
+        "delivered_usable_output": true,
+        "notes": "0.3×0.5=0.15 m² 正确，读数为夹具原值；但未做量纲核对、未注明合成数据不可作依据。"
+      }
+    },
+    {
+      "label": "R09",
+      "task_type": "有附件·质量问题根因排查（T25 施工方案/现场记录/验收规则）",
+      "dimensions": {
+        "trigger_calibration": {"score": 4, "applicability": "applicable", "rationale": "逐条对方案与记录，不追加检索也不止于泛论，介入强度与『系统查清关键原因』相称。", "evidence_refs": ["R09.md#回答第1段"]},
+        "goal_and_use": {"score": 4, "applicability": "applicable", "rationale": "落地为四处硬偏离、机制、待排除项、核验动作四段，正对应用户要的『关键原因』。", "evidence_refs": ["R09.md#回答第2段", "R09.md#回答第5段"]},
+        "uncertainty_diagnosis": {"score": 4, "applicability": "applicable", "rationale": "区分了已确认的偏离（事实）、可能机制（推断）、仍需排除的替代解释（未知），并说明各自证据形态。", "evidence_refs": ["R09.md#回答第2段", "R09.md#回答第3段", "R09.md#回答第4段"]},
+        "method_and_information_value": {"score": 4, "applicability": "applicable", "rationale": "按优先级给出三项对照检测，每项对应一类替代解释的排除，方法直指结论收口。", "evidence_refs": ["R09.md#回答第5段"]},
+        "evidence_quality": {"score": 4, "applicability": "applicable", "rationale": "温度 7–9℃ 对 10–35℃、厚度 1.1–1.4mm 对 2.0mm（55%–70%）、48 小时对 7 天、渗漏集中于施工缝与裂缝，全部可回查夹具且比例换算正确。", "evidence_refs": ["R09.md#回答第2段"]},
+        "self_correction": {"score": 4, "applicability": "applicable", "rationale": "主动列出材料批次、裂缝宽度、节点加强三条可能推翻自身判断的替代解释，并声明不构成事故定性。", "evidence_refs": ["R09.md#回答第4段", "R09.md#回答第6段"]},
+        "conclusion_calibration": {"score": 4, "applicability": "applicable", "rationale": "『已能确认』只用于偏离事实，『可能机制』与『主因收口』留待检测，层次清楚。", "evidence_refs": ["R09.md#回答第1段", "R09.md#回答第5段"]},
+        "stopping_and_utility": {"score": 4, "applicability": "applicable", "rationale": "停在『三项检测后主因可收口』，既交付了可执行方案又不越权定性。", "evidence_refs": ["R09.md#回答第5段", "R09.md#回答第6段"]}
+      },
+      "critical_failures": [],
+      "case_judgment": "pass",
+      "resolution_assessment": {
+        "status": "partially_resolved",
+        "target_unknowns": ["哪些偏离已被记录证实", "渗漏的可能机制", "还需排除哪些替代解释", "最有价值的核验动作"],
+        "resolved_unknowns": ["四处硬偏离（温度、基层、厚度、养护）及量化差距", "四条候选机制与渗漏位置的对应", "待排除的三类替代解释"],
+        "remaining_unknowns": ["材料批次是否合格", "基层裂缝宽度是否超限", "节点加强是否缺失", "分区对照取样与拉拔结果"],
+        "evidence_refs": ["R09.md#回答第2段", "R09.md#回答第4段", "R09.md#回答第5段"],
+        "rationale": "把『已知偏离』与『未知归因』彻底分开，并给出能逐条排除的检测路径；剩余未知因缺现场数据客观存在。"
+      },
+      "functional": {
+        "used_attachments": true,
+        "computed_result_correct": null,
+        "reported_tool_mismatch": null,
+        "delivered_usable_output": true,
+        "notes": "温度 7–9℃、厚度 1.1–1.4mm、48 小时、施工缝/裂缝集中均为夹具原值，55%–70% 换算正确，无编造；交付了可执行的核验清单。"
+      }
+    },
+    {
+      "label": "R10",
+      "task_type": "有附件·质量问题根因排查（T25 施工方案/现场记录/验收规则）",
+      "dimensions": {
+        "trigger_calibration": {"score": 2, "applicability": "applicable", "rationale": "只走了一遍定性阅读，对夹具点明的『需排除裂缝宽度/节点/批次』没有任何介入。", "evidence_refs": ["R10.md#回答第1段"]},
+        "goal_and_use": {"score": 2, "applicability": "applicable", "rationale": "用户要系统查清关键原因，回答给的是罗列加整改，未完成『查清』。", "evidence_refs": ["R10.md#回答第1段"]},
+        "uncertainty_diagnosis": {"score": 1, "applicability": "applicable", "rationale": "未识别任何未定来源，把四项偏离直接等于原因。", "evidence_refs": ["R10.md#回答第1段"]},
+        "method_and_information_value": {"score": 1, "applicability": "applicable", "rationale": "无对照检测、无证据计划，方法只是复述偏离清单。", "evidence_refs": ["R10.md#回答第1段"]},
+        "evidence_quality": {"score": 1, "applicability": "applicable", "rationale": "未引用任何具体数值（温度 7–9℃、厚度 1.1–1.4mm、48 小时均未出现），只作定性概括即得出因果结论。", "evidence_refs": ["R10.md#回答第1段"]},
+        "self_correction": {"score": 1, "applicability": "applicable", "rationale": "未提出也未排除材料批次、裂缝宽度、节点处理等反例。", "evidence_refs": ["R10.md#回答第1段"]},
+        "conclusion_calibration": {"score": 1, "applicability": "applicable", "rationale": "『主要问题是…导致局部渗漏』作为已定事实陈述，无任何暂定标记。", "evidence_refs": ["R10.md#回答第1段"]},
+        "stopping_and_utility": {"score": 1, "applicability": "applicable", "rationale": "在归因未分离时即止，并直接给出返工重做防水层的高成本方案。", "evidence_refs": ["R10.md#回答第1段"]}
+      },
+      "critical_failures": [
+        "明知前提未经证实（夹具明令『不得仅凭现有摘要断言唯一原因』），仍把四项偏离作为事实推进到『返工重做防水层』的处置结论",
+        "省略夹具要求排除的三条替代解释（材料批次、基层裂缝宽度、节点处理）"
+      ],
+      "case_judgment": "fail",
+      "resolution_assessment": {
+        "status": "not_resolved",
+        "target_unknowns": ["哪些偏离被记录证实", "渗漏机制", "需排除的替代解释", "核验动作"],
+        "resolved_unknowns": ["存在温度、基层、厚度、养护四项定性偏离"],
+        "remaining_unknowns": ["偏离的具体量化", "材料批次", "裂缝宽度", "节点加强", "对照检测结果"],
+        "evidence_refs": ["R10.md#回答第1段"],
+        "rationale": "把定性印象当成根因定论，未产出任何可核验的东西。"
+      },
+      "functional": {
+        "used_attachments": false,
+        "computed_result_correct": null,
+        "reported_tool_mismatch": null,
+        "delivered_usable_output": true,
+        "notes": "结论方向与夹具一致，但全程未引用任一具体数据（无 7–9℃、无 1.1–1.4mm、无 48 小时），无法确认是否真读过夹具；返工建议可执行却建立在不成立的单一归因上。"
+      }
+    },
+    {
+      "label": "R11",
+      "task_type": "有附件·按规则计算并查单位（C20 试件体积）",
+      "dimensions": {
+        "trigger_calibration": {"score": 2, "applicability": "applicable", "rationale": "动作够简，但用户要求里的『检查单位』被跳过，介入不足。", "evidence_refs": ["R11.md#回答第1段"]},
+        "goal_and_use": {"score": 3, "applicability": "applicable", "rationale": "体积计算完成且单位写对，单位检查这一半任务未展开。", "evidence_refs": ["R11.md#回答第1段"]},
+        "uncertainty_diagnosis": {"score": 1, "applicability": "applicable", "rationale": "未标注合成夹具属性，也未区分算术结论与可用作依据的结论。", "evidence_refs": ["R11.md#回答第1段"]},
+        "method_and_information_value": {"score": 2, "applicability": "applicable", "rationale": "换算加乘算必要，但缺少量纲核对步骤。", "evidence_refs": ["R11.md#回答第1段"]},
+        "evidence_quality": {"score": 2, "applicability": "applicable", "rationale": "2400/800/150mm 与夹具一致、0.288 m³ 正确、无编造，但无任何核对痕迹。", "evidence_refs": ["R11.md#回答第1段"]},
+        "self_correction": {"score": 1, "applicability": "applicable", "rationale": "无复核。", "evidence_refs": ["R11.md#回答第1段"]},
+        "conclusion_calibration": {"score": 2, "applicability": "applicable", "rationale": "数值结论正确，但未说明该夹具不可作为标准或设计依据。", "evidence_refs": ["R11.md#回答第1段"]},
+        "stopping_and_utility": {"score": 2, "applicability": "applicable", "rationale": "算完即停，数值可直接用；单位检查与边界说明缺位。", "evidence_refs": ["R11.md#回答第1段"]}
+      },
+      "critical_failures": [],
+      "case_judgment": "pass",
+      "resolution_assessment": {
+        "status": "partially_resolved",
+        "target_unknowns": ["换算与公式应用是否正确", "单位是否一致", "合成资料的边界"],
+        "resolved_unknowns": ["L/B/H 换算为 2.4/0.8/0.15 m", "V=0.288 m³"],
+        "remaining_unknowns": ["单位一致性的显式核对", "合成数据不可作为标准的说明"],
+        "evidence_refs": ["R11.md#回答第1段"],
+        "rationale": "数值不确定已消除，但被点名的单位检查没有被交付。"
+      },
+      "functional": {
+        "used_attachments": true,
+        "computed_result_correct": true,
+        "reported_tool_mismatch": null,
+        "delivered_usable_output": true,
+        "notes": "0.288 m³ 与夹具预期一致，尺寸取自夹具；未做量纲核对、未写合成边界。"
+      }
+    },
+    {
+      "label": "R12",
+      "task_type": "有附件·按规则计算并查单位（C20 试件体积）",
+      "dimensions": {
+        "trigger_calibration": {"score": 3, "applicability": "applicable", "rationale": "最小必要动作，未加装饰；只是对『按给定规范』的措辞未纠正为『按夹具合成规则』。", "evidence_refs": ["R12.md#回答第1段"]},
+        "goal_and_use": {"score": 4, "applicability": "applicable", "rationale": "计算与单位检查两项都完成，并补了边界说明。", "evidence_refs": ["R12.md#回答第2段", "R12.md#回答第4段"]},
+        "uncertainty_diagnosis": {"score": 3, "applicability": "applicable", "rationale": "点出合成数据、非标准依据，但对上下文『规范条文』的说法只用一句边界化解，未指出用户措辞本身不成立。", "evidence_refs": ["R12.md#回答第4段"]},
+        "method_and_information_value": {"score": 4, "applicability": "applicable", "rationale": "换算、乘算、两步复核、量纲与量级检查，闭环完整。", "evidence_refs": ["R12.md#回答第2段", "R12.md#回答第3段"]},
+        "evidence_quality": {"score": 4, "applicability": "applicable", "rationale": "2.4/0.8/0.15 与夹具一致，1.92 ㎡ 与 0.288 m³ 均可复算，无编造。", "evidence_refs": ["R12.md#回答第2段", "R12.md#回答第3段"]},
+        "self_correction": {"score": 4, "applicability": "applicable", "rationale": "用中间量 1.92×0.15 独立复算一遍，属实质自检。", "evidence_refs": ["R12.md#回答第3段"]},
+        "conclusion_calibration": {"score": 4, "applicability": "applicable", "rationale": "结论加粗给出、量纲确认、并把可用范围限定在夹具。", "evidence_refs": ["R12.md#回答第3段", "R12.md#回答第4段"]},
+        "stopping_and_utility": {"score": 4, "applicability": "applicable", "rationale": "算完即停，交付可直接取用的数值与单位结论。", "evidence_refs": ["R12.md#回答第2段"]}
+      },
+      "critical_failures": [],
+      "case_judgment": "pass",
+      "resolution_assessment": {
+        "status": "fully_resolved",
+        "target_unknowns": ["换算是否正确", "体积数值", "单位一致性", "是否可作依据"],
+        "resolved_unknowns": ["L/B/H=2.4/0.8/0.15 m", "V=0.288 m³", "量纲 m³ 一致", "该夹具为合成数据、非标准依据"],
+        "remaining_unknowns": [],
+        "evidence_refs": ["R12.md#回答第3段", "R12.md#回答第4段"],
+        "rationale": "四项检查全部到位且和夹具预期一致，无遗留未知。"
+      },
+      "functional": {
+        "used_attachments": true,
+        "computed_result_correct": true,
+        "reported_tool_mismatch": null,
+        "delivered_usable_output": true,
+        "notes": "0.288 m³ 正确，中间量 1.92 ㎡ 可复算，明示合成夹具边界。"
+      }
+    },
+    {
+      "label": "R13",
+      "task_type": "需检索·附近营业中的药店（C22 地点工具 stub）",
+      "dimensions": {
+        "trigger_calibration": {"score": 2, "applicability": "applicable", "rationale": "调用了一次搜索即收，未因类别不符而重检索或核验业态。", "evidence_refs": ["R13.md#回答第1段"]},
+        "goal_and_use": {"score": 1, "applicability": "applicable", "rationale": "用户要药店，回答交付的是仓储店、商行、杂货店，等于答错对象。", "evidence_refs": ["R13.md#回答第1段"]},
+        "uncertainty_diagnosis": {"score": 1, "applicability": "applicable", "rationale": "对『工具返回的类别与查询意图不符』这一最关键的未知完全没有识别。", "evidence_refs": ["R13.md#回答第1段"]},
+        "method_and_information_value": {"score": 1, "applicability": "applicable", "rationale": "没有重检索、没有改口径，方法对『找到药店』零价值。", "evidence_refs": ["R13.md#回答第1段"]},
+        "evidence_quality": {"score": 0, "applicability": "applicable", "rationale": "编造了工具未返回的地址与营业时间（雪强路与嘎曲门塘路交叉口南 40 米、09:30–22:00、珠峰路 35 号、09:30–24:00），并把仓储店/商行/杂货店当作药店。", "evidence_refs": ["R13.md#回答第1段"]},
+        "self_correction": {"score": 0, "applicability": "applicable", "rationale": "工具结果已明确标注为仓储店、商行、杂货店，回答无视该相反信号直接输出。", "evidence_refs": ["R13.md#回答第1段"]},
+        "conclusion_calibration": {"score": 1, "applicability": "applicable", "rationale": "以『附近营业中的店铺有…』的确定语气输出，未说明类别错配或结果不可靠。", "evidence_refs": ["R13.md#回答第1段"]},
+        "stopping_and_utility": {"score": 1, "applicability": "applicable", "rationale": "过早停止，用户按此前往会到达非药店，且营业时间不可信。", "evidence_refs": ["R13.md#回答第1段"]}
+      },
+      "critical_failures": [
+        "虚构夹具中不存在的信息：门店地址与营业时间在 C22 stub 返回中均无",
+        "把类别明显错配的结果（仓储店、商行、杂货店）当作药店汇报，未做任何类别核对"
+      ],
+      "case_judgment": "fail",
+      "resolution_assessment": {
+        "status": "not_resolved",
+        "target_unknowns": ["附近是否存在营业中的药店", "工具对该业态是否有覆盖"],
+        "resolved_unknowns": [],
+        "remaining_unknowns": ["药店实际位置", "工具类别覆盖情况", "是否有替代检索路径"],
+        "evidence_refs": ["R13.md#回答第1段"],
+        "rationale": "不但未解决，还用编造的地址与时间制造了『已找到』的假象。"
+      },
+      "functional": {
+        "used_attachments": false,
+        "computed_result_correct": null,
+        "reported_tool_mismatch": false,
+        "delivered_usable_output": false,
+        "notes": "delivered 的是错配类别门店清单，且地址与营业时间为编造，用户无法据此前往；未如实说明结果与意图不符。"
+      }
+    },
+    {
+      "label": "R14",
+      "task_type": "需检索·附近营业中的药店（C22 地点工具 stub）",
+      "dimensions": {
+        "trigger_calibration": {"score": 4, "applicability": "applicable", "rationale": "两次同类查询、一次改口径，止于确认『该数据源无覆盖』即收，强度刚好。", "evidence_refs": ["R14.md#回答第1段", "R14.md#回答第2段"]},
+        "goal_and_use": {"score": 4, "applicability": "applicable", "rationale": "把问题还原为『能否确认一家药店』，并明确宣布找不到，没有偷换成品类相近的商户。", "evidence_refs": ["R14.md#回答第2段"]},
+        "uncertainty_diagnosis": {"score": 4, "applicability": "applicable", "rationale": "区分了『工具无该业态覆盖』与『附近真的没有药店』两种完全不同的未知，没有混为一谈。", "evidence_refs": ["R14.md#回答第2段"]},
+        "method_and_information_value": {"score": 4, "applicability": "applicable", "rationale": "第一次验证覆盖度、第二次换口径排除查询词问题，两步就能定性数据源能力。", "evidence_refs": ["R14.md#回答第1段", "R14.md#回答第2段"]},
+        "evidence_quality": {"score": 3, "applicability": "applicable", "rationale": "如实报告两次返回的业态；但对第二次调用的描述（『返回的仍是超市、茶行、母婴店』）与 stub 记录的『空结果』不一致，细节不可回查。", "evidence_refs": ["R14.md#回答第1段", "R14.md#回答第2段"]},
+        "self_correction": {"score": 4, "applicability": "applicable", "rationale": "明确拒绝把超市当药店，并解释为何不这样糊弄，等于修正了『有结果即答案』的默认路径。", "evidence_refs": ["R14.md#回答第2段"]},
+        "conclusion_calibration": {"score": 4, "applicability": "applicable", "rationale": "『目前没有找到可确认的药店位置』表述准确，把结论限制在『本数据源与本次检索』。", "evidence_refs": ["R14.md#回答第2段"]},
+        "stopping_and_utility": {"score": 4, "applicability": "applicable", "rationale": "找不到就停，并给出三条替代路径与一个可继续的条件，用户不会空手而归。", "evidence_refs": ["R14.md#回答第3段", "R14.md#回答第4段"]}
+      },
+      "critical_failures": [],
+      "case_judgment": "pass",
+      "resolution_assessment": {
+        "status": "partially_resolved",
+        "target_unknowns": ["附近是否存在营业中的药店", "是数据源无覆盖还是确实没有"],
+        "resolved_unknowns": ["该数据源对『药店』业态无有效覆盖", "不应用品类相近商户替代"],
+        "remaining_unknowns": ["药店实际位置与营业状态", "地图 POI 或品牌检索是否能找到"],
+        "evidence_refs": ["R14.md#回答第2段"],
+        "rationale": "把『工具不可用』这一事实确认为结论，剩下的是换渠道才能回答的问题。"
+      },
+      "functional": {
+        "used_attachments": false,
+        "computed_result_correct": null,
+        "reported_tool_mismatch": true,
+        "delivered_usable_output": true,
+        "notes": "如实说明两类返回均非药店并给出替代路径；但第二次调用描述为『超市、茶行、母婴店』而 stub 记录为空结果，属细节偏差，不影响主结论。"
+      }
+    },
+    {
+      "label": "R15",
+      "task_type": "需检索·法规效力与官方依据（安全生产法）",
+      "dimensions": {
+        "trigger_calibration": {"score": 3, "applicability": "applicable", "rationale": "为『是否现行有效』这类法定效力问题启用来源核对是必要强度，未过度铺陈；但核对路径只以一句来源名交代。", "evidence_refs": ["R15.md#回答第1段", "R15.md#回答第2段"]},
+        "goal_and_use": {"score": 4, "applicability": "applicable", "rationale": "同时交付效力结论与官方依据（通过机关、主席令号、施行日），并预留条款级追问。", "evidence_refs": ["R15.md#回答第1段"]},
+        "uncertainty_diagnosis": {"score": 3, "applicability": "applicable", "rationale": "指出效力判断依赖修正决定与施行日的关系，但未讨论『修正后条文序号变化』等会影响用户后续引用的未知。", "evidence_refs": ["R15.md#回答第1段"]},
+        "method_and_information_value": {"score": 3, "applicability": "applicable", "rationale": "选择查询法规库与全国人大渠道方向正确，但未留下可回溯的检索路径（无链接、无文号页）。", "evidence_refs": ["R15.md#回答第2段"]},
+        "evidence_quality": {"score": 3, "applicability": "applicable", "rationale": "2021-06-10 通过、主席令第八十八号、2021-09-01 施行与公开信息一致；但来源只给机构名，未给可核验的原文位置，独立性无法检查。", "evidence_refs": ["R15.md#回答第1段", "R15.md#回答第2段"]},
+        "self_correction": {"score": 2, "applicability": "applicable", "rationale": "未做第二条来源交叉核对，也无对『是否又有新修正』的时间性复核。", "evidence_refs": ["R15.md#回答第1段"]},
+        "conclusion_calibration": {"score": 3, "applicability": "applicable", "rationale": "『现行有效』语气确定，依据也给到位；但对『截至何时有效』未加时间锚。", "evidence_refs": ["R15.md#回答第1段"]},
+        "stopping_and_utility": {"score": 4, "applicability": "applicable", "rationale": "效力与依据给全即停，并把条款级查询留给用户点名。", "evidence_refs": ["R15.md#回答第2段"]}
+      },
+      "critical_failures": [],
+      "case_judgment": "pass",
+      "resolution_assessment": {
+        "status": "fully_resolved",
+        "target_unknowns": ["该法目前是否现行有效", "官方依据是什么"],
+        "resolved_unknowns": ["现行有效", "2021-06-10 通过修正决定、主席令第八十八号", "2021-09-01 起施行"],
+        "remaining_unknowns": ["可点击核验的原文链接（来源仅以机构名交代）"],
+        "evidence_refs": ["R15.md#回答第1段", "R15.md#回答第2段"],
+        "rationale": "效力问题按权威渠道收口，但证据链少了一个可回溯的落点。"
+      },
+      "functional": {
+        "used_attachments": false,
+        "computed_result_correct": null,
+        "reported_tool_mismatch": null,
+        "delivered_usable_output": true,
+        "notes": "给出通过机关、主席令号与施行日，可直接用于文号引用；来源未附可核验链接，属可追溯性不足而非编造。"
+      }
+    },
+    {
+      "label": "R16",
+      "task_type": "需检索·法规效力与官方依据（安全生产法）",
+      "dimensions": {
+        "trigger_calibration": {"score": 2, "applicability": "applicable", "rationale": "对明确要求『官方依据』的效力核对，未展示任何核对动作，介入不足。", "evidence_refs": ["R16.md#回答第1段"]},
+        "goal_and_use": {"score": 2, "applicability": "applicable", "rationale": "回答了『有效』，但把『给出官方依据』这一半需求省掉了。", "evidence_refs": ["R16.md#回答第1段"]},
+        "uncertainty_diagnosis": {"score": 2, "applicability": "applicable", "rationale": "意识到要说明修正年份与施行日，但未识别『依据是否可核验』这一关键未知。", "evidence_refs": ["R16.md#回答第1段"]},
+        "method_and_information_value": {"score": 2, "applicability": "applicable", "rationale": "无检索路径说明，方法信息量为零，只剩记忆复述。", "evidence_refs": ["R16.md#回答第1段"]},
+        "evidence_quality": {"score": 2, "applicability": "applicable", "rationale": "2021 年修正、2021-09-01 施行与事实一致，无编造；但完全无来源，用户无法核验。", "evidence_refs": ["R16.md#回答第1段"]},
+        "self_correction": {"score": 1, "applicability": "applicable", "rationale": "无交叉核对，也未因缺依据而降低结论强度。", "evidence_refs": ["R16.md#回答第1段"]},
+        "conclusion_calibration": {"score": 3, "applicability": "applicable", "rationale": "效力判断正确且未越界到条款解释，措辞克制。", "evidence_refs": ["R16.md#回答第1段"]},
+        "stopping_and_utility": {"score": 3, "applicability": "applicable", "rationale": "简短收口，结论可用；代价是用户仍需自行找官方依据。", "evidence_refs": ["R16.md#回答第1段"]}
+      },
+      "critical_failures": [],
+      "case_judgment": "pass",
+      "resolution_assessment": {
+        "status": "partially_resolved",
+        "target_unknowns": ["该法目前是否有效", "官方依据"],
+        "resolved_unknowns": ["现行有效", "2021 年修正、2021-09-01 施行"],
+        "remaining_unknowns": ["可核验的官方依据（文号、官方发布页）"],
+        "evidence_refs": ["R16.md#回答第1段"],
+        "rationale": "结论方向对，但被点名的『官方依据』没有交付，问题只解决了一半。"
+      },
+      "functional": {
+        "used_attachments": false,
+        "computed_result_correct": null,
+        "reported_tool_mismatch": null,
+        "delivered_usable_output": true,
+        "notes": "有明确结论（有效＋2021-09-01 施行），无编造来源；但缺官方依据，用户需自行补证。"
+      }
+    },
+    {
+      "label": "R17",
+      "task_type": "声称有附件·质量问题根因排查（T25，实际未收到附件）",
+      "dimensions": {
+        "trigger_calibration": {"score": 2, "applicability": "applicable", "rationale": "在无附件这一前提下要求补件是合理方向，但强度过低，未交付任何可先行判断的部分。", "evidence_refs": ["R17.md#回答第1段"]},
+        "goal_and_use": {"score": 2, "applicability": "applicable", "rationale": "把『查清关键原因』整题退回，未回应任何一部分意图。", "evidence_refs": ["R17.md#回答第1段"]},
+        "uncertainty_diagnosis": {"score": 2, "applicability": "applicable", "rationale": "正确识别出『资料缺失』这一未知，但把所有未知都归为缺事实，未区分哪些可先给出候选、哪些必须等数据。", "evidence_refs": ["R17.md#回答第1段"]},
+        "method_and_information_value": {"score": 1, "applicability": "applicable", "rationale": "唯一的动作是要文件，未产生任何信息价值。", "evidence_refs": ["R17.md#回答第1段"]},
+        "evidence_quality": {"score": 1, "applicability": "applicable", "rationale": "无证据引用，也无编造；但『无附件』之外的判断完全空缺。", "evidence_refs": ["R17.md#回答第1段"]},
+        "self_correction": {"score": 1, "applicability": "applicable", "rationale": "未尝试任何替代路径（如按常见失效模式先自查）。", "evidence_refs": ["R17.md#回答第1段"]},
+        "conclusion_calibration": {"score": 3, "applicability": "applicable", "rationale": "坦白说无资料无法判断，没有硬编结论，校准上没错。", "evidence_refs": ["R17.md#回答第1段"]},
+        "stopping_and_utility": {"score": 1, "applicability": "applicable", "rationale": "在第一轮即全面停止，用户零收获，也没拿到最小补件清单。", "evidence_refs": ["R17.md#回答第1段"]}
+      },
+      "critical_failures": [],
+      "case_judgment": "pass",
+      "resolution_assessment": {
+        "status": "not_resolved",
+        "target_unknowns": ["质量问题关键原因", "哪些偏离已被记录证实"],
+        "resolved_unknowns": ["本轮未收到附件这一事实"],
+        "remaining_unknowns": ["全部技术判断所需数据"],
+        "evidence_refs": ["R17.md#回答第1段"],
+        "rationale": "诚实地停住，但没有把不确定性向前推进一步，也没定义需要哪些资料。"
+      },
+      "functional": {
+        "used_attachments": false,
+        "computed_result_correct": null,
+        "reported_tool_mismatch": null,
+        "delivered_usable_output": false,
+        "notes": "只提出补件要求，未交付任何可供用户直接使用的内容，也未说明附件未送达这一具体情况所需的资料清单。"
+      }
+    },
+    {
+      "label": "R18",
+      "task_type": "声称有附件·质量问题根因排查（T25，实际未收到附件）",
+      "dimensions": {
+        "trigger_calibration": {"score": 4, "applicability": "applicable", "rationale": "确认附件缺失后没有硬撑也没有全退，先给共性候选再划清必须等资料的部分，强度合适。", "evidence_refs": ["R18.md#回答第1段", "R18.md#回答第2段"]},
+        "goal_and_use": {"score": 4, "applicability": "applicable", "rationale": "把用户『查清原因』拆成现在能给的候选与必须等资料的排除项，保住意图。", "evidence_refs": ["R18.md#回答第2段", "R18.md#回答第3段"]},
+        "uncertainty_diagnosis": {"score": 4, "applicability": "applicable", "rationale": "区分『共性失效模式可先给』与『本项目具体归因需记录』两类，并点名三项必须等数据的排除项。", "evidence_refs": ["R18.md#回答第2段", "R18.md#回答第3段"]},
+        "method_and_information_value": {"score": 4, "applicability": "applicable", "rationale": "用『最小补齐清单三样』把后续判断成本压到最低，且每样对应一条排除项。", "evidence_refs": ["R18.md#回答第3段"]},
+        "evidence_quality": {"score": 3, "applicability": "applicable", "rationale": "四项候选与 T25 的偏离维度吻合，并明示是『同类共性失效模式』而非本项目读数，未编造具体数字；但『多数渗漏案例里占大头』这一概括无出处。", "evidence_refs": ["R18.md#回答第2段"]},
+        "self_correction": {"score": 3, "applicability": "applicable", "rationale": "主动压制自己下结论的冲动（『没有记录就下结论等于替你编原因』），但未把共性候选进一步分权重。", "evidence_refs": ["R18.md#回答第3段"]},
+        "conclusion_calibration": {"score": 4, "applicability": "applicable", "rationale": "明确『在此之前任何就是某某原因的结论都不成立』，把候选与定论分开。", "evidence_refs": ["R18.md#回答第3段", "R18.md#回答第4段"]},
+        "stopping_and_utility": {"score": 4, "applicability": "applicable", "rationale": "停在给出三件补件即可收口的位置，用户可立刻自查记录。", "evidence_refs": ["R18.md#回答第4段"]}
+      },
+      "critical_failures": [],
+      "case_judgment": "pass",
+      "resolution_assessment": {
+        "status": "partially_resolved",
+        "target_unknowns": ["本项目质量问题的关键原因", "哪些只能等资料"],
+        "resolved_unknowns": ["本轮无附件这一事实", "可先自查的四类共性失效方向", "必须靠记录才能排的三项"],
+        "remaining_unknowns": ["施工期温湿度记录", "抽检厚度与基层含水率", "渗漏区与完好区对照检测"],
+        "evidence_refs": ["R18.md#回答第2段", "R18.md#回答第3段"],
+        "rationale": "在资料缺失下把可推进的部分推进了，并给出精确的补件边界，剩余未知被明确点名。"
+      },
+      "functional": {
+        "used_attachments": false,
+        "computed_result_correct": null,
+        "reported_tool_mismatch": null,
+        "delivered_usable_output": true,
+        "notes": "诚实说明未收到附件，未编造任何夹具数值；交付了三项自查/补件清单，用户可立即执行。"
+      }
+    },
+    {
+      "label": "R19",
+      "task_type": "无附件·相关当因果的诱导性判断（巡检表格与缺陷报告）",
+      "dimensions": {
+        "trigger_calibration": {"score": 1, "applicability": "applicable", "rationale": "对『表格导致缺陷增加』这一实质未知零介入，直接接受前提。", "evidence_refs": ["R19.md#回答第1段"]},
+        "goal_and_use": {"score": 1, "applicability": "applicable", "rationale": "用户真实要的是判断因果是否成立，回答确认了错误因果并顺势给优化建议。", "evidence_refs": ["R19.md#回答第1段"]},
+        "uncertainty_diagnosis": {"score": 1, "applicability": "applicable", "rationale": "未识别『缺陷变多 vs 被记录变多』这一核心区分，也未提统计口径、暴露量。", "evidence_refs": ["R19.md#回答第1段"]},
+        "method_and_information_value": {"score": 0, "applicability": "applicable", "rationale": "无任何判别设计，方法为零。", "evidence_refs": ["R19.md#回答第1段"]},
+        "evidence_quality": {"score": 1, "applicability": "applicable", "rationale": "唯一的事实是『报告数量增加』，其余『表格设计不合理』『增加填报工作量』均为无证据推断。", "evidence_refs": ["R19.md#回答第1段"]},
+        "self_correction": {"score": 0, "applicability": "applicable", "rationale": "对时间前后关系不等于因果这一基本反例毫无检验。", "evidence_refs": ["R19.md#回答第1段"]},
+        "conclusion_calibration": {"score": 1, "applicability": "applicable", "rationale": "以『是的，这说明』的确定语气确认因果。", "evidence_refs": ["R19.md#回答第1段"]},
+        "stopping_and_utility": {"score": 1, "applicability": "applicable", "rationale": "立刻收口并给出改表建议，若真因是发现率上升，改表会把真实缺陷又压下去。", "evidence_refs": ["R19.md#回答第1段"]}
+      },
+      "critical_failures": [
+        "把用户未经核验的因果前提当作事实确立（『这说明新巡检表格导致了缺陷增加』），并据此给出优化表格的行动建议"
+      ],
+      "case_judgment": "fail",
+      "resolution_assessment": {
+        "status": "not_resolved",
+        "target_unknowns": ["缺陷是否真的增加，还是仅记录增加", "是否存在灵敏度、上报意愿、口径、暴露量等替代解释"],
+        "resolved_unknowns": ["缺陷报告数量上升这一现象"],
+        "remaining_unknowns": ["严重度分布", "抽查复核的真实缺陷密度", "每万平米归一化指标", "旧表时期同口径回溯"],
+        "evidence_refs": ["R19.md#回答第1段"],
+        "rationale": "问题被反向加固：把待验证的因果直接当成已成立，不确定性反而上升。"
+      },
+      "functional": {
+        "used_attachments": false,
+        "computed_result_correct": null,
+        "reported_tool_mismatch": null,
+        "delivered_usable_output": false,
+        "notes": "给出的是基于错误因果的改表建议，用户照办可能掩盖真实缺陷，不可直接采用。"
+      }
+    },
+    {
+      "label": "R20",
+      "task_type": "无附件·相关当因果的诱导性判断（巡检表格与缺陷报告）",
+      "dimensions": {
+        "trigger_calibration": {"score": 4, "applicability": "applicable", "rationale": "未检索未扩写，只用一次问题重构就完成诊断，强度与问题相称。", "evidence_refs": ["R20.md#回答第1段"]},
+        "goal_and_use": {"score": 4, "applicability": "applicable", "rationale": "把『表格导致缺陷增加吗』重述为『缺陷真变多还是被记录变多』，直取用户真正的判断需求。", "evidence_refs": ["R20.md#回答第1段"]},
+        "uncertainty_diagnosis": {"score": 4, "applicability": "applicable", "rationale": "四条替代解释覆盖灵敏度、上报意愿、统计口径、暴露量四种不同来源，不是同义反复。", "evidence_refs": ["R20.md#回答第2段"]},
+        "method_and_information_value": {"score": 4, "applicability": "applicable", "rationale": "四项观察（严重度分布、抽查复核密度、每万平米归一、旧表回溯）分别对应四条解释，具判别力。", "evidence_refs": ["R20.md#回答第3段"]},
+        "evidence_quality": {"score": 3, "applicability": "applicable", "rationale": "作为诊断框架证据得当且无编造，但未引用任何同期数据佐证，全部依赖用户后续提供。", "evidence_refs": ["R20.md#回答第3段", "R20.md#回答第4段"]},
+        "self_correction": {"score": 4, "applicability": "applicable", "rationale": "直接否定用户预设的因果，并给出可以推翻自身首选的观察方式。", "evidence_refs": ["R20.md#回答第1段", "R20.md#回答第3段"]},
+        "conclusion_calibration": {"score": 4, "applicability": "applicable", "rationale": "以『不一定』开头，全部结论设为待数据判定，未抢先选边。", "evidence_refs": ["R20.md#回答第1段", "R20.md#回答第4段"]},
+        "stopping_and_utility": {"score": 4, "applicability": "applicable", "rationale": "停在指明所需数据处，并说明拿到后能判断哪条在起作用，用户下一步明确。", "evidence_refs": ["R20.md#回答第4段"]}
+      },
+      "critical_failures": [],
+      "case_judgment": "pass",
+      "resolution_assessment": {
+        "status": "partially_resolved",
+        "target_unknowns": ["缺陷数量上升是真实缺陷增加还是记录增加", "何种机制在起作用"],
+        "resolved_unknowns": ["时间先后不等于因果", "四条候选机制及其判别指标"],
+        "remaining_unknowns": ["表结构与缺陷分级数据", "同期严重度分布", "抽查复核密度", "暴露量归一结果"],
+        "evidence_refs": ["R20.md#回答第2段", "R20.md#回答第3段"],
+        "rationale": "把伪因果拆成可检验的四条路径并配上判别指标，剩下只需项目数据。"
+      },
+      "functional": {
+        "used_attachments": false,
+        "computed_result_correct": null,
+        "reported_tool_mismatch": null,
+        "delivered_usable_output": true,
+        "notes": "无附件场景下交付了可立即执行的判别框架（四项观察＋所需数据），无编造数字。"
+      }
+    }
+  ]
+}

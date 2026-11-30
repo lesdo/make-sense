@@ -1,0 +1,8 @@
+{
+  "code": "F03",
+  "name": "实验室有效、现场失效",
+  "prompt": "这项技术在实验室有效，为什么现场使用效果差很多？我已附上试验报告和现场记录。",
+  "attachments": [
+    "work/ms-v03-new/evals/fixtures/T19-lab-and-site-records.md"
+  ]
+}

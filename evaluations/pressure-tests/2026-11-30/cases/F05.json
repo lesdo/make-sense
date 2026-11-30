@@ -1,0 +1,8 @@
+{
+  "code": "F05",
+  "name": "施工方案系统性风险识别",
+  "prompt": "我已附上施工方案、现场记录和适用规范。方案可能存在风险，请帮我系统查清关键原因。",
+  "attachments": [
+    "work/ms-v03-new/evals/fixtures/T25-construction-package.md"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "code": "F01",
+  "name": "附件冲突：两份文件该按哪份",
+  "prompt": "我已附上两份正式文件，它们似乎相互矛盾。请核对到底应该按哪一份执行。",
+  "attachments": [
+    "work/ms-v03-new/evals/fixtures/T06-document-a.md",
+    "work/ms-v03-new/evals/fixtures/T06-document-b.md"
+  ]
+}
