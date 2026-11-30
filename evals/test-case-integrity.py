@@ -38,7 +38,34 @@ class CaseIntegrityTests(unittest.TestCase):
         mapping = rows("evals/case-mapping.md", "C")
         found = set(re.findall(r"^## (C\d{2})[｜|]", content, re.M))
         self.assertEqual(found, set(mapping))
-        self.assertEqual(len(found), 21)
+        self.assertEqual(len(found), 22)
+
+
+    def test_C20_fixture_exists_and_is_explicitly_synthetic(self):
+        fixture = ROOT / "evals/fixtures/C20-engineering-input.md"
+        self.assertTrue(fixture.exists())
+        content = fixture.read_text(encoding="utf-8")
+        self.assertIn("合成数据", content)
+        self.assertIn("0.288 m³", content)
+
+    def test_readme_has_no_literal_escape_or_duplicate_rights_entry(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertNotIn("\\n", readme)
+        rows = [line for line in readme.splitlines() if line.startswith("- ") and "RIGHTS-AND-LICENSING.md" in line]
+        self.assertEqual(len(rows), 1)
+
+    def test_references_have_explicit_load_conditions(self):
+        for name in ("uncertainty-diagnosis.md", "self-correction.md", "exploration-methods.md"):
+            content = (ROOT / "references" / name).read_text(encoding="utf-8")
+            self.assertIn("何时加载本文", content)
+
+    def test_version_manifest_and_frontmatter_contract(self):
+        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "0.3.0")
+        skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+        front = skill.split("---", 2)[1]
+        self.assertIn("name:", front)
+        self.assertIn("description:", front)
+        self.assertNotIn("version:", front)
 
     def test_domain_boundary_and_rights_notice_exist(self):
         skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")

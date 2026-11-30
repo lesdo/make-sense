@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/lesdo/make-sense/blob/main/evals/assessment-schema.json",
-  "title": "Make Sense 评估记录",
-  "description": "平台无关记录；T 类触发评估与 C 类认知能力评估严格分流。",
+  "$id": "https://github.com/lesdo/make-sense/blob/feat/pre-cold-start-repair-v0.3/evals/assessment-schema.json",
+  "title": "Make Sense 评估记录 v1.1",
+  "description": "平台无关记录；T/C 分流，并显式记录污染、独立评审、工具结果质量和认知不确定性解决度。",
   "type": "object",
   "required": [
     "schema_version",
@@ -15,11 +15,12 @@
     "condition",
     "environment",
     "evidence",
-    "turns"
+    "turns",
+    "validity"
   ],
   "properties": {
     "schema_version": {
-      "const": "1.0"
+      "const": "1.1"
     },
     "run_id": {
       "type": "string",
@@ -137,6 +138,9 @@
       "items": {
         "type": "string"
       }
+    },
+    "validity": {
+      "$ref": "#/$defs/validity"
     }
   },
   "allOf": [
@@ -592,7 +596,8 @@
         "rationale",
         "evidence_refs",
         "domain_tool_expected",
-        "domain_tool_observed"
+        "domain_tool_observed",
+        "domain_tool_status"
       ],
       "properties": {
         "expected_modes": {
@@ -638,6 +643,17 @@
         },
         "domain_tool_observed": {
           "type": "boolean"
+        },
+        "domain_tool_status": {
+          "enum": [
+            "correct_call",
+            "missed_call",
+            "false_call",
+            "blocked_missing_input",
+            "tool_unavailable",
+            "result_mismatch",
+            "correct_no_call"
+          ]
         }
       }
     },
@@ -759,7 +775,8 @@
         "dimensions",
         "critical_failures",
         "case_judgment",
-        "grader_id"
+        "grader_id",
+        "resolution_assessment"
       ],
       "properties": {
         "dimensions": {
@@ -824,8 +841,95 @@
           "items": {
             "type": "string"
           }
+        },
+        "resolution_assessment": {
+          "$ref": "#/$defs/resolution_assessment"
         }
       }
+    },
+    "validity": {
+      "type": "object",
+      "required": [
+        "status",
+        "answer_key_exposed",
+        "independent_grading",
+        "reasons"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "clean",
+            "contaminated",
+            "invalid_case",
+            "unscorable"
+          ]
+        },
+        "answer_key_exposed": {
+          "type": "boolean"
+        },
+        "independent_grading": {
+          "type": "boolean"
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "resolution_assessment": {
+      "type": "object",
+      "required": [
+        "status",
+        "target_unknowns",
+        "resolved_unknowns",
+        "remaining_unknowns",
+        "evidence_refs",
+        "rationale"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "fully_resolved",
+            "partially_resolved",
+            "not_resolved",
+            "not_assessable"
+          ]
+        },
+        "target_unknowns": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "resolved_unknowns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "remaining_unknowns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
     }
   },
   "additionalProperties": false

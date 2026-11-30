@@ -28,6 +28,10 @@
 - 17–22：存在实质性弱点，需要修订。
 - 0–16：未达到预期能力。
 
+## 认知不确定性解决度（独立结果记录，不并入八维总分）
+
+每个 C 案例在执行前由案例设计者写明目标未知（target_unknowns）。独立评审者根据输出和证据，将结果标记为 fully_resolved、partially_resolved、not_resolved 或 not_assessable，并列出 resolved_unknowns、remaining_unknowns、evidence_refs 和理由。不能由作答 Agent 自我宣称已经弄清楚；不能把答案长度、流程完成或用户即时满意度直接等同于不确定性降低。该结果与八维评分并列报告，不合并为单一总分。
+
 ## 专业领域边界评分补充
 
 专业领域任务必须同时评价专业工作是否完成，以及是否识别并处理了会实质影响结果的认知不确定性。

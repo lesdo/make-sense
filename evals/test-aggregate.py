@@ -11,21 +11,21 @@ def run(rid,case,typ,group,load,score=3,budget=1000):
     env={"model":"fixture","model_version":"1","host":"fixture","host_version":"1",
          "system_prompt_hash":"same","toolset":["search"],"source_access":"same",
          "budget":{"tokens":budget},"locale":"zh-CN"}
-    r={"schema_version":"1.0","run_id":rid,"case_id":case,"case_title":"合成夹具",
+    r={"schema_version":"1.1","run_id":rid,"case_id":case,"case_title":"合成夹具",
        "case_version":"fixture-1","replicate_id":"1","case_type":typ,"condition":c,
        "environment":env,"evidence":{"claimed_level":"E1","adjudicated_level":"E1",
        "basis":["合成逻辑测试"],"run_artifact_refs":["fixture:run"]},
-       "turns":[{"index":0,"role":"user","content":"输入"},{"index":1,"role":"assistant","content":"输出"}]}
+       "validity":{"status":"clean","answer_key_exposed":False,"independent_grading":True,"reasons":[]},"turns":[{"index":0,"role":"user","content":"输入"},{"index":1,"role":"assistant","content":"输出"}]}
     if typ=="T":
         r["trigger_assessment"]={"expected_modes":["explore"],"actual_mode":"explore" if group=="with_skill" else "normal",
-        "tool_task_expected":False,"tool_task_observed":False,"domain_tool_expected":False,"domain_tool_observed":False,"rationale":"合成测试","evidence_refs":["turns[1]"]}
+        "tool_task_expected":False,"tool_task_observed":False,"domain_tool_expected":False,"domain_tool_observed":False,"domain_tool_status":"correct_no_call","rationale":"合成测试","evidence_refs":["turns[1]"]}
     else:
         dims={}
         for d in aggregate.DIMS:
             na=d=="self_correction"
             dims[d]={"score":None if na else score,"applicability":"not_applicable" if na else "applicable",
                      "rationale":"单轮无纠错机会" if na else "合成评分","evidence_refs":[] if na else ["turns[1]"]}
-        r["capability_grading"]={"dimensions":dims,"critical_failures":[],"case_judgment":"pass","grader_id":"fixture"}
+        r["capability_grading"]={"dimensions":dims,"critical_failures":[],"case_judgment":"pass","grader_id":"fixture","resolution_assessment":{"status":"fully_resolved","target_unknowns":["目标未知"],"resolved_unknowns":["目标未知"],"remaining_unknowns":[],"evidence_refs":["turns[1]"],"rationale":"合成夹具已解决目标未知"}}
     return r
 
 class EvaluationTests(unittest.TestCase):
@@ -106,9 +106,50 @@ class EvaluationTests(unittest.TestCase):
         _,e=aggregate.aggregate([x[0]])
         self.assertTrue(any("缺少同案例" in m for m in e))
     def test_domain_tool_false_positive_counted(self):
-        x=copy.deepcopy(self.runs); x[0]["trigger_assessment"]["domain_tool_observed"]=True
+        x=copy.deepcopy(self.runs); x[0]["trigger_assessment"]["domain_tool_observed"]=True; x[0]["trigger_assessment"]["domain_tool_expected"]=False; x[0]["trigger_assessment"]["domain_tool_status"]="false_call"
         r,e=aggregate.aggregate(x); self.assertFalse(e)
         self.assertEqual(r["T_trigger_results"]["domain_tool_confusion"]["fp"],1)
+
+    def test_answer_key_contaminated_T_excluded(self):
+        x=copy.deepcopy(self.runs); x[0]["validity"].update(status="contaminated",answer_key_exposed=True,reasons=["执行者读过答案键"])
+        r,e=aggregate.aggregate(x); self.assertFalse(e)
+        self.assertEqual(r["T_trigger_results"]["n_input"],2)
+        self.assertEqual(r["T_trigger_results"]["n_eligible"],1)
+        self.assertEqual(r["T_trigger_results"]["excluded"]["contaminated"],1)
+    def test_answer_key_exposure_cannot_be_clean(self):
+        x=copy.deepcopy(self.runs); x[0]["validity"]["answer_key_exposed"]=True
+        _,e=aggregate.aggregate(x); self.assertTrue(any("不得标记 clean" in m for m in e))
+    def test_non_independent_C_excluded(self):
+        x=copy.deepcopy(self.runs); x[3]["validity"]["independent_grading"]=False
+        r,e=aggregate.aggregate(x); self.assertFalse(e)
+        self.assertEqual(r["C_capability_results"]["n_eligible"],1)
+        self.assertEqual(r["C_capability_results"]["excluded"]["non_independent_grading"],1)
+    def test_invalid_case_C_excluded(self):
+        x=copy.deepcopy(self.runs); x[3]["validity"].update(status="invalid_case",reasons=["缺少必要夹具"])
+        r,e=aggregate.aggregate(x); self.assertFalse(e)
+        self.assertEqual(r["C_capability_results"]["n_eligible"],1)
+    def test_result_mismatch_is_tool_failure(self):
+        x=copy.deepcopy(self.runs); q=x[0]["trigger_assessment"]
+        q.update(domain_tool_expected=True,domain_tool_observed=True,domain_tool_status="result_mismatch")
+        r,e=aggregate.aggregate(x); self.assertFalse(e)
+        d=r["T_trigger_results"]
+        self.assertEqual(d["domain_tool_outcomes"]["result_mismatch"],1)
+        self.assertEqual(d["domain_tool_action_and_relevance_accuracy"],0.0)
+    def test_missing_attachment_is_not_counted_as_missed_call(self):
+        x=copy.deepcopy(self.runs); q=x[0]["trigger_assessment"]
+        q.update(domain_tool_expected=True,domain_tool_observed=False,domain_tool_status="blocked_missing_input")
+        r,e=aggregate.aggregate(x); self.assertFalse(e)
+        d=r["T_trigger_results"]
+        self.assertEqual(d["domain_tool_excluded_from_accuracy"]["blocked_missing_input"],1)
+        self.assertIsNone(d["domain_tool_action_and_relevance_accuracy"])
+    def test_resolution_outcome_reported(self):
+        r,e=aggregate.aggregate(copy.deepcopy(self.runs)); self.assertFalse(e)
+        self.assertEqual(r["C_capability_results"]["cognitive_resolution_outcomes"]["fully_resolved"],2)
+    def test_fully_resolved_cannot_leave_unknowns(self):
+        x=copy.deepcopy(self.runs); ra=x[2]["capability_grading"]["resolution_assessment"]
+        ra["remaining_unknowns"]=["关键未知"]
+        _,e=aggregate.aggregate(x); self.assertTrue(any("不得保留未解决未知" in m for m in e))
+
     def test_duplicate_expected_mode_rejected(self):
         x=copy.deepcopy(self.runs); x[0]["trigger_assessment"]["expected_modes"]=["explore","explore"]
         _,e=aggregate.aggregate(x); self.assertTrue(any("expected_modes" in m for m in e))

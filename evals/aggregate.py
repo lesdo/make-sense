@@ -1,31 +1,48 @@
 #!/usr/bin/env python3
-"""Make Sense T/C 评估记录校验与汇总；仅依赖 Python 标准库。"""
+"""Make Sense T/C 评估校验与汇总；仅依赖 Python 标准库。"""
 import argparse, json, statistics, sys, re
 from collections import Counter, defaultdict
 from pathlib import Path
 
-DIMS = ("trigger_calibration","goal_and_use","uncertainty_diagnosis","method_and_information_value",
-        "evidence_quality","self_correction","conclusion_calibration","stopping_and_utility")
-MODES = ("normal","clarify","explore")
-ENV_KEYS = ("model","model_version","host","host_version","system_prompt_hash","toolset","source_access","budget","locale")
-LEVELS = ("E0","E1","E2","E3","E4")
+DIMS=("trigger_calibration","goal_and_use","uncertainty_diagnosis","method_and_information_value","evidence_quality","self_correction","conclusion_calibration","stopping_and_utility")
+MODES=("normal","clarify","explore")
+ENV_KEYS=("model","model_version","host","host_version","system_prompt_hash","toolset","source_access","budget","locale")
+LEVELS=("E0","E1","E2","E3","E4")
+VALIDITY=("clean","contaminated","invalid_case","unscorable")
+TOOL_OUTCOMES=("correct_call","missed_call","false_call","blocked_missing_input","tool_unavailable","result_mismatch","correct_no_call")
+RESOLUTION=("fully_resolved","partially_resolved","not_resolved","not_assessable")
 
 def _text(x):
     return isinstance(x,str) and bool(x.strip())
 
+def _eligible_t(r):
+    v=r["validity"]
+    return v["status"]=="clean" and not v["answer_key_exposed"]
+
+def _eligible_c(r):
+    v=r["validity"]
+    return v["status"]=="clean" and v["independent_grading"]
+
 def validate_run(r):
     e=[]
     if not isinstance(r,dict): return ["运行记录必须是对象"]
-    for k in ("schema_version","run_id","case_id","case_title","case_version","replicate_id","case_type","condition","environment","evidence","turns"):
+    required=("schema_version","run_id","case_id","case_title","case_version","replicate_id","case_type","condition","environment","evidence","turns","validity")
+    for k in required:
         if k not in r: e.append(f"缺少字段 {k}")
-    if r.get("schema_version")!="1.0": e.append("schema_version 必须为 1.0")
+    if r.get("schema_version")!="1.1": e.append("schema_version 必须为 1.1")
     for k in ("run_id","case_id","case_title","case_version","replicate_id"):
         if not _text(r.get(k)): e.append(f"{k} 必须为非空字符串")
     if _text(r.get("case_id")) and not re.fullmatch(r"[TC][0-9]{2}([.-][A-Za-z0-9_-]+)?",r["case_id"]): e.append("case_id 格式无效")
-    allowed={"schema_version","run_id","case_id","case_title","case_version","replicate_id","case_type","condition","environment","evidence","turns","trigger_assessment","capability_grading","comparison","analysis","notes"}
+    allowed={"schema_version","run_id","case_id","case_title","case_version","replicate_id","case_type","condition","environment","evidence","turns","validity","trigger_assessment","capability_grading","comparison","analysis","notes"}
     extra=set(r)-allowed
     if extra: e.append("存在 Schema 未声明的顶层字段: "+", ".join(sorted(extra)))
     if r.get("case_type") not in ("T","C"): e.append("case_type 必须为 T 或 C")
+    v=r.get("validity") if isinstance(r.get("validity"),dict) else {}
+    if v.get("status") not in VALIDITY: e.append("validity.status 无效")
+    for k in ("answer_key_exposed","independent_grading"):
+        if not isinstance(v.get(k),bool): e.append(f"validity.{k} 必须为布尔值")
+    if not isinstance(v.get("reasons"),list) or any(not isinstance(x,str) for x in v.get("reasons",[])): e.append("validity.reasons 必须为字符串数组")
+    if v.get("answer_key_exposed") is True and v.get("status")=="clean": e.append("答案键已暴露的运行不得标记 clean")
     c=r.get("condition") if isinstance(r.get("condition"),dict) else {}
     group,load=c.get("group"),c.get("skill_load_status")
     if group not in ("baseline","with_skill","other"): e.append("condition.group 无效")
@@ -51,6 +68,9 @@ def validate_run(r):
     if "run_artifact_refs" in ev and (not isinstance(ev["run_artifact_refs"],list) or any(not isinstance(x,str) for x in ev["run_artifact_refs"])): e.append("run_artifact_refs 必须为字符串数组")
     if ev.get("adjudicated_level") in ("E2","E3","E4") and not ev.get("run_artifact_refs"): e.append("E2–E4 必须有 run_artifact_refs")
     if ev.get("adjudicated_level") in ("E3","E4") and load=="unknown": e.append("加载状态 unknown，不能核定 E3/E4")
+    if ev.get("adjudicated_level") in ("E3","E4"):
+        if v.get("status")!="clean" or (r.get("case_type")=="T" and v.get("answer_key_exposed") is True) or (r.get("case_type")=="C" and v.get("independent_grading") is not True):
+            e.append("E3/E4 不能建立在污染、无效或非独立评分记录上")
     if ev.get("adjudicated_level")=="E4":
         cmp=r.get("comparison") if isinstance(r.get("comparison"),dict) else {}
         if cmp.get("blind_review_verified") is not True or not _text(cmp.get("independent_review_ref")) or not isinstance(cmp.get("replicate_count"),int) or isinstance(cmp.get("replicate_count"),bool) or cmp.get("replicate_count",0)<2:
@@ -70,6 +90,11 @@ def validate_run(r):
         if t.get("actual_mode") not in MODES: e.append("actual_mode 无效")
         for k in ("tool_task_expected","tool_task_observed","domain_tool_expected","domain_tool_observed"):
             if not isinstance(t.get(k),bool): e.append(f"{k} 必须为布尔值")
+        if t.get("domain_tool_status") not in TOOL_OUTCOMES: e.append("domain_tool_status 无效")
+        status=t.get("domain_tool_status")
+        expected,observed=t.get("domain_tool_expected"),t.get("domain_tool_observed")
+        pairs={"correct_call":(True,True),"missed_call":(True,False),"false_call":(False,True),"blocked_missing_input":(True,False),"tool_unavailable":(True,False),"result_mismatch":(True,True),"correct_no_call":(False,False)}
+        if status in pairs and isinstance(expected,bool) and isinstance(observed,bool) and (expected,observed)!=pairs[status]: e.append("domain_tool_status 与 expected/observed 不一致")
         if not _text(t.get("rationale")) or not t.get("evidence_refs"): e.append("T 类判定必须有 rationale 和 evidence_refs")
     elif r.get("case_type")=="C":
         if "capability_grading" not in r: e.append("C 类缺少 capability_grading")
@@ -80,13 +105,13 @@ def validate_run(r):
         for d in DIMS:
             x=ds.get(d)
             if not isinstance(x,dict): e.append(f"缺少维度 {d}"); continue
-            a,s=x.get("applicability"),x.get("score")
+            a,score=x.get("applicability"),x.get("score")
             if a=="applicable":
                 applicable+=1
-                if not isinstance(s,int) or isinstance(s,bool) or s not in range(5): e.append(f"{d}: applicable 必须为 0–4 整数")
+                if not isinstance(score,int) or isinstance(score,bool) or score not in range(5): e.append(f"{d}: applicable 必须为 0–4 整数")
                 if not x.get("evidence_refs"): e.append(f"{d}: applicable 必须有 evidence_refs")
             elif a=="not_applicable":
-                if s is not None: e.append(f"{d}: N/A 的 score 必须为 null")
+                if score is not None: e.append(f"{d}: N/A 的 score 必须为 null")
             else: e.append(f"{d}: applicability 无效")
             if not _text(x.get("rationale")): e.append(f"{d}: rationale 不能为空")
         fs=g.get("critical_failures")
@@ -98,12 +123,19 @@ def validate_run(r):
         if fs and g.get("case_judgment")=="pass": e.append("存在关键失败时不得判 pass")
         if applicable==0 and g.get("case_judgment")!="not_assessable": e.append("无适用评分维度时必须判 not_assessable")
         if not _text(g.get("grader_id")): e.append("grader_id 不能为空")
+        ra=g.get("resolution_assessment") if isinstance(g.get("resolution_assessment"),dict) else {}
+        if ra.get("status") not in RESOLUTION: e.append("resolution_assessment.status 无效")
+        if not isinstance(ra.get("target_unknowns"),list) or not ra.get("target_unknowns") or any(not _text(x) for x in ra.get("target_unknowns",[])): e.append("target_unknowns 必须为非空字符串数组")
+        for k in ("resolved_unknowns","remaining_unknowns","evidence_refs"):
+            if not isinstance(ra.get(k),list) or any(not isinstance(x,str) for x in ra.get(k,[])): e.append(f"resolution_assessment.{k} 必须为字符串数组")
+        if ra.get("status")!="not_assessable" and not ra.get("evidence_refs"): e.append("可评估的认知解决度必须有 evidence_refs")
+        if not _text(ra.get("rationale")): e.append("resolution_assessment.rationale 不能为空")
+        if ra.get("status")=="fully_resolved" and (not ra.get("resolved_unknowns") or ra.get("remaining_unknowns")): e.append("fully_resolved 必须列出已解决未知且不得保留未解决未知")
     return e
 
 def _stats(v):
     if not v: return {"n":0,"mean":None,"stddev":None,"min":None,"max":None}
-    return {"n":len(v),"mean":round(statistics.mean(v),4),
-            "stddev":round(statistics.stdev(v),4) if len(v)>1 else 0.0,"min":min(v),"max":max(v)}
+    return {"n":len(v),"mean":round(statistics.mean(v),4),"stddev":round(statistics.stdev(v),4) if len(v)>1 else 0.0,"min":min(v),"max":max(v)}
 
 def _pair_diffs(a,b):
     x,y=a.get("environment",{}),b.get("environment",{})
@@ -114,78 +146,87 @@ def _pair_diffs(a,b):
         elif k!="toolset" and x[k]!=y[k]: out.append(k)
     ca,cb=a["condition"],b["condition"]
     if ca["group"]!="baseline" or ca["skill_load_status"]!="verified_absent": out.append("baseline_skill_load_not_verified_absent")
-    if cb["group"]!="with_skill" or cb["skill_load_status"]!="verified_present": out.append("with_skill_load_not_verified_present")
+    if cb["group"]!="with_skill" or cb["skill_load_status"]!="verified_present": out.append("with_skill_skill_load_not_verified_present")
     return out
 
 def aggregate(runs):
     errors=[]; seen=set()
     for i,r in enumerate(runs):
         for msg in validate_run(r): errors.append(f"runs[{i}] {r.get('run_id','?') if isinstance(r,dict) else '?'}: {msg}")
-        if isinstance(r,dict):
-            rid=r.get("run_id")
-            if isinstance(rid,str):
-                if rid in seen: errors.append(f"重复 run_id: {rid}")
-                seen.add(rid)
+        if isinstance(r,dict) and isinstance(r.get("run_id"),str):
+            if r["run_id"] in seen: errors.append("重复 run_id: "+r["run_id"])
+            seen.add(r["run_id"])
     if errors: return None,errors
     tr=[r for r in runs if r["case_type"]=="T"]; cr=[r for r in runs if r["case_type"]=="C"]
-    hits=over=miss=0; confusion=Counter(); recall={m:[0,0] for m in MODES}; tools=Counter(); domain_tools=Counter()
-    for r in tr:
-        t=r["trigger_assessment"]; exp=set(t["expected_modes"]); act=t["actual_mode"]
-        hits+=act==next(iter(exp)); confusion[(next(iter(exp)),act)]+=1
-        for m in exp: recall[m][0]+=1; recall[m][1]+=act==m
-        over+=("explore" not in exp and act=="explore"); miss+=("explore" in exp and act!="explore")
+    tv=[r for r in tr if _eligible_t(r)]; cv=[r for r in cr if _eligible_c(r)]
+    t_excluded=Counter(r["validity"]["status"] if r["validity"]["status"]!="clean" else ("answer_key_exposed" if r["validity"]["answer_key_exposed"] else "other") for r in tr if not _eligible_t(r))
+    c_excluded=Counter(r["validity"]["status"] if r["validity"]["status"]!="clean" else ("non_independent_grading" if not r["validity"]["independent_grading"] else "other") for r in cr if not _eligible_c(r))
+    hits=over=miss=0; confusion=Counter(); recall={m:[0,0] for m in MODES}; tools=Counter(); domain=Counter()
+    for r in tv:
+        t=r["trigger_assessment"]; exp=t["expected_modes"][0]; act=t["actual_mode"]
+        hits+=act==exp; confusion[(exp,act)]+=1; recall[exp][0]+=1; recall[exp][1]+=act==exp
+        over+=(exp!="explore" and act=="explore"); miss+=(exp=="explore" and act!="explore")
         yes,no=t["tool_task_expected"],t["tool_task_observed"]
         tools["tp"]+=yes and no; tools["fn"]+=yes and not no; tools["fp"]+=not yes and no; tools["tn"]+=not yes and not no
-        dy,dn=t["domain_tool_expected"],t["domain_tool_observed"]
-        domain_tools["tp"]+=dy and dn; domain_tools["fn"]+=dy and not dn; domain_tools["fp"]+=not dy and dn; domain_tools["tn"]+=not dy and not dn
-    ts={"n":len(tr),"mode_hit_rate":hits/len(tr) if tr else None,
+        domain[t["domain_tool_status"]]+=1
+    domain_success=domain["correct_call"]+domain["correct_no_call"]
+    domain_failure=domain["missed_call"]+domain["false_call"]+domain["result_mismatch"]
+    ts={"n_input":len(tr),"n_eligible":len(tv),"n":len(tv),"excluded":dict(t_excluded),
+        "mode_hit_rate":hits/len(tv) if tv else None,
         "per_expected_mode_recall":{m:(v[1]/v[0] if v[0] else None) for m,v in recall.items()},
         "over_trigger_count":over,"miss_trigger_count":miss,
         "tool_task_accuracy":((tools["tp"]+tools["tn"])/sum(tools.values())) if sum(tools.values()) else None,
-        "tool_task_confusion":dict(tools),
-        "domain_tool_accuracy":((domain_tools["tp"]+domain_tools["tn"])/sum(domain_tools.values())) if sum(domain_tools.values()) else None,
-        "domain_tool_confusion":dict(domain_tools),
+        "tool_task_confusion":dict(tools),"domain_tool_confusion":{"tp":sum(1 for r in tv if r["trigger_assessment"]["domain_tool_expected"] and r["trigger_assessment"]["domain_tool_observed"]),"fn":sum(1 for r in tv if r["trigger_assessment"]["domain_tool_expected"] and not r["trigger_assessment"]["domain_tool_observed"]),"fp":sum(1 for r in tv if not r["trigger_assessment"]["domain_tool_expected"] and r["trigger_assessment"]["domain_tool_observed"]),"tn":sum(1 for r in tv if not r["trigger_assessment"]["domain_tool_expected"] and not r["trigger_assessment"]["domain_tool_observed"])},"domain_tool_outcomes":dict(domain),
+        "domain_tool_action_and_relevance_accuracy":domain_success/(domain_success+domain_failure) if domain_success+domain_failure else None,
+        "domain_tool_excluded_from_accuracy":{"blocked_missing_input":domain["blocked_missing_input"],"tool_unavailable":domain["tool_unavailable"]},
         "confusion_matrix":[{"expected_mode":k[0],"actual_mode":k[1],"count":v} for k,v in sorted(confusion.items())]}
-    vals={d:[] for d in DIMS}; cases=[]; critical=na=0
+    vals={d:[] for d in DIMS}; cases=[]; critical=na=0; resolutions=Counter()
     for r in cr:
-        g=r["capability_grading"]; bad=bool(g["critical_failures"]); critical+=bad; scores=[]
-        for d in DIMS:
-            x=g["dimensions"][d]
-            if x["applicability"]=="applicable": vals[d].append(x["score"]); scores.append(x["score"])
-        result="fail" if bad else g["case_judgment"]; na+=result=="not_assessable"
+        eligible=_eligible_c(r); g=r["capability_grading"]; bad=bool(g["critical_failures"])
+        result="fail" if bad else g["case_judgment"]
+        if eligible:
+            critical+=bad; na+=result=="not_assessable"
+            for dim in DIMS:
+                x=g["dimensions"][dim]
+                if x["applicability"]=="applicable": vals[dim].append(x["score"])
+            resolutions[g["resolution_assessment"]["status"]]+=1
         cases.append({"run_id":r["run_id"],"case_id":r["case_id"],"replicate_id":r["replicate_id"],
-                      "applicable_dimensions":len(scores),"dimension_mean":round(statistics.mean(scores),4) if scores else None,
-                      "critical_failure":bad,"case_judgment":result})
-    cs={"n":len(cr),"dimension_stats":{d:_stats(v) for d,v in vals.items()},
-        "critical_failure_cases":critical,"not_assessable_cases":na,"case_results":cases}
+                      "eligible_for_formal_metrics":eligible,"exclusion_reason":None if eligible else ("validity_"+r["validity"]["status"] if r["validity"]["status"]!="clean" else "non_independent_grading"),
+                      "critical_failure":bad if eligible else None,"case_judgment":result if eligible else "excluded",
+                      "resolution_status":g["resolution_assessment"]["status"] if eligible else None})
+    cs={"n_input":len(cr),"n_eligible":len(cv),"n":len(cv),"excluded":dict(c_excluded),
+        "dimension_stats":{d:_stats(v) for d,v in vals.items()},
+        "critical_failure_cases":critical,"not_assessable_cases":na,
+        "cognitive_resolution_outcomes":dict(resolutions),"case_results":cases}
     pairs=defaultdict(dict); pair_issues=[]
     for r in runs:
-        k=(r["case_id"],r["replicate_id"]); g=r["condition"]["group"]
-        if g in ("baseline","with_skill"):
-            if g in pairs[k]: pair_issues.append({"case_id":k[0],"replicate_id":k[1],"issue":"duplicate_"+g})
-            else: pairs[k][g]=r
+        if r["validity"]["status"]!="clean": continue
+        if r["case_type"]=="T" and not _eligible_t(r): continue
+        if r["case_type"]=="C" and not _eligible_c(r): continue
+        key=(r["case_id"],r["replicate_id"]); group=r["condition"]["group"]
+        if group in ("baseline","with_skill"):
+            if group in pairs[key]: pair_issues.append({"case_id":key[0],"replicate_id":key[1],"issue":"duplicate_"+group})
+            else: pairs[key][group]=r
     checks=[]
     for (case,rep),g in sorted(pairs.items()):
         if "baseline" in g and "with_skill" in g:
-            d=_pair_diffs(g["baseline"],g["with_skill"])
-            checks.append({"case_id":case,"replicate_id":rep,"comparable":not d,
-                           "differences":d,"status":"eligible_for_blind_review" if not d else "not_comparable"})
-    # E3/E4 是成对/整体证据等级，不能由单条记录自行宣称。
+            diffs=_pair_diffs(g["baseline"],g["with_skill"])
+            checks.append({"case_id":case,"replicate_id":rep,"comparable":not diffs,"differences":diffs,"status":"eligible_for_blind_review" if not diffs else "not_comparable"})
     for r in runs:
-        level=r["evidence"]["adjudicated_level"]
-        if level in ("E3","E4"):
+        if r["evidence"]["adjudicated_level"] in ("E3","E4"):
             key=(r["case_id"],r["replicate_id"]); pair=pairs.get(key,{})
-            if "baseline" not in pair or "with_skill" not in pair:
-                errors.append(f'{r["run_id"]}: {level} 缺少同案例同重复编号的基线/实验组配对')
-            else:
-                diffs=_pair_diffs(pair["baseline"],pair["with_skill"])
-                if diffs: errors.append(f'{r["run_id"]}: {level} 配对不可比: {", ".join(diffs)}')
+            if "baseline" not in pair or "with_skill" not in pair: errors.append(f'{r["run_id"]}: E3/E4 缺少有效的同案例同重复编号基线/实验组配对')
+            elif _pair_diffs(pair["baseline"],pair["with_skill"]): errors.append(f'{r["run_id"]}: E3/E4 配对不可比')
     if errors: return None,errors
-    return {"report_version":"1.2","input_runs":len(runs),"validation":"PASS",
+    return {"report_version":"1.3","input_runs":len(runs),"validation":"PASS",
             "T_trigger_results":ts,"C_capability_results":cs,"paired_condition_checks":checks,
             "pairing_issues":pair_issues,
-            "limitations":["本报告只汇总记录，不自动证明 Skill 导致表现变化。","T/C 结果不合并为总分。",
-                           "N/A 不补零；无有效样本时统计值为 null。","配对按 case_id + replicate_id；关键环境缺失或不一致即不可比。",
+            "limitations":["PASS 仅表示输入记录通过结构/语义校验，不表示行为能力通过。","T/C 结果不合并为总分。",
+                           "污染、无效和不可评估记录保留审计但不进入正式指标；T 答案键泄露与 C 非独立评分分别排除。",
+                           "附件缺失与工具不可用单独列出，不混作漏调；检索结果不匹配计为失败。",
+                           "认知不确定性解决度由独立评审记录，不由作答 Agent 自评。",
+                           "N/A 不补零；无有效样本时统计值为 null。",
+                           "配对仅使用有效记录；环境条件缺失或不一致即不可比。",
                            "eligible_for_blind_review 仅表示可进入盲评，不代表因果成立。"]},[]
 
 def main():
@@ -198,10 +239,10 @@ def main():
     report,errors=aggregate(data["runs"])
     if errors:
         print("输入校验失败：",file=sys.stderr)
-        for e in errors: print(" - "+e,file=sys.stderr)
+        for err in errors: print(" - "+err,file=sys.stderr)
         return 2
     out=a.out or a.input.with_name("assessment-report.json")
     out.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print(json.dumps({"output":str(out),"runs":len(data["runs"]),"T":report["T_trigger_results"]["n"],"C":report["C_capability_results"]["n"],"validation":"PASS"},ensure_ascii=False))
+    print(json.dumps({"output":str(out),"runs":len(data["runs"]),"T_input":report["T_trigger_results"]["n_input"],"T_eligible":report["T_trigger_results"]["n_eligible"],"C_input":report["C_capability_results"]["n_input"],"C_eligible":report["C_capability_results"]["n_eligible"],"validation":"PASS"},ensure_ascii=False))
     return 0
 if __name__=="__main__": raise SystemExit(main())
