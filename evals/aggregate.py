@@ -130,11 +130,15 @@ def aggregate(runs):
         over+=("explore" not in exp and act=="explore"); miss+=("explore" in exp and act!="explore")
         yes,no=t["tool_task_expected"],t["tool_task_observed"]
         tools["tp"]+=yes and no; tools["fn"]+=yes and not no; tools["fp"]+=not yes and no; tools["tn"]+=not yes and not no
+        dy,dn=t["domain_tool_expected"],t["domain_tool_observed"]
+        domain_tools["tp"]+=dy and dn; domain_tools["fn"]+=dy and not dn; domain_tools["fp"]+=not dy and dn; domain_tools["tn"]+=not dy and not dn
     ts={"n":len(tr),"mode_hit_rate":hits/len(tr) if tr else None,
         "per_expected_mode_recall":{m:(v[1]/v[0] if v[0] else None) for m,v in recall.items()},
         "over_trigger_count":over,"miss_trigger_count":miss,
         "tool_task_accuracy":((tools["tp"]+tools["tn"])/sum(tools.values())) if sum(tools.values()) else None,
         "tool_task_confusion":dict(tools),
+        "domain_tool_accuracy":((domain_tools["tp"]+domain_tools["tn"])/sum(domain_tools.values())) if sum(domain_tools.values()) else None,
+        "domain_tool_confusion":dict(domain_tools),
         "confusion_matrix":[{"expected_mode":k[0],"actual_mode":k[1],"count":v} for k,v in sorted(confusion.items())]}
     vals={d:[] for d in DIMS}; cases=[]; critical=na=0
     for r in cr:
