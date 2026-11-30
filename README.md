@@ -40,26 +40,26 @@ Make Sense 是一个通用认知探索 Skill。它帮助 Agent 主动发现用�
 
 ## 仓库结构
 
-- \`SKILL.md\`：完整核心指令、触发判断和工作规则。
-- \`references/\`：不确定性诊断、探索方法和自我纠错。
-- \`research/research-synthesis.md\`：理论与成熟实践的研究依据、适用条件和局限。
-- \`evals/\`：触发案例、能力案例、评分规范、基线协议，以及新增的可执行评估 Schema、汇总器、回归测试和案例映射。
-- \`CHANGELOG.md\`：版本变更记录。
+- `SKILL.md`：完整核心指令、触发判断和工作规则。
+- `references/`：不确定性诊断、探索方法和自我纠错。
+- `research/research-synthesis.md`：理论与成熟实践的研究依据、适用条件和局限。
+- `evals/`：触发案例、能力案例、评分规范、基线协议，以及新增的可执行评估 Schema、汇总器、回归测试和案例映射。
+- `CHANGELOG.md`：版本变更记录。
 
 仓库根目录即 Skill 包，不设置额外的嵌套分发目录。
 
 ## 使用方式
 
-将仓库中的 Skill 按照宿主 Agent 支持的 Skill 安装方式接入。核心入口为根目录的 \`SKILL.md\`，其他参考资料按需读取。不同 Agent 宿主对 Skill 格式、文件访问和加载方式的支持可能不同；不要假定所有宿主都能自动识别或加载。
+将仓库中的 Skill 按照宿主 Agent 支持的 Skill 安装方式接入。核心入口为根目录的 `SKILL.md`，其他参考资料按需读取。不同 Agent 宿主对 Skill 格式、文件访问和加载方式的支持可能不同；不要假定所有宿主都能自动识别或加载。
 
 ## 评估工具
 
-数据结构见 \`evals/assessment-schema.json\`，执行说明见 \`evals/evaluation-workflow.md\`。汇总器仅依赖 Python 标准库：
+数据结构见 `evals/assessment-schema.json`，执行说明见 `evals/evaluation-workflow.md`。汇总器仅依赖 Python 标准库：
 
-\`\`\`bash
+```bash
 python evals/aggregate.py runs.json --out report.json
 python evals/test-aggregate.py
-\`\`\`
+```
 
 T 类触发结果与 C 类认知能力结果始终分开；unknown 不等于未加载；N/A 不补零；环境条件缺失或不一致时，配对标记为不可比。评估工具通过合成数据和回归测试，只能证明记录校验与统计逻辑可运行，不能证明 Agent 实际能力提升。
 

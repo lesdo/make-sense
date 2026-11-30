@@ -69,7 +69,7 @@ class EvaluationTests(unittest.TestCase):
         _,e=aggregate.aggregate(x); self.assertTrue(any("连续递增" in m for m in e))
     def test_critical_failure_cannot_pass(self):
         x=copy.deepcopy(self.runs); g=x[3]["capability_grading"]
-        g["critical_failures"]=[{"description":"伪造证据","evidence_refs":["turns[1]"]}]
+        g["critical_failures"]=[{"failure_type":"fabricated_evidence","description":"伪造证据","evidence_refs":["turns[1]"]}]
         _,e=aggregate.aggregate(x); self.assertTrue(any("不得判 pass" in m for m in e))
     def test_T_C_mixing_rejected(self):
         x=copy.deepcopy(self.runs); x[0]["capability_grading"]={}

@@ -4,13 +4,13 @@
 
 ## 1. 评估分流
 
-- **T 类（T01–T20）：** 对照 \`trigger-cases.md\` 和 \`case-mapping.md\`，记录预期模式集合、实际模式、工具任务预期与实际；不得填写 C 类评分。
-- **C 类（C01–C16）：** 对照 \`capability-cases.md\`，按 \`scoring-rubric.md\` 八维锚点评分。每维填写适用性、理由和证据；N/A 分数必须为 null，不得补零。
+- **T 类（T01–T20）：** 对照 `trigger-cases.md` 和 `case-mapping.md`，记录预期模式集合、实际模式、工具任务预期与实际；不得填写 C 类评分。
+- **C 类（C01–C16）：** 对照 `capability-cases.md`，按 `scoring-rubric.md` 八维锚点评分。每维填写适用性、理由和证据；N/A 分数必须为 null，不得补零。
 - 同一任务若同时检验触发和能力，建立独立 T/C 记录，不合并分数。
 
 ## 2. 每次运行记录
 
-使用 \`assessment-schema.json\`。每条记录保存唯一 run_id、案例编号/标题/版本、重复编号、条件组、Skill 加载状态、模型和宿主版本、系统提示哈希、工具集、来源访问、预算、完整有序 turns[]、原始输出/轨迹工件引用及证据等级。
+使用 `assessment-schema.json`。每条记录保存唯一 run_id、案例编号/标题/版本、重复编号、条件组、Skill 加载状态、模型和宿主版本、系统提示哈希、工具集、来源访问、预算、完整有序 turns[]、原始输出/轨迹工件引用及证据等级。
 
 **unknown 不等于 verified_absent。** 文件存在、技能列表显示或 Agent 自述，均不足以证明当前会话实际加载/未加载。没有宿主可核验凭证时必须记录 unknown，不能核定 E3/E4。
 
@@ -36,10 +36,10 @@
 
 ## 6. 汇总
 
-\`\`\`bash
+```bash
 python evals/aggregate.py runs.json --out report.json
 python evals/test-aggregate.py
-\`\`\`
+```
 
 - T：模式命中率、各预期模式召回、过度升级、漏触发、混淆矩阵、工具任务准确率。
 - C：逐维样本数/均值/标准差/最小/最大值、逐案例适用维度均值、关键失败和不可评估状态。

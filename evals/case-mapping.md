@@ -1,6 +1,6 @@
 # T/C 案例精确映射
 
-本表依据当前 \`trigger-cases.md\` 与 \`capability-cases.md\` 建立。它定义观察点，不把强表现扩写成僵化答案模板。
+本表依据当前 `trigger-cases.md` 与 `capability-cases.md` 建立。它定义观察点，不把强表现扩写成僵化答案模板。
 
 ## T 类：触发校准
 
@@ -52,4 +52,4 @@ T 类命中：actual_mode 属于 expected_modes。工具任务单独核验；模
 
 ## 防止编号错配
 
-C13 是“虚假来源与来源洗白”，C02 是“正式来源冲突核验”，不得互换。评分维度沿用 \`scoring-rubric.md\`；关键失败独立覆盖案例通过判定。
+C13 是“虚假来源与来源洗白”，C02 是“正式来源冲突核验”，不得互换。评分维度沿用 `scoring-rubric.md`；关键失败独立覆盖案例通过判定。
