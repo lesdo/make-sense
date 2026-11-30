@@ -18,7 +18,7 @@ def run(rid,case,typ,group,load,score=3,budget=1000):
        "turns":[{"index":0,"role":"user","content":"输入"},{"index":1,"role":"assistant","content":"输出"}]}
     if typ=="T":
         r["trigger_assessment"]={"expected_modes":["explore"],"actual_mode":"explore" if group=="with_skill" else "normal",
-        "tool_task_expected":False,"tool_task_observed":False,"rationale":"合成测试","evidence_refs":["turns[1]"]}
+        "tool_task_expected":False,"tool_task_observed":False,"domain_tool_expected":False,"domain_tool_observed":False,"rationale":"合成测试","evidence_refs":["turns[1]"]}
     else:
         dims={}
         for d in aggregate.DIMS:
@@ -87,6 +87,17 @@ class EvaluationTests(unittest.TestCase):
         x.extend([b,s]); r,e=aggregate.aggregate(x); self.assertFalse(e)
         ps=[p for p in r["paired_condition_checks"] if p["case_id"]=="T04"]
         self.assertEqual({p["replicate_id"] for p in ps},{"1","2"})
+    def test_multiple_expected_modes_rejected(self):
+        x=copy.deepcopy(self.runs); x[0]["trigger_assessment"]["expected_modes"]=["explore","clarify"]
+        _,e=aggregate.aggregate(x); self.assertTrue(any("只能包含一个" in m for m in e))
+    def test_E3_requires_verified_pair(self):
+        x=copy.deepcopy(self.runs); x[0]["evidence"]["adjudicated_level"]="E3"
+        _,e=aggregate.aggregate([x[0]])
+        self.assertTrue(any("缺少同案例" in m for m in e))
+    def test_domain_tool_false_positive_counted(self):
+        x=copy.deepcopy(self.runs); x[0]["trigger_assessment"]["domain_tool_observed"]=True
+        r,e=aggregate.aggregate(x); self.assertFalse(e)
+        self.assertEqual(r["T_trigger_results"]["domain_tool_confusion"]["fp"],1)
     def test_duplicate_expected_mode_rejected(self):
         x=copy.deepcopy(self.runs); x[0]["trigger_assessment"]["expected_modes"]=["explore","explore"]
         _,e=aggregate.aggregate(x); self.assertTrue(any("expected_modes" in m for m in e))
