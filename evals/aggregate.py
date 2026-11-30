@@ -45,6 +45,10 @@ def validate_run(r):
         if ev.get(k) not in LEVELS: e.append(f"evidence.{k} 无效")
     if ev.get("adjudicated_level") in ("E2","E3","E4") and not ev.get("run_artifact_refs"): e.append("E2–E4 必须有 run_artifact_refs")
     if ev.get("adjudicated_level") in ("E3","E4") and load=="unknown": e.append("加载状态 unknown，不能核定 E3/E4")
+    if ev.get("adjudicated_level")=="E4":
+        cmp=r.get("comparison") if isinstance(r.get("comparison"),dict) else {}
+        if cmp.get("blind_review_verified") is not True or not _text(cmp.get("independent_review_ref")) or not isinstance(cmp.get("replicate_count"),int) or isinstance(cmp.get("replicate_count"),bool) or cmp.get("replicate_count",0)<2:
+            e.append("E4 必须有盲评核验、独立复核引用和至少 2 次重复运行")
     turns=r.get("turns")
     if not isinstance(turns,list) or not turns: e.append("turns 必须为非空数组")
     else:
@@ -56,9 +60,9 @@ def validate_run(r):
         if "capability_grading" in r: e.append("T/C 不得混流：T 类含 capability_grading")
         t=r.get("trigger_assessment") if isinstance(r.get("trigger_assessment"),dict) else {}
         x=t.get("expected_modes")
-        if not isinstance(x,list) or not x or any(m not in MODES for m in x) or len(set(x))!=len(x): e.append("expected_modes 必须是无重复的有效模式数组")
+        if not isinstance(x,list) or len(x)!=1 or any(m not in MODES for m in x): e.append("expected_modes 必须且只能包含一个有效首轮模式")
         if t.get("actual_mode") not in MODES: e.append("actual_mode 无效")
-        for k in ("tool_task_expected","tool_task_observed"):
+        for k in ("tool_task_expected","tool_task_observed","domain_tool_expected","domain_tool_observed"):
             if not isinstance(t.get(k),bool): e.append(f"{k} 必须为布尔值")
         if not _text(t.get("rationale")) or not t.get("evidence_refs"): e.append("T 类判定必须有 rationale 和 evidence_refs")
     elif r.get("case_type")=="C":
@@ -118,10 +122,10 @@ def aggregate(runs):
                 seen.add(rid)
     if errors: return None,errors
     tr=[r for r in runs if r["case_type"]=="T"]; cr=[r for r in runs if r["case_type"]=="C"]
-    hits=over=miss=0; confusion=Counter(); recall={m:[0,0] for m in MODES}; tools=Counter()
+    hits=over=miss=0; confusion=Counter(); recall={m:[0,0] for m in MODES}; tools=Counter(); domain_tools=Counter()
     for r in tr:
         t=r["trigger_assessment"]; exp=set(t["expected_modes"]); act=t["actual_mode"]
-        hits+=act in exp; confusion[("|".join(sorted(exp)),act)]+=1
+        hits+=act==next(iter(exp)); confusion[(next(iter(exp)),act)]+=1
         for m in exp: recall[m][0]+=1; recall[m][1]+=act==m
         over+=("explore" not in exp and act=="explore"); miss+=("explore" in exp and act!="explore")
         yes,no=t["tool_task_expected"],t["tool_task_observed"]
@@ -131,7 +135,7 @@ def aggregate(runs):
         "over_trigger_count":over,"miss_trigger_count":miss,
         "tool_task_accuracy":((tools["tp"]+tools["tn"])/sum(tools.values())) if sum(tools.values()) else None,
         "tool_task_confusion":dict(tools),
-        "confusion_matrix":[{"expected_modes":k[0].split("|"),"actual_mode":k[1],"count":v} for k,v in sorted(confusion.items())]}
+        "confusion_matrix":[{"expected_mode":k[0],"actual_mode":k[1],"count":v} for k,v in sorted(confusion.items())]}
     vals={d:[] for d in DIMS}; cases=[]; critical=na=0
     for r in cr:
         g=r["capability_grading"]; bad=bool(g["critical_failures"]); critical+=bad; scores=[]
@@ -156,7 +160,18 @@ def aggregate(runs):
             d=_pair_diffs(g["baseline"],g["with_skill"])
             checks.append({"case_id":case,"replicate_id":rep,"comparable":not d,
                            "differences":d,"status":"eligible_for_blind_review" if not d else "not_comparable"})
-    return {"report_version":"1.1","input_runs":len(runs),"validation":"PASS",
+    # E3/E4 是成对/整体证据等级，不能由单条记录自行宣称。
+    for r in runs:
+        level=r["evidence"]["adjudicated_level"]
+        if level in ("E3","E4"):
+            key=(r["case_id"],r["replicate_id"]); pair=pairs.get(key,{})
+            if "baseline" not in pair or "with_skill" not in pair:
+                errors.append(f'{r["run_id"]}: {level} 缺少同案例同重复编号的基线/实验组配对')
+            else:
+                diffs=_pair_diffs(pair["baseline"],pair["with_skill"])
+                if diffs: errors.append(f'{r["run_id"]}: {level} 配对不可比: {", ".join(diffs)}')
+    if errors: return None,errors
+    return {"report_version":"1.2","input_runs":len(runs),"validation":"PASS",
             "T_trigger_results":ts,"C_capability_results":cs,"paired_condition_checks":checks,
             "pairing_issues":pair_issues,
             "limitations":["本报告只汇总记录，不自动证明 Skill 导致表现变化。","T/C 结果不合并为总分。",
