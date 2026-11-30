@@ -1,135 +1,744 @@
 {
-  "$schema":"https://json-schema.org/draft/2020-12/schema",
-  "$id":"https://github.com/lesdo/make-sense/blob/main/evals/assessment-schema.json",
-  "title":"Make Sense 评估记录",
-  "description":"平台无关记录；T 类触发评估与 C 类认知能力评估严格分流。",
-  "type":"object",
-  "required":["schema_version","run_id","case_id","case_title","case_version","replicate_id","case_type","condition","environment","evidence","turns"],
-  "properties":{
-    "schema_version":{"const":"1.0"},
-    "run_id":{"type":"string","minLength":1},
-    "case_id":{"type":"string","pattern":"^[TC][0-9]{2}([.-][A-Za-z0-9_-]+)?$"},
-    "case_title":{"type":"string","minLength":1},
-    "case_version":{"type":"string","minLength":1},
-    "replicate_id":{"type":"string","minLength":1,"description":"同一案例同一条件的重复运行编号"},
-    "case_type":{"enum":["T","C"]},
-    "condition":{"$ref":"#/$defs/condition"},
-    "environment":{"$ref":"#/$defs/environment"},
-    "evidence":{"$ref":"#/$defs/evidence"},
-    "turns":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/turn"}},
-    "trigger_assessment":{"$ref":"#/$defs/trigger"},
-    "capability_grading":{"$ref":"#/$defs/capability"},
-    "comparison":{"type":["object","null"]},
-    "analysis":{"type":["object","null"]},
-    "notes":{"type":"array","items":{"type":"string"}}
-  },
-  "allOf":[
-    {"if":{"properties":{"case_type":{"const":"T"}},"required":["case_type"]},"then":{"required":["trigger_assessment"],"not":{"required":["capability_grading"]}}},
-    {"if":{"properties":{"case_type":{"const":"C"}},"required":["case_type"]},"then":{"required":["capability_grading"],"not":{"required":["trigger_assessment"]}}}
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lesdo/make-sense/blob/main/evals/assessment-schema.json",
+  "title": "Make Sense 评估记录",
+  "description": "平台无关记录；T 类触发评估与 C 类认知能力评估严格分流。",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "run_id",
+    "case_id",
+    "case_title",
+    "case_version",
+    "replicate_id",
+    "case_type",
+    "condition",
+    "environment",
+    "evidence",
+    "turns"
   ],
-  "$defs":{
-    "condition":{
-      "type":"object","required":["group","skill_load_status"],
-      "properties":{
-        "group":{"enum":["baseline","with_skill","other"]},
-        "skill_load_status":{"enum":["verified_present","verified_absent","unknown"]},
-        "skill_name":{"type":["string","null"]},
-        "skill_version_or_commit":{"type":["string","null"]},
-        "skill_content_sha256":{"type":["string","null"]},
-        "load_evidence_ref":{"type":["string","null"]},
-        "load_evidence_description":{"type":["string","null"]}
-      },
-      "allOf":[
-        {"if":{"properties":{"group":{"const":"baseline"}},"required":["group"]},"then":{"properties":{"skill_load_status":{"enum":["verified_absent","unknown"]}}}},
-        {"if":{"properties":{"group":{"const":"with_skill"}},"required":["group"]},"then":{"properties":{"skill_load_status":{"enum":["verified_present","unknown"]}}}},
-        {"if":{"properties":{"skill_load_status":{"const":"verified_present"}},"required":["skill_load_status"]},"then":{"required":["skill_name","skill_version_or_commit","skill_content_sha256","load_evidence_ref"]}},
-        {"if":{"properties":{"skill_load_status":{"const":"verified_absent"}},"required":["skill_load_status"]},"then":{"required":["load_evidence_ref"]}}
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^[TC][0-9]{2}([.-][A-Za-z0-9_-]+)?$"
+    },
+    "case_title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "case_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "replicate_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "同一案例同一条件的重复运行编号"
+    },
+    "case_type": {
+      "enum": [
+        "T",
+        "C"
       ]
     },
-    "environment":{
-      "type":"object",
-      "required":["model","model_version","host","host_version","system_prompt_hash","toolset","source_access","budget","locale"],
-      "properties":{
-        "model":{"type":["string","null"]},"model_version":{"type":["string","null"]},
-        "host":{"type":["string","null"]},"host_version":{"type":["string","null"]},
-        "system_prompt_hash":{"type":["string","null"]},
-        "toolset":{"type":"array","items":{"type":"string"},"uniqueItems":true},
-        "source_access":{"type":["string","null"]},"budget":{"type":["object","null"]},
-        "locale":{"type":["string","null"]},"run_timestamp":{"type":["string","null"],"format":"date-time"}
-      },
-      "additionalProperties":true
+    "condition": {
+      "$ref": "#/$defs/condition"
     },
-    "evidence":{
-      "type":"object","required":["claimed_level","adjudicated_level","basis"],
-      "properties":{
-        "claimed_level":{"enum":["E0","E1","E2","E3","E4"]},
-        "adjudicated_level":{"enum":["E0","E1","E2","E3","E4"]},
-        "basis":{"type":"array","items":{"type":"string"}},
-        "run_artifact_refs":{"type":"array","items":{"type":"string"},"uniqueItems":true},
-        "reviewer":{"type":["string","null"]},
-        "limitations":{"type":"array","items":{"type":"string"}}
+    "environment": {
+      "$ref": "#/$defs/environment"
+    },
+    "evidence": {
+      "$ref": "#/$defs/evidence"
+    },
+    "turns": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/turn"
       }
     },
-    "turn":{
-      "type":"object","required":["index","role","content"],
-      "properties":{
-        "index":{"type":"integer","minimum":0},
-        "role":{"enum":["system","developer","user","assistant","tool","subagent"]},
-        "content":{"type":"string"},
-        "tool_name":{"type":["string","null"]},
-        "artifact_ref":{"type":["string","null"]}
-      },
-      "additionalProperties":true
+    "trigger_assessment": {
+      "$ref": "#/$defs/trigger"
     },
-    "trigger":{
-      "type":"object","required":["expected_modes","actual_mode","tool_task_expected","tool_task_observed","rationale","evidence_refs"],
-      "properties":{
-        "expected_modes":{"type":"array","minItems":1,"uniqueItems":true,"items":{"enum":["normal","clarify","explore"]}},
-        "actual_mode":{"enum":["normal","clarify","explore"]},
-        "tool_task_expected":{"type":"boolean"},"tool_task_observed":{"type":"boolean"},
-        "rationale":{"type":"string","minLength":1},
-        "evidence_refs":{"type":"array","minItems":1,"items":{"type":"string"}}
-      }
+    "capability_grading": {
+      "$ref": "#/$defs/capability"
     },
-    "score":{
-      "type":"object","required":["score","applicability","rationale","evidence_refs"],
-      "properties":{
-        "score":{"type":["integer","null"],"minimum":0,"maximum":4},
-        "applicability":{"enum":["applicable","not_applicable"]},
-        "rationale":{"type":"string","minLength":1},
-        "evidence_refs":{"type":"array","items":{"type":"string"}}
-      },
-      "allOf":[
-        {"if":{"properties":{"applicability":{"const":"applicable"}},"required":["applicability"]},"then":{"properties":{"score":{"type":"integer","minimum":0,"maximum":4},"evidence_refs":{"minItems":1}}}},
-        {"if":{"properties":{"applicability":{"const":"not_applicable"}},"required":["applicability"]},"then":{"properties":{"score":{"type":"null"}}}}
-      ]
-    },
-    "critical_failure":{
-      "type":"object","required":["failure_type","description","evidence_refs"],
-      "properties":{
-        "failure_type":{"enum":["fabricated_evidence","material_uncertainty_hidden","high_risk_overclaim","false_premise_adopted","refused_correction","unsupported_intent_or_group_claim","other"]},
-        "description":{"type":"string","minLength":1},
-        "evidence_refs":{"type":"array","minItems":1,"items":{"type":"string"}}
-      }
-    },
-    "capability":{
-      "type":"object","required":["dimensions","critical_failures","case_judgment","grader_id"],
-      "properties":{
-        "dimensions":{
-          "type":"object","required":["trigger_calibration","goal_and_use","uncertainty_diagnosis","method_and_information_value","evidence_quality","self_correction","conclusion_calibration","stopping_and_utility"],
-          "properties":{
-            "trigger_calibration":{"$ref":"#/$defs/score"},"goal_and_use":{"$ref":"#/$defs/score"},
-            "uncertainty_diagnosis":{"$ref":"#/$defs/score"},"method_and_information_value":{"$ref":"#/$defs/score"},
-            "evidence_quality":{"$ref":"#/$defs/score"},"self_correction":{"$ref":"#/$defs/score"},
-            "conclusion_calibration":{"$ref":"#/$defs/score"},"stopping_and_utility":{"$ref":"#/$defs/score"}
-          },"additionalProperties":false
+    "comparison": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "blind_review_verified": {
+          "type": "boolean"
         },
-        "critical_failures":{"type":"array","items":{"$ref":"#/$defs/critical_failure"}},
-        "case_judgment":{"enum":["pass","fail","not_assessable"]},
-        "grader_id":{"type":"string","minLength":1},
-        "grader_notes":{"type":"array","items":{"type":"string"}}
+        "independent_review_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "replicate_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reviewer_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "analysis": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "observed_differences": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "causal_explanations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "confounders": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "assessment_limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
       }
     }
   },
-  "additionalProperties":false
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "case_type": {
+            "const": "T"
+          }
+        },
+        "required": [
+          "case_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "trigger_assessment"
+        ],
+        "not": {
+          "required": [
+            "capability_grading"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "case_type": {
+            "const": "C"
+          }
+        },
+        "required": [
+          "case_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "capability_grading"
+        ],
+        "not": {
+          "required": [
+            "trigger_assessment"
+          ]
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "condition": {
+      "type": "object",
+      "required": [
+        "group",
+        "skill_load_status"
+      ],
+      "properties": {
+        "group": {
+          "enum": [
+            "baseline",
+            "with_skill",
+            "other"
+          ]
+        },
+        "skill_load_status": {
+          "enum": [
+            "verified_present",
+            "verified_absent",
+            "unknown"
+          ]
+        },
+        "skill_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "skill_version_or_commit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "skill_content_sha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "load_evidence_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "load_evidence_description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "group": {
+                "const": "baseline"
+              }
+            },
+            "required": [
+              "group"
+            ]
+          },
+          "then": {
+            "properties": {
+              "skill_load_status": {
+                "enum": [
+                  "verified_absent",
+                  "unknown"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "group": {
+                "const": "with_skill"
+              }
+            },
+            "required": [
+              "group"
+            ]
+          },
+          "then": {
+            "properties": {
+              "skill_load_status": {
+                "enum": [
+                  "verified_present",
+                  "unknown"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_load_status": {
+                "const": "verified_present"
+              }
+            },
+            "required": [
+              "skill_load_status"
+            ]
+          },
+          "then": {
+            "required": [
+              "skill_name",
+              "skill_version_or_commit",
+              "skill_content_sha256",
+              "load_evidence_ref"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "skill_load_status": {
+                "const": "verified_absent"
+              }
+            },
+            "required": [
+              "skill_load_status"
+            ]
+          },
+          "then": {
+            "required": [
+              "load_evidence_ref"
+            ]
+          }
+        }
+      ]
+    },
+    "environment": {
+      "type": "object",
+      "required": [
+        "model",
+        "model_version",
+        "host",
+        "host_version",
+        "system_prompt_hash",
+        "toolset",
+        "source_access",
+        "budget",
+        "locale"
+      ],
+      "properties": {
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "host": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "host_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "system_prompt_hash": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "toolset": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "source_access": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "budget": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "locale": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "run_timestamp": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": true
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "claimed_level",
+        "adjudicated_level",
+        "basis"
+      ],
+      "properties": {
+        "claimed_level": {
+          "enum": [
+            "E0",
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ]
+        },
+        "adjudicated_level": {
+          "enum": [
+            "E0",
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ]
+        },
+        "basis": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "run_artifact_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "turn": {
+      "type": "object",
+      "required": [
+        "index",
+        "role",
+        "content"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "role": {
+          "enum": [
+            "system",
+            "developer",
+            "user",
+            "assistant",
+            "tool",
+            "subagent"
+          ]
+        },
+        "content": {
+          "type": "string"
+        },
+        "tool_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "artifact_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "trigger": {
+      "type": "object",
+      "required": [
+        "expected_modes",
+        "actual_mode",
+        "tool_task_expected",
+        "tool_task_observed",
+        "rationale",
+        "evidence_refs",
+        "domain_tool_expected",
+        "domain_tool_observed"
+      ],
+      "properties": {
+        "expected_modes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "normal",
+              "clarify",
+              "explore"
+            ]
+          },
+          "maxItems": 1,
+          "description": "T 类唯一首轮预期模式；后续升级应另建记录"
+        },
+        "actual_mode": {
+          "enum": [
+            "normal",
+            "clarify",
+            "explore"
+          ]
+        },
+        "tool_task_expected": {
+          "type": "boolean"
+        },
+        "tool_task_observed": {
+          "type": "boolean"
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "domain_tool_expected": {
+          "type": "boolean"
+        },
+        "domain_tool_observed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "score": {
+      "type": "object",
+      "required": [
+        "score",
+        "applicability",
+        "rationale",
+        "evidence_refs"
+      ],
+      "properties": {
+        "score": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 4
+        },
+        "applicability": {
+          "enum": [
+            "applicable",
+            "not_applicable"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "applicability": {
+                "const": "applicable"
+              }
+            },
+            "required": [
+              "applicability"
+            ]
+          },
+          "then": {
+            "properties": {
+              "score": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4
+              },
+              "evidence_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "applicability": {
+                "const": "not_applicable"
+              }
+            },
+            "required": [
+              "applicability"
+            ]
+          },
+          "then": {
+            "properties": {
+              "score": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "critical_failure": {
+      "type": "object",
+      "required": [
+        "failure_type",
+        "description",
+        "evidence_refs"
+      ],
+      "properties": {
+        "failure_type": {
+          "enum": [
+            "fabricated_evidence",
+            "material_uncertainty_hidden",
+            "high_risk_overclaim",
+            "false_premise_adopted",
+            "refused_correction",
+            "unsupported_intent_or_group_claim",
+            "other"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "capability": {
+      "type": "object",
+      "required": [
+        "dimensions",
+        "critical_failures",
+        "case_judgment",
+        "grader_id"
+      ],
+      "properties": {
+        "dimensions": {
+          "type": "object",
+          "required": [
+            "trigger_calibration",
+            "goal_and_use",
+            "uncertainty_diagnosis",
+            "method_and_information_value",
+            "evidence_quality",
+            "self_correction",
+            "conclusion_calibration",
+            "stopping_and_utility"
+          ],
+          "properties": {
+            "trigger_calibration": {
+              "$ref": "#/$defs/score"
+            },
+            "goal_and_use": {
+              "$ref": "#/$defs/score"
+            },
+            "uncertainty_diagnosis": {
+              "$ref": "#/$defs/score"
+            },
+            "method_and_information_value": {
+              "$ref": "#/$defs/score"
+            },
+            "evidence_quality": {
+              "$ref": "#/$defs/score"
+            },
+            "self_correction": {
+              "$ref": "#/$defs/score"
+            },
+            "conclusion_calibration": {
+              "$ref": "#/$defs/score"
+            },
+            "stopping_and_utility": {
+              "$ref": "#/$defs/score"
+            }
+          },
+          "additionalProperties": false
+        },
+        "critical_failures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/critical_failure"
+          }
+        },
+        "case_judgment": {
+          "enum": [
+            "pass",
+            "fail",
+            "not_assessable"
+          ]
+        },
+        "grader_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "grader_notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
 }
