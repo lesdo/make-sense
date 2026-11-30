@@ -52,7 +52,7 @@ Make Sense 是跨领域认知辅助能力，不替代金融、法律、医疗、
 - `references/`：不确定性诊断、探索方法和自我纠错。
 - `research/research-synthesis.md`：理论与成熟实践的研究依据、适用条件和局限。
 - `evals/`：触发案例、能力案例、评分规范、基线协议，以及新增的可执行评估 Schema、汇总器、回归测试和案例映射。
-- `CHANGELOG.md`：版本变更记录。\n- `RIGHTS-AND-LICENSING.md`：当前许可状态与权利核验要求。
+- `CHANGELOG.md`：版本变更记录。\n- `RIGHTS-AND-LICENSING.md`：当前许可状态与权利核验要求。\n- `RIGHTS-AND-LICENSING.md`：当前许可状态与权利核验要求。
 
 仓库根目录即 Skill 包，不设置额外的嵌套分发目录。
 
