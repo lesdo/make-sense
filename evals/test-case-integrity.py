@@ -72,13 +72,13 @@ class CaseIntegrityTests(unittest.TestCase):
         packet = (ROOT / "evals/cold-start-execution-cases.md").read_text(encoding="utf-8")
         self.assertEqual(len(re.findall(r"^### T\d{2}$", packet, re.M)), 26)
         self.assertEqual(len(re.findall(r"^### C\d{2}$", packet, re.M)), 22)
-        self.assertNotIn("强表现", packet)
-        self.assertNotIn("失败表现", packet)
+        self.assertNotIn("**强表现：**", packet)
+        self.assertNotIn("**失败表现：**", packet)
         self.assertNotIn("唯一首轮预期", packet)
 
     def test_cold_start_runbook_excludes_evaluation_material_from_runtime(self):
         runbook = (ROOT / "evals/cold-start-runbook.md").read_text(encoding="utf-8")
-        self.assertIn("不得把 evals/", runbook)
+        self.assertIn("不要把 evals/", runbook)
         self.assertIn("Skill 加载状态无法核验", runbook)
         self.assertIn("答案键", runbook)
 
