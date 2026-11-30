@@ -146,7 +146,7 @@ def _pair_diffs(a,b):
         elif k!="toolset" and x[k]!=y[k]: out.append(k)
     ca,cb=a["condition"],b["condition"]
     if ca["group"]!="baseline" or ca["skill_load_status"]!="verified_absent": out.append("baseline_skill_load_not_verified_absent")
-    if cb["group"]!="with_skill" or cb["skill_load_status"]!="verified_present": out.append("with_skill_skill_load_not_verified_present")
+    if cb["group"]!="with_skill" or cb["skill_load_status"]!="verified_present": out.append("with_skill_load_not_verified_present")
     return out
 
 def aggregate(runs):
@@ -215,7 +215,7 @@ def aggregate(runs):
     for r in runs:
         if r["evidence"]["adjudicated_level"] in ("E3","E4"):
             key=(r["case_id"],r["replicate_id"]); pair=pairs.get(key,{})
-            if "baseline" not in pair or "with_skill" not in pair: errors.append(f'{r["run_id"]}: E3/E4 缺少有效的同案例同重复编号基线/实验组配对')
+            if "baseline" not in pair or "with_skill" not in pair: errors.append(f'{r["run_id"]}: E3/E4 缺少同案例有效的基线/实验组配对')
             elif _pair_diffs(pair["baseline"],pair["with_skill"]): errors.append(f'{r["run_id"]}: E3/E4 配对不可比')
     if errors: return None,errors
     return {"report_version":"1.3","input_runs":len(runs),"validation":"PASS",

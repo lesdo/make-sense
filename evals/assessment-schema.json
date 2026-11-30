@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/lesdo/make-sense/blob/feat/pre-cold-start-repair-v0.3/evals/assessment-schema.json",
+  "$id": "https://github.com/lesdo/make-sense/blob/main/evals/assessment-schema.json",
   "title": "Make Sense 评估记录 v1.1",
   "description": "平台无关记录；T/C 分流，并显式记录污染、独立评审、工具结果质量和认知不确定性解决度。",
   "type": "object",

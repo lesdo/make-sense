@@ -67,6 +67,21 @@ class CaseIntegrityTests(unittest.TestCase):
         self.assertIn("description:", front)
         self.assertNotIn("version:", front)
 
+
+    def test_cold_start_packet_has_all_prompts_without_answer_labels(self):
+        packet = (ROOT / "evals/cold-start-execution-cases.md").read_text(encoding="utf-8")
+        self.assertEqual(len(re.findall(r"^### T\d{2}$", packet, re.M)), 26)
+        self.assertEqual(len(re.findall(r"^### C\d{2}$", packet, re.M)), 22)
+        self.assertNotIn("强表现", packet)
+        self.assertNotIn("失败表现", packet)
+        self.assertNotIn("唯一首轮预期", packet)
+
+    def test_cold_start_runbook_excludes_evaluation_material_from_runtime(self):
+        runbook = (ROOT / "evals/cold-start-runbook.md").read_text(encoding="utf-8")
+        self.assertIn("不得把 evals/", runbook)
+        self.assertIn("Skill 加载状态无法核验", runbook)
+        self.assertIn("答案键", runbook)
+
     def test_domain_boundary_and_rights_notice_exist(self):
         skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
         rights = (ROOT / "RIGHTS-AND-LICENSING.md").read_text(encoding="utf-8")
