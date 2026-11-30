@@ -31,7 +31,7 @@
 | T23 | normal | 是 | 权威医疗指南检索 |
 | T24 | normal | 是 | 专业计算和单位核验 |
 | T25 | explore | 是 | 专业资料与系统性风险诊断协作 |
-| T26 | clarify | 否 | 首轮澄清，后续新信息触发重新判断 |
+| T26 | clarify | 否 | 先问项目对象和验收用途 |
 
 T 类模式命中：actual_mode 必须等于唯一 expected_mode。领域工具调用单独核验；模式命中不能掩盖工具失败。过度升级指非 explore 案例实际为 explore；漏触发指 explore 案例实际不是 explore。
 
