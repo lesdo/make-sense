@@ -58,6 +58,9 @@ class EvaluationTests(unittest.TestCase):
         r,e=aggregate.aggregate(x); self.assertFalse(e)
         p=next(p for p in r["paired_condition_checks"] if p["case_id"]=="T04")
         self.assertIn("budget:missing",p["differences"])
+    def test_unhashable_run_id_rejected_without_crash(self):
+        x=copy.deepcopy(self.runs); x[0]["run_id"]=["bad"]
+        _,e=aggregate.aggregate(x); self.assertTrue(any("run_id 必须为非空字符串" in m for m in e))
     def test_duplicate_run_id_rejected(self):
         x=copy.deepcopy(self.runs); x[1]["run_id"]=x[0]["run_id"]
         _,e=aggregate.aggregate(x); self.assertTrue(any("重复 run_id" in m for m in e))

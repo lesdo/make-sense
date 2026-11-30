@@ -113,8 +113,9 @@ def aggregate(runs):
         for msg in validate_run(r): errors.append(f"runs[{i}] {r.get('run_id','?') if isinstance(r,dict) else '?'}: {msg}")
         if isinstance(r,dict):
             rid=r.get("run_id")
-            if rid in seen: errors.append(f"重复 run_id: {rid}")
-            seen.add(rid)
+            if isinstance(rid,str):
+                if rid in seen: errors.append(f"重复 run_id: {rid}")
+                seen.add(rid)
     if errors: return None,errors
     tr=[r for r in runs if r["case_type"]=="T"]; cr=[r for r in runs if r["case_type"]=="C"]
     hits=over=miss=0; confusion=Counter(); recall={m:[0,0] for m in MODES}; tools=Counter()
