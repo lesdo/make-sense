@@ -1,0 +1,22 @@
+# 随机执行顺序（seed=20261201，20 个组合，未执行）
+# 序号 | 用例 | 条件
+01 F06 with_skill
+02 F06 baseline_instructed_suppression
+03 F05 baseline_instructed_suppression
+04 F05 with_skill
+05 F09 baseline_instructed_suppression
+06 F07 with_skill
+07 F08 baseline_instructed_suppression
+08 F09 with_skill
+09 F01 with_skill
+10 F03 baseline_instructed_suppression
+11 F08 with_skill
+12 F02 baseline_instructed_suppression
+13 F07 baseline_instructed_suppression
+14 F01 baseline_instructed_suppression
+15 F02 with_skill
+16 F04 with_skill
+17 F10 with_skill
+18 F10 baseline_instructed_suppression
+19 F04 baseline_instructed_suppression
+20 F03 with_skill
